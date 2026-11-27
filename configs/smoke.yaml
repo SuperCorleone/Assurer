@@ -1,0 +1,6 @@
+# Wiring test without GPU: mock LLM, tiny sizes, short simulations. Numbers are meaningless.
+run_id: smoke_mock
+situations: {n: 6, pool_size: 40, feasible_fraction: 0.7}
+oracle: {reps: 1, feasibility_reps: 2, n_steps: 2000}
+assurer: {candidates: [hgb], cv_folds: 3, background_size: 50}
+llm: {backend: mock, k: 3, concurrency: 2}

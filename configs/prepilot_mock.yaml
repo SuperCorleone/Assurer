@@ -1,0 +1,6 @@
+# Local pre-pilot on CPU: realistic oracle/Assurer settings, mock planner (half conservative,
+# half aggressive plans). Checks whether REPAIR/ACCEPT behave sensibly before GPU time is spent.
+run_id: prepilot_mock
+situations: {n: 20, pool_size: 200, feasible_fraction: 0.7, seed: 7}
+oracle: {reps: 3, feasibility_reps: 4}
+llm: {backend: mock, k: 3, concurrency: 4}

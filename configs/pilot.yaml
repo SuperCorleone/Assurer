@@ -1,0 +1,16 @@
+# Pilot (plan section 4.3, before 12/03): is the experiment worth running?
+# 20 situations x k=5 LLM plans; all variants are cheap, so every stage runs.
+run_id: pilot
+situations: {n: 20, pool_size: 200, feasible_fraction: 0.7, seed: 7}
+oracle: {thresholds: v1, check: hdi, reps: 3, feasibility_reps: 6}
+assurer: {tau: 0.8, fallback: [5.0, 100.0, 100.0, 100.0]}
+llm:
+  backend: openai
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen3.5-9B          # must equal the name passed to `vllm serve`
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  enable_thinking: false
+  k: 5
+  concurrency: 16

@@ -1,0 +1,13 @@
+# environments, build artefacts, tool folders
+.venv/
+.venv-llm/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.claude/
+
+# Experiment outputs are never picked up by `git add -A`.
+# scripts/push_results.sh force-adds only the small files of one run (no models, no caches).
+results/
