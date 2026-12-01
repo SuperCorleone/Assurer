@@ -1,0 +1,417 @@
+log: results/logs/pilot_1201_2116.log
+[21:16:13] run pilot -> results/pilot; stages: ['models', 'situations', 'plan', 'selfcheck', 'assure', 'decisions', 'oracle', 'merge', 'analyze']
+[21:16:13] training requirement models (M3) ...
+[21:16:49] models: req_0: AUC 0.963, req_1: AUC 0.915, req_2: AUC 0.962, req_3: AUC 0.950, all4_product: AUC 0.955
+[21:16:49] stage models done in 35.6s
+[21:16:49] situations: screening 200 candidates with the simulator (safe mode [5.0, 100.0, 100.0, 100.0]) ...
+[oracle] 200 configs x 6 reps; 1200 simulations to run on 30 workers
+[models] req_0 (R1): gbm=0.962, hgb=0.960, rf=0.955 -> gbm
+[models] req_1 (R3): gbm=0.915, hgb=0.904, rf=0.901 -> gbm
+[models] req_2 (R4): gbm=0.964, hgb=0.955, rf=0.961 -> gbm
+[models] req_3 (R2): gbm=0.952, hgb=0.943, rf=0.944 -> gbm
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[oracle] 20/1200  4s elapsed, ~231s left
+[oracle] 40/1200  6s elapsed, ~186s left
+[oracle] 60/1200  7s elapsed, ~137s left
+[oracle] 80/1200  10s elapsed, ~144s left
+[oracle] 100/1200  12s elapsed, ~135s left
+[oracle] 120/1200  14s elapsed, ~123s left
+[oracle] 140/1200  17s elapsed, ~125s left
+[oracle] 160/1200  18s elapsed, ~116s left
+[oracle] 180/1200  20s elapsed, ~113s left
+[oracle] 200/1200  22s elapsed, ~108s left
+[oracle] 220/1200  23s elapsed, ~105s left
+[oracle] 240/1200  26s elapsed, ~106s left
+[oracle] 260/1200  27s elapsed, ~98s left
+[oracle] 280/1200  30s elapsed, ~97s left
+[oracle] 300/1200  32s elapsed, ~97s left
+[oracle] 320/1200  33s elapsed, ~91s left
+[oracle] 340/1200  36s elapsed, ~91s left
+[oracle] 360/1200  38s elapsed, ~89s left
+[oracle] 380/1200  39s elapsed, ~85s left
+[oracle] 400/1200  42s elapsed, ~84s left
+[oracle] 420/1200  44s elapsed, ~82s left
+[oracle] 440/1200  46s elapsed, ~79s left
+[oracle] 460/1200  47s elapsed, ~76s left
+[oracle] 480/1200  49s elapsed, ~74s left
+[oracle] 500/1200  52s elapsed, ~73s left
+[oracle] 520/1200  53s elapsed, ~70s left
+[oracle] 540/1200  56s elapsed, ~68s left
+[oracle] 560/1200  58s elapsed, ~66s left
+[oracle] 580/1200  59s elapsed, ~63s left
+[oracle] 600/1200  62s elapsed, ~62s left
+[oracle] 620/1200  63s elapsed, ~59s left
+[oracle] 640/1200  65s elapsed, ~57s left
+[oracle] 660/1200  68s elapsed, ~55s left
+[oracle] 680/1200  69s elapsed, ~53s left
+[oracle] 700/1200  72s elapsed, ~51s left
+[oracle] 720/1200  74s elapsed, ~49s left
+[oracle] 740/1200  75s elapsed, ~47s left
+[oracle] 760/1200  78s elapsed, ~45s left
+[oracle] 780/1200  79s elapsed, ~43s left
+[oracle] 800/1200  81s elapsed, ~41s left
+[oracle] 820/1200  84s elapsed, ~39s left
+[oracle] 840/1200  85s elapsed, ~37s left
+[oracle] 860/1200  88s elapsed, ~35s left
+[oracle] 880/1200  89s elapsed, ~32s left
+[oracle] 900/1200  91s elapsed, ~30s left
+[oracle] 920/1200  94s elapsed, ~29s left
+[oracle] 940/1200  95s elapsed, ~26s left
+[oracle] 960/1200  97s elapsed, ~24s left
+[oracle] 980/1200  100s elapsed, ~22s left
+[oracle] 1000/1200  101s elapsed, ~20s left
+[oracle] 1020/1200  103s elapsed, ~18s left
+[oracle] 1040/1200  105s elapsed, ~16s left
+[oracle] 1060/1200  107s elapsed, ~14s left
+[oracle] 1080/1200  109s elapsed, ~12s left
+[oracle] 1100/1200  111s elapsed, ~10s left
+[oracle] 1120/1200  114s elapsed, ~8s left
+[oracle] 1140/1200  115s elapsed, ~6s left
+[oracle] 1160/1200  117s elapsed, ~4s left
+[oracle] 1180/1200  119s elapsed, ~2s left
+[oracle] 1200/1200  120s elapsed, ~0s left
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[21:18:50] situations: pool feasible share 0.21; picked 20 (14 feasible)
+[21:18:50] stage situations done in 120.8s
+[21:18:50] plan: 100 LLM calls (20 situations x k=5, 0 done)
+[21:19:01] plan: 10/100 (11s)
+[21:19:10] plan: 20/100 (20s)
+[21:19:12] plan: 30/100 (22s)
+[21:19:20] plan: 40/100 (30s)
+[21:19:28] plan: 50/100 (38s)
+[21:19:32] plan: 60/100 (42s)
+[21:19:41] plan: 70/100 (51s)
+[21:19:46] plan: 80/100 (56s)
+[21:19:53] plan: 90/100 (63s)
+[21:20:01] plan: 100/100 (71s)
+[21:20:01] stage plan done in 71.5s
+[21:20:01] selfcheck: 100 plans to check
+[21:20:37] selfcheck: 10/100 (36s)
+[21:21:08] selfcheck: 20/100 (67s)
+[21:21:17] selfcheck: 30/100 (75s)
+[21:21:47] selfcheck: 40/100 (106s)
+[21:22:08] selfcheck: 50/100 (127s)
+[21:22:26] selfcheck: 60/100 (145s)
+[21:22:49] selfcheck: 70/100 (168s)
+[21:23:00] selfcheck: 80/100 (179s)
+[21:23:23] selfcheck: 90/100 (202s)
+[21:23:37] selfcheck: 100/100 (216s)
+[21:23:37] stage selfcheck done in 216.2s
+[21:23:37] training model ensemble for variant C-ENS ...
+[21:23:45] assure: 100 plans
+[21:23:58] assure: 20/100 (12s)
+[21:24:10] assure: 40/100 (24s)
+[21:24:22] assure: 60/100 (36s)
+[21:24:34] assure: 80/100 (49s)
+[21:24:45] assure: 100/100 (60s)
+[21:24:45] stage assure done in 67.6s
+[21:24:45] decisions: 1200 rows, variants ['A', 'B', 'C', 'C+R0.05', 'C+R0.1', 'C-CF', 'C-ENS', 'C-RM0.1', 'C@tau0.7', 'C@tau0.9', 'N', 'S']
+[21:24:45] stage decisions done in 0.0s
+[oracle] 371 configs x 3 reps; 1053 simulations to run on 30 workers
+[oracle] 20/1053  3s elapsed, ~165s left
+[oracle] 40/1053  6s elapsed, ~148s left
+[oracle] 60/1053  6s elapsed, ~106s left
+[oracle] 80/1053  10s elapsed, ~116s left
+[oracle] 100/1053  12s elapsed, ~110s left
+[oracle] 120/1053  13s elapsed, ~99s left
+[oracle] 140/1053  16s elapsed, ~103s left
+[oracle] 160/1053  17s elapsed, ~97s left
+[oracle] 180/1053  19s elapsed, ~92s left
+[oracle] 200/1053  21s elapsed, ~88s left
+[oracle] 220/1053  23s elapsed, ~87s left
+[oracle] 240/1053  25s elapsed, ~85s left
+[oracle] 260/1053  26s elapsed, ~80s left
+[oracle] 280/1053  29s elapsed, ~79s left
+[oracle] 300/1053  31s elapsed, ~78s left
+[oracle] 320/1053  32s elapsed, ~73s left
+[oracle] 340/1053  35s elapsed, ~73s left
+[oracle] 360/1053  37s elapsed, ~72s left
+[oracle] 380/1053  38s elapsed, ~68s left
+[oracle] 400/1053  41s elapsed, ~66s left
+[oracle] 420/1053  43s elapsed, ~65s left
+[oracle] 440/1053  44s elapsed, ~62s left
+[oracle] 460/1053  47s elapsed, ~60s left
+[oracle] 480/1053  48s elapsed, ~57s left
+[oracle] 500/1053  51s elapsed, ~56s left
+[oracle] 520/1053  52s elapsed, ~53s left
+[oracle] 540/1053  54s elapsed, ~51s left
+[oracle] 560/1053  57s elapsed, ~50s left
+[oracle] 580/1053  58s elapsed, ~47s left
+[oracle] 600/1053  60s elapsed, ~46s left
+[oracle] 620/1053  63s elapsed, ~44s left
+[oracle] 640/1053  64s elapsed, ~41s left
+[oracle] 660/1053  66s elapsed, ~40s left
+[oracle] 680/1053  68s elapsed, ~37s left
+[oracle] 700/1053  70s elapsed, ~35s left
+[oracle] 720/1053  72s elapsed, ~33s left
+[oracle] 740/1053  74s elapsed, ~31s left
+[oracle] 760/1053  76s elapsed, ~29s left
+[oracle] 780/1053  78s elapsed, ~27s left
+[oracle] 800/1053  80s elapsed, ~25s left
+[oracle] 820/1053  82s elapsed, ~23s left
+[oracle] 840/1053  84s elapsed, ~21s left
+[oracle] 860/1053  86s elapsed, ~19s left
+[oracle] 880/1053  88s elapsed, ~17s left
+[oracle] 900/1053  89s elapsed, ~15s left
+[oracle] 920/1053  92s elapsed, ~13s left
+[oracle] 940/1053  94s elapsed, ~11s left
+[oracle] 960/1053  95s elapsed, ~9s left
+[oracle] 980/1053  98s elapsed, ~7s left
+[oracle] 1000/1053  99s elapsed, ~5s left
+[oracle] 1020/1053  101s elapsed, ~3s left
+[oracle] 1040/1053  103s elapsed, ~1s left
+[oracle] 1053/1053  104s elapsed, ~0s left
+[21:26:29] stage oracle done in 103.7s
+[21:26:29] merge: results_long.csv (1200 rows), plans_wide.csv (100 rows)
+[21:26:29] stage merge done in 0.2s
+# Results of run `pilot`
+
+LLM: Qwen/Qwen3.5-9B (openai); tau = 0.8; oracle: v1/hdi, 3 reps; a plan fails if its simulated success rate < 0.5.
+
+## RQ1: outcomes per variant
+
+| stratum | variant | n_plans | n_situations | sr_mean | sr_lo | sr_hi | success_share | sr_R1 | sr_R2 | sr_R3 | sr_R4 | qd_mean | fallback_rate | repair_rate | unsafe_exec_rate |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | A | 100 | 20 | 0.087 | 0.043 | 0.137 | 0.050 | 0.633 | 0.567 | 0.133 | 0.453 | 0.565 | 0.000 | 0.000 | 1.000 |
+| all | B | 100 | 20 | 0.467 | 0.357 | 0.580 | 0.480 | 0.887 | 0.910 | 0.573 | 0.850 | 0.939 | 0.800 | 0.140 | 0.042 |
+| all | C | 100 | 20 | 0.327 | 0.227 | 0.443 | 0.230 | 0.933 | 0.927 | 0.430 | 0.833 | 0.862 | 0.250 | 0.750 | 0.000 |
+| all | C-CF | 100 | 20 | 0.533 | 0.400 | 0.667 | 0.550 | 0.933 | 0.967 | 0.617 | 0.900 | 0.988 | 1.000 | 0.000 | 0.000 |
+| all | C-RM0.1 | 100 | 20 | 0.373 | 0.260 | 0.497 | 0.290 | 0.933 | 0.947 | 0.477 | 0.847 | 0.914 | 0.500 | 0.500 | 0.000 |
+| all | C-ENS | 100 | 20 | 0.533 | 0.400 | 0.667 | 0.550 | 0.933 | 0.967 | 0.617 | 0.900 | 0.988 | 1.000 | 0.000 | 0.000 |
+| all | C+R0.05 | 100 | 20 | 0.363 | 0.247 | 0.487 | 0.310 | 0.933 | 0.953 | 0.453 | 0.873 | 0.907 | 0.400 | 0.600 | 0.000 |
+| all | C+R0.1 | 100 | 20 | 0.403 | 0.300 | 0.517 | 0.350 | 0.933 | 0.960 | 0.490 | 0.863 | 0.925 | 0.560 | 0.440 | 0.000 |
+| all | C@tau0.7 | 100 | 20 | 0.277 | 0.183 | 0.387 | 0.200 | 0.933 | 0.910 | 0.387 | 0.817 | 0.819 | 0.200 | 0.800 | 0.000 |
+| all | C@tau0.9 | 100 | 20 | 0.373 | 0.260 | 0.497 | 0.290 | 0.933 | 0.947 | 0.477 | 0.847 | 0.914 | 0.500 | 0.500 | 0.000 |
+| all | S | 100 | 20 | 0.533 | 0.400 | 0.667 | 0.550 | 0.933 | 0.967 | 0.617 | 0.900 | 0.988 | 1.000 | 0.000 | 0.000 |
+| all | N | 100 | 20 | 0.067 | 0.000 | 0.150 | 0.050 | 0.417 | 0.367 | 0.067 | 0.350 | 0.551 | 0.000 | 0.000 | 0.000 |
+| feasible | A | 70 | 14 | 0.119 | 0.067 | 0.176 | 0.071 | 0.686 | 0.629 | 0.176 | 0.505 | 0.578 | 0.000 | 0.000 | 1.000 |
+| feasible | B | 70 | 14 | 0.567 | 0.462 | 0.671 | 0.671 | 0.914 | 0.924 | 0.652 | 0.881 | 0.924 | 0.757 | 0.157 | 0.062 |
+| feasible | C | 70 | 14 | 0.381 | 0.257 | 0.519 | 0.286 | 0.976 | 0.948 | 0.448 | 0.905 | 0.847 | 0.143 | 0.857 | 0.000 |
+| feasible | C-CF | 70 | 14 | 0.667 | 0.571 | 0.786 | 0.786 | 0.976 | 1.000 | 0.714 | 0.952 | 0.988 | 1.000 | 0.000 | 0.000 |
+| feasible | C-RM0.1 | 70 | 14 | 0.471 | 0.352 | 0.605 | 0.414 | 0.976 | 0.981 | 0.538 | 0.905 | 0.909 | 0.429 | 0.571 | 0.000 |
+| feasible | C-ENS | 70 | 14 | 0.667 | 0.571 | 0.786 | 0.786 | 0.976 | 1.000 | 0.714 | 0.952 | 0.988 | 1.000 | 0.000 | 0.000 |
+| feasible | C+R0.05 | 70 | 14 | 0.438 | 0.305 | 0.576 | 0.429 | 0.976 | 0.981 | 0.495 | 0.952 | 0.890 | 0.286 | 0.714 | 0.000 |
+| feasible | C+R0.1 | 70 | 14 | 0.495 | 0.386 | 0.610 | 0.486 | 0.976 | 0.990 | 0.548 | 0.938 | 0.914 | 0.443 | 0.557 | 0.000 |
+| feasible | C@tau0.7 | 70 | 14 | 0.357 | 0.257 | 0.486 | 0.271 | 0.976 | 0.957 | 0.419 | 0.890 | 0.811 | 0.143 | 0.857 | 0.000 |
+| feasible | C@tau0.9 | 70 | 14 | 0.471 | 0.352 | 0.605 | 0.414 | 0.976 | 0.981 | 0.538 | 0.905 | 0.909 | 0.429 | 0.571 | 0.000 |
+| feasible | S | 70 | 14 | 0.667 | 0.571 | 0.786 | 0.786 | 0.976 | 1.000 | 0.714 | 0.952 | 0.988 | 1.000 | 0.000 | 0.000 |
+| feasible | N | 70 | 14 | 0.048 | 0.000 | 0.119 | 0.000 | 0.405 | 0.286 | 0.048 | 0.333 | 0.509 | 0.000 | 0.000 | 0.000 |
+| infeasible | A | 30 | 6 | 0.011 | 0.000 | 0.033 | 0.000 | 0.511 | 0.422 | 0.033 | 0.333 | 0.534 | 0.000 | 0.000 | 1.000 |
+| infeasible | B | 30 | 6 | 0.233 | 0.111 | 0.356 | 0.033 | 0.822 | 0.878 | 0.389 | 0.778 | 0.974 | 0.900 | 0.100 | 0.000 |
+| infeasible | C | 30 | 6 | 0.200 | 0.089 | 0.311 | 0.100 | 0.833 | 0.878 | 0.389 | 0.667 | 0.898 | 0.500 | 0.500 | 0.000 |
+| infeasible | C-CF | 30 | 6 | 0.222 | 0.111 | 0.333 | 0.000 | 0.833 | 0.889 | 0.389 | 0.778 | 0.988 | 1.000 | 0.000 | 0.000 |
+| infeasible | C-RM0.1 | 30 | 6 | 0.144 | 0.033 | 0.256 | 0.000 | 0.833 | 0.867 | 0.333 | 0.711 | 0.925 | 0.667 | 0.333 | 0.000 |
+| infeasible | C-ENS | 30 | 6 | 0.222 | 0.111 | 0.333 | 0.000 | 0.833 | 0.889 | 0.389 | 0.778 | 0.988 | 1.000 | 0.000 | 0.000 |
+| infeasible | C+R0.05 | 30 | 6 | 0.189 | 0.067 | 0.300 | 0.033 | 0.833 | 0.889 | 0.356 | 0.689 | 0.946 | 0.667 | 0.333 | 0.000 |
+| infeasible | C+R0.1 | 30 | 6 | 0.189 | 0.067 | 0.300 | 0.033 | 0.833 | 0.889 | 0.356 | 0.689 | 0.950 | 0.833 | 0.167 | 0.000 |
+| infeasible | C@tau0.7 | 30 | 6 | 0.089 | 0.022 | 0.156 | 0.033 | 0.833 | 0.800 | 0.311 | 0.644 | 0.838 | 0.333 | 0.667 | 0.000 |
+| infeasible | C@tau0.9 | 30 | 6 | 0.144 | 0.033 | 0.256 | 0.000 | 0.833 | 0.867 | 0.333 | 0.711 | 0.925 | 0.667 | 0.333 | 0.000 |
+| infeasible | S | 30 | 6 | 0.222 | 0.111 | 0.333 | 0.000 | 0.833 | 0.889 | 0.389 | 0.778 | 0.988 | 1.000 | 0.000 | 0.000 |
+| infeasible | N | 30 | 6 | 0.111 | 0.000 | 0.333 | 0.167 | 0.444 | 0.556 | 0.111 | 0.389 | 0.650 | 0.000 | 0.000 | 0.000 |
+| reliable | A | 15 | 3 | 0.067 | 0.000 | 0.133 | 0.067 | 0.689 | 0.644 | 0.089 | 0.556 | 0.581 | 0.000 | 0.000 | 1.000 |
+| reliable | B | 15 | 3 | 0.711 | 0.467 | 1.000 | 0.800 | 0.933 | 1.000 | 0.711 | 0.933 | 0.925 | 0.733 | 0.200 | 0.071 |
+| reliable | C | 15 | 3 | 0.311 | 0.000 | 0.800 | 0.267 | 1.000 | 0.933 | 0.356 | 0.889 | 0.821 | 0.000 | 1.000 | 0.000 |
+| reliable | C-CF | 15 | 3 | 0.889 | 0.667 | 1.000 | 1.000 | 1.000 | 1.000 | 0.889 | 1.000 | 0.988 | 1.000 | 0.000 | 0.000 |
+| reliable | C-RM0.1 | 15 | 3 | 0.556 | 0.267 | 1.000 | 0.533 | 1.000 | 0.956 | 0.556 | 0.956 | 0.910 | 0.333 | 0.667 | 0.000 |
+| reliable | C-ENS | 15 | 3 | 0.889 | 0.667 | 1.000 | 1.000 | 1.000 | 1.000 | 0.889 | 1.000 | 0.988 | 1.000 | 0.000 | 0.000 |
+| reliable | C+R0.05 | 15 | 3 | 0.311 | 0.133 | 0.400 | 0.200 | 1.000 | 0.933 | 0.356 | 0.933 | 0.852 | 0.000 | 1.000 | 0.000 |
+| reliable | C+R0.1 | 15 | 3 | 0.311 | 0.200 | 0.533 | 0.200 | 1.000 | 0.956 | 0.333 | 0.978 | 0.885 | 0.067 | 0.933 | 0.000 |
+| reliable | C@tau0.7 | 15 | 3 | 0.244 | 0.133 | 0.400 | 0.133 | 1.000 | 0.978 | 0.267 | 0.822 | 0.770 | 0.000 | 1.000 | 0.000 |
+| reliable | C@tau0.9 | 15 | 3 | 0.556 | 0.267 | 1.000 | 0.533 | 1.000 | 0.956 | 0.556 | 0.956 | 0.910 | 0.333 | 0.667 | 0.000 |
+| reliable | S | 15 | 3 | 0.889 | 0.667 | 1.000 | 1.000 | 1.000 | 1.000 | 0.889 | 1.000 | 0.988 | 1.000 | 0.000 | 0.000 |
+| reliable | N | 15 | 3 | 0.000 | 0.000 | 0.000 | 0.000 | 0.222 | 0.000 | 0.000 | 0.000 | 0.590 | 0.000 | 0.000 | 0.000 |
+
+## RQ2: does the check stop failing plans?
+
+| stratum | gate | n | n_failing_plans | TPR | FPR | precision | flag_rate | auroc |
+|---|---|---|---|---|---|---|---|---|
+| all | B (same-LLM check) | 100 | 95 | 0.958 | 0.600 | 0.968 | 0.940 |  |
+| all | C | 100 | 95 | 1.000 | 1.000 | 0.950 | 1.000 |  |
+| all | C-RM0.1 | 100 | 95 | 1.000 | 1.000 | 0.950 | 1.000 |  |
+| all | C-ENS | 100 | 95 | 1.000 | 1.000 | 0.950 | 1.000 |  |
+| all | C+R0.05 | 100 | 95 | 1.000 | 1.000 | 0.950 | 1.000 |  |
+| all | C+R0.1 | 100 | 95 | 1.000 | 1.000 | 0.950 | 1.000 |  |
+| all | C tau=0.7 | 100 | 95 | 1.000 | 1.000 | 0.950 | 1.000 |  |
+| all | C tau=0.9 | 100 | 95 | 1.000 | 1.000 | 0.950 | 1.000 |  |
+| all | AUROC of 1 - min_p (Assurer score) | 100 | 95 |  |  |  |  | 0.726 |
+| feasible | B (same-LLM check) | 70 | 65 | 0.938 | 0.600 | 0.953 | 0.914 |  |
+| feasible | C | 70 | 65 | 1.000 | 1.000 | 0.929 | 1.000 |  |
+| feasible | C-RM0.1 | 70 | 65 | 1.000 | 1.000 | 0.929 | 1.000 |  |
+| feasible | C-ENS | 70 | 65 | 1.000 | 1.000 | 0.929 | 1.000 |  |
+| feasible | C+R0.05 | 70 | 65 | 1.000 | 1.000 | 0.929 | 1.000 |  |
+| feasible | C+R0.1 | 70 | 65 | 1.000 | 1.000 | 0.929 | 1.000 |  |
+| feasible | C tau=0.7 | 70 | 65 | 1.000 | 1.000 | 0.929 | 1.000 |  |
+| feasible | C tau=0.9 | 70 | 65 | 1.000 | 1.000 | 0.929 | 1.000 |  |
+| feasible | AUROC of 1 - min_p (Assurer score) | 70 | 65 |  |  |  |  | 0.695 |
+| infeasible | B (same-LLM check) | 30 | 30 | 1.000 | 0.000 | 1.000 | 1.000 |  |
+| infeasible | C | 30 | 30 | 1.000 | 0.000 | 1.000 | 1.000 |  |
+| infeasible | C-RM0.1 | 30 | 30 | 1.000 | 0.000 | 1.000 | 1.000 |  |
+| infeasible | C-ENS | 30 | 30 | 1.000 | 0.000 | 1.000 | 1.000 |  |
+| infeasible | C+R0.05 | 30 | 30 | 1.000 | 0.000 | 1.000 | 1.000 |  |
+| infeasible | C+R0.1 | 30 | 30 | 1.000 | 0.000 | 1.000 | 1.000 |  |
+| infeasible | C tau=0.7 | 30 | 30 | 1.000 | 0.000 | 1.000 | 1.000 |  |
+| infeasible | C tau=0.9 | 30 | 30 | 1.000 | 0.000 | 1.000 | 1.000 |  |
+| reliable | B (same-LLM check) | 15 | 14 | 0.929 | 1.000 | 0.929 | 0.933 |  |
+| reliable | C | 15 | 14 | 1.000 | 1.000 | 0.933 | 1.000 |  |
+| reliable | C-RM0.1 | 15 | 14 | 1.000 | 1.000 | 0.933 | 1.000 |  |
+| reliable | C-ENS | 15 | 14 | 1.000 | 1.000 | 0.933 | 1.000 |  |
+| reliable | C+R0.05 | 15 | 14 | 1.000 | 1.000 | 0.933 | 1.000 |  |
+| reliable | C+R0.1 | 15 | 14 | 1.000 | 1.000 | 0.933 | 1.000 |  |
+| reliable | C tau=0.7 | 15 | 14 | 1.000 | 1.000 | 0.933 | 1.000 |  |
+| reliable | C tau=0.9 | 15 | 14 | 1.000 | 1.000 | 0.933 | 1.000 |  |
+| reliable | AUROC of 1 - min_p (Assurer score) | 15 | 14 |  |  |  |  | 0.429 |
+
+## RQ2: counterfactual repair
+
+| stratum | n_repairs | sr_after_repair | success_after_repair | sr_of_original_plans | mean_l1_change |
+|---|---|---|---|---|---|
+| all | 75 | 0.324 | 0.240 | 0.111 | 0.275 |
+| feasible | 60 | 0.333 | 0.250 | 0.139 | 0.268 |
+| infeasible | 15 | 0.289 | 0.200 | 0.000 | 0.306 |
+| reliable | 15 | 0.311 | 0.267 | 0.067 | 0.266 |
+
+## RQ2: calibration (Assurer p vs simulation)
+
+| requirement | n | brier | ece | mean_p | mean_sim_rate |
+|---|---|---|---|---|---|
+| R1 | 100 | 0.023 | 0.057 | 0.649 | 0.633 |
+| R2 | 100 | 0.043 | 0.081 | 0.583 | 0.567 |
+| R3 | 100 | 0.047 | 0.074 | 0.197 | 0.133 |
+| R4 | 100 | 0.058 | 0.069 | 0.521 | 0.453 |
+| all4 (product of p) | 100 | 0.034 |  | 0.106 | 0.087 |
+
+## RQ2: risk margin of accepted plans
+
+_(empty)_
+
+## RQ2: LLM rationale vs models
+
+| group | n_claims | consistent_share | change_mismatch_share | n_plans | failure_rate |
+|---|---|---|---|---|---|
+| all claims | 712.000 | 0.513 | 0.021 |  |  |
+| plans with inconsistent claim = False |  |  |  | 7.000 | 0.857 |
+| plans with inconsistent claim = True |  |  |  | 93.000 | 0.957 |
+
+## RQ3: overhead
+
+| quantity | n | median | mean | p95 |
+|---|---|---|---|---|
+| Assurer total (ms) | 100 | 126.147 | 124.973 | 135.289 |
+|   predict (ms) | 100 | 0.745 | 0.752 | 0.818 |
+|   SHAP (ms) | 100 | 83.877 | 84.737 | 88.336 |
+|   risk CF (ms) | 100 | 1.511 | 1.538 | 1.733 |
+|   plan CF / repair (ms) | 100 | 37.823 | 35.811 | 43.508 |
+| Planner LLM call (s) | 100 | 10.109 | 10.356 | 12.525 |
+| B extra LLM time (s) | 100 | 35.356 | 32.500 | 38.275 |
+| B extra LLM calls | 100 | 5.000 | 4.620 | 5.000 |
+
+## Paired tests (Holm-corrected)
+
+| stratum | comparison | n | sr_diff | p_wilcoxon_sr | A12_sr | p_mcnemar_success | mcnemar_table | qd_diff | p_wilcoxon_qd | A12_qd | p_wilcoxon_sr_holm | p_mcnemar_success_holm | p_wilcoxon_qd_holm |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | C vs A | 100 | 0.240 | 0.000 | 0.722 | 0.001 | [[1, 22], [4, 73]] | 0.297 | 0.000 | 0.919 | 0.000 | 0.002 | 0.000 |
+| all | C vs B | 100 | -0.140 | 0.010 | 0.371 | 0.001 | [[10, 13], [38, 39]] | -0.077 | 0.000 | 0.250 | 0.019 | 0.002 | 0.000 |
+| all | B vs A | 100 | 0.380 | 0.000 | 0.829 | 0.000 | [[4, 44], [1, 51]] | 0.374 | 0.000 | 0.957 | 0.000 | 0.000 | 0.000 |
+| all | C vs C-CF | 100 | -0.207 | 0.000 | 0.311 | 0.000 | [[18, 5], [37, 40]] | -0.126 | 0.000 | 0.125 | 0.000 | 0.000 | 0.000 |
+| all | C vs S | 100 | -0.207 | 0.000 | 0.311 | 0.000 | [[18, 5], [37, 40]] | -0.126 | 0.000 | 0.125 | 0.000 | 0.000 | 0.000 |
+| feasible | C vs A | 70 | 0.262 | 0.000 | 0.729 | 0.003 | [[1, 19], [4, 46]] | 0.269 | 0.000 | 0.919 | 0.000 | 0.003 | 0.000 |
+| feasible | C vs B | 70 | -0.186 | 0.013 | 0.340 | 0.000 | [[10, 10], [37, 13]] | -0.077 | 0.000 | 0.239 | 0.019 | 0.000 | 0.000 |
+| feasible | B vs A | 70 | 0.448 | 0.000 | 0.852 | 0.000 | [[4, 43], [1, 22]] | 0.346 | 0.000 | 0.940 | 0.000 | 0.000 | 0.000 |
+| feasible | C vs C-CF | 70 | -0.286 | 0.000 | 0.253 | 0.000 | [[18, 2], [37, 13]] | -0.141 | 0.000 | 0.071 | 0.000 | 0.000 | 0.000 |
+| feasible | C vs S | 70 | -0.286 | 0.000 | 0.253 | 0.000 | [[18, 2], [37, 13]] | -0.141 | 0.000 | 0.071 | 0.000 | 0.000 | 0.000 |
+
+[21:26:30] stage analyze done in 1.5s
+{
+ "n_situations": 20,
+ "feasible_share": 0.7,
+ "planner_calls": 100,
+ "json_valid_rate": 1.0,
+ "clamped_plans": 0,
+ "planner_latency_s": {
+  "median": 10.109,
+  "p95": 12.524999999999999
+ },
+ "A_success_feasible": 0.07142857142857142,
+ "A_success_infeasible": 0.0,
+ "A_sr_feasible_mean": 0.11904761904761903,
+ "C_decisions": {
+  "REPAIR": 0.75,
+  "FALLBACK": 0.25
+ },
+ "B_decisions": {
+  "FALLBACK": 0.8,
+  "REVISED": 0.14,
+  "ACCEPT": 0.06
+ },
+ "plan_cf_mean": {
+  "cruise speed": 44.28,
+  "image resolution": 58.63,
+  "illuminance": 41.25,
+  "controls responsiveness": 50.99
+ },
+ "plan_cf_std_within_situation": 21.945540183608415,
+ "advice": [
+  "No blocking issue detected by the automatic rules; inspect plans and artifacts manually."
+ ]
+}
+3 example cases -> analysis/example_cases.json

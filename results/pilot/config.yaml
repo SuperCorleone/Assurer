@@ -1,0 +1,79 @@
+run_id: pilot
+results_dir: results
+dataset: data/dataset5000.csv
+seed: 42
+split:
+  test_size: 0.4
+  random_state: 42
+situations:
+  n: 20
+  seed: 7
+  pool_size: 200
+  feasible_fraction: 0.7
+  feasible_min_sr: 0.5
+  require_violation: true
+oracle:
+  thresholds: v1
+  check: hdi
+  reps: 3
+  feasibility_reps: 6
+  workers: 30
+  n_steps: 10000
+  base_seed: 2026
+  cache: null
+assurer:
+  tau: 0.8
+  candidates:
+  - gbm
+  - hgb
+  - rf
+  monotone_cf: false
+  repair_margin: 0.0
+  robust_repair: false
+  repair_margins:
+  - 0.1
+  ensemble_variant: true
+  ensemble_members:
+  - gbm
+  - hgb
+  - rf
+  cv_folds: 5
+  calibrate: false
+  background_size: 100
+  top_k: 3
+  grid_step: 10
+  refine_step: 2
+  risk_step: 1.0
+  rho:
+  - 0.05
+  - 0.1
+  tau_sensitivity:
+  - 0.7
+  - 0.8
+  - 0.9
+  fallback:
+  - 5.0
+  - 100.0
+  - 100.0
+  - 100.0
+  fallback_grid_step: 20
+llm:
+  backend: openai
+  base_url: http://127.0.0.1:8000/v1
+  api_key: EMPTY
+  model: Qwen/Qwen3.5-9B
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  max_tokens: 1024
+  enable_thinking: false
+  structured_output: json_schema
+  timeout: 120
+  max_retries: 3
+  concurrency: 16
+  k: 5
+  seed: 1234
+  cache: null
+selfcheck:
+  max_revisions: 2

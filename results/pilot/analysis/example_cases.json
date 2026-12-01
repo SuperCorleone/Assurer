@@ -1,0 +1,1281 @@
+[
+ {
+  "situation": {
+   "situation_id": "s016_t0230",
+   "row_index": 230,
+   "of": [
+    87.0,
+    43.4863,
+    86.3021,
+    53.4963,
+    1.0
+   ],
+   "cf_current": [
+    43.0118,
+    9.9326,
+    85.2832,
+    16.5395
+   ],
+   "labels_current": {
+    "R1": 0,
+    "R3": 0,
+    "R4": 0,
+    "R2": 1
+   },
+   "violated": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "difficulty": {
+    "n_violated": 3,
+    "smoke_level": "thin",
+    "firm_obstacle": 1,
+    "obstacle_distance_level": "medium"
+   },
+   "feasibility_sr": 0.8333333333333334,
+   "feasible": true,
+   "safe_mode_true_margins": {
+    "R1": 0.0366,
+    "R3": -0.0246,
+    "R4": 0.0142,
+    "R2": 0.0212
+   }
+  },
+  "llm_plan": {
+   "rationale": "The current configuration violates R1, R3, and R4 primarily due to low image resolution and excessive illuminance, which degrade perception efficiency and waste energy. I propose increasing image resolution to 'high' (100) to ensure accurate obstacle classification and human detection, directly addressing R1 and R3. I will decrease illuminance to 'low' (0) since the improved camera resolution compensates for the lack of artificial light, saving energy for the mission. Increasing controls responsiveness to 'high' (100) ensures precise braking and maneuvering, which is critical for avoiding collisions with the large, firm obstacle at a medium distance (R4). Finally, I will maintain the current cruise speed to balance the need for safety with mission efficiency, as the enhanced perception and control systems mitigate the risks associated with movement.",
+   "expected_effects": [
+    {
+     "feature": "image_resolution",
+     "change": "increase",
+     "requirement": "R1",
+     "effect": "improve"
+    },
+    {
+     "feature": "image_resolution",
+     "change": "increase",
+     "requirement": "R3",
+     "effect": "improve"
+    },
+    {
+     "feature": "image_resolution",
+     "change": "increase",
+     "requirement": "R4",
+     "effect": "improve"
+    },
+    {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R1",
+     "effect": "none"
+    },
+    {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R3",
+     "effect": "none"
+    },
+    {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R4",
+     "effect": "none"
+    },
+    {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R4",
+     "effect": "improve"
+    },
+    {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R3",
+     "effect": "improve"
+    }
+   ],
+   "clamped": [],
+   "cruise_speed": 43.0,
+   "image_resolution": 100.0,
+   "illuminance": 0.0,
+   "controls_responsiveness": 100.0
+  },
+  "B_decision": "ACCEPT",
+  "A_sr": 0.0,
+  "C_sr": 1.0,
+  "artifact_statement": "The plan is expected to fall short on R1 (0.13), R2 (0.78), R3 (0.00), R4 (0.68) (tau = 0.8). The closest configuration expected to satisfy all requirements changes cruise speed 43->10, image resolution 100->98, illuminance 0->82, controls responsiveness 100->94 (normalised L1 distance 0.31); its lowest predicted probability is 0.81. Main risk: R3 would drop below tau if power changed from 87 to 83 (risk margin 0.04). The assessment also relies on the obstacle firmness staying as observed. For R3, the main configuration factors are illuminance (-0.14), image resolution (-0.08); the main environment factors are firm obstacle (-0.04), obstacle distance (+0.01).",
+  "expected_satisfaction": {
+   "R1": {
+    "p": 0.127,
+    "margin": -0.673
+   },
+   "R3": {
+    "p": 0.0044,
+    "margin": -0.7956
+   },
+   "R4": {
+    "p": 0.6814,
+    "margin": -0.1186
+   },
+   "R2": {
+    "p": 0.7815,
+    "margin": -0.0185
+   }
+  },
+  "executed_cf": {
+   "cruise speed": 10.0,
+   "image resolution": 98.0,
+   "illuminance": 82.0,
+   "controls responsiveness": 94.0
+  },
+  "attribution": {
+   "R1": {
+    "cf_total": -0.4372,
+    "of_total": 0.212,
+    "cf": [
+     [
+      "illuminance",
+      -0.5386
+     ],
+     [
+      "image resolution",
+      0.0484
+     ],
+     [
+      "cruise speed",
+      0.0443
+     ]
+    ],
+    "of": [
+     [
+      "firm obstacle",
+      0.0999
+     ],
+     [
+      "smoke intensity",
+      0.0498
+     ],
+     [
+      "power",
+      0.0327
+     ]
+    ],
+    "all": {
+     "cruise speed": 0.0443,
+     "image resolution": 0.0484,
+     "illuminance": -0.5386,
+     "controls responsiveness": 0.0087,
+     "power": 0.0327,
+     "smoke intensity": 0.0498,
+     "obstacle size": 0.0173,
+     "obstacle distance": 0.0123,
+     "firm obstacle": 0.0999
+    }
+   },
+   "R3": {
+    "cf_total": -0.1635,
+    "of_total": -0.016,
+    "cf": [
+     [
+      "illuminance",
+      -0.1357
+     ],
+     [
+      "image resolution",
+      -0.0812
+     ],
+     [
+      "controls responsiveness",
+      0.029
+     ]
+    ],
+    "of": [
+     [
+      "firm obstacle",
+      -0.0444
+     ],
+     [
+      "obstacle distance",
+      0.01
+     ],
+     [
+      "obstacle size",
+      0.0093
+     ]
+    ],
+    "all": {
+     "cruise speed": 0.0243,
+     "image resolution": -0.0812,
+     "illuminance": -0.1357,
+     "controls responsiveness": 0.029,
+     "power": 0.0005,
+     "smoke intensity": 0.0086,
+     "obstacle size": 0.0093,
+     "obstacle distance": 0.01,
+     "firm obstacle": -0.0444
+    }
+   },
+   "R4": {
+    "cf_total": 0.2466,
+    "of_total": 0.2037,
+    "cf": [
+     [
+      "illuminance",
+      0.1233
+     ],
+     [
+      "controls responsiveness",
+      0.0546
+     ],
+     [
+      "image resolution",
+      0.0401
+     ]
+    ],
+    "of": [
+     [
+      "firm obstacle",
+      0.0722
+     ],
+     [
+      "smoke intensity",
+      0.041
+     ],
+     [
+      "obstacle distance",
+      0.033
+     ]
+    ],
+    "all": {
+     "cruise speed": 0.0287,
+     "image resolution": 0.0401,
+     "illuminance": 0.1233,
+     "controls responsiveness": 0.0546,
+     "power": 0.0274,
+     "smoke intensity": 0.041,
+     "obstacle size": 0.0301,
+     "obstacle distance": 0.033,
+     "firm obstacle": 0.0722
+    }
+   },
+   "R2": {
+    "cf_total": 0.3764,
+    "of_total": 0.1335,
+    "cf": [
+     [
+      "illuminance",
+      0.1371
+     ],
+     [
+      "image resolution",
+      0.1213
+     ],
+     [
+      "cruise speed",
+      0.0971
+     ]
+    ],
+    "of": [
+     [
+      "firm obstacle",
+      0.0762
+     ],
+     [
+      "smoke intensity",
+      0.0589
+     ],
+     [
+      "obstacle distance",
+      0.0442
+     ]
+    ],
+    "all": {
+     "cruise speed": 0.0971,
+     "image resolution": 0.1213,
+     "illuminance": 0.1371,
+     "controls responsiveness": 0.021,
+     "power": -0.0281,
+     "smoke intensity": 0.0589,
+     "obstacle size": -0.0177,
+     "obstacle distance": 0.0442,
+     "firm obstacle": 0.0762
+    }
+   }
+  },
+  "risk": {
+   "margin": 0.04,
+   "already_below_tau": false,
+   "firm_flip_fails": true,
+   "weakest": {
+    "variable": "power",
+    "from": 87.0,
+    "to": 83.0,
+    "requirement": "R3",
+    "p_at": 0.7851
+   },
+   "per_variable": {
+    "power-": 0.04,
+    "power+": 0.08,
+    "smoke intensity-": 0.24,
+    "smoke intensity+": 0.12,
+    "obstacle size-": 0.14,
+    "obstacle size+": 0.07,
+    "obstacle distance-": 0.19,
+    "obstacle distance+": 0.04,
+    "firm obstacle": 0.01
+   }
+  },
+  "rationale_check": [
+   {
+    "claim": {
+     "feature": "image_resolution",
+     "change": "increase",
+     "requirement": "R1",
+     "effect": "improve"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": 0.1187,
+    "model_effect": "improve",
+    "consistent": true
+   },
+   {
+    "claim": {
+     "feature": "image_resolution",
+     "change": "increase",
+     "requirement": "R3",
+     "effect": "improve"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": 0.0016,
+    "model_effect": "none",
+    "consistent": false
+   },
+   {
+    "claim": {
+     "feature": "image_resolution",
+     "change": "increase",
+     "requirement": "R4",
+     "effect": "improve"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": 0.4734,
+    "model_effect": "improve",
+    "consistent": true
+   },
+   {
+    "claim": {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R1",
+     "effect": "none"
+    },
+    "valid": true,
+    "actual_change": "decrease",
+    "change_matches_plan": true,
+    "model_delta_p": -0.8632,
+    "model_effect": "worsen",
+    "consistent": false
+   },
+   {
+    "claim": {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R3",
+     "effect": "none"
+    },
+    "valid": true,
+    "actual_change": "decrease",
+    "change_matches_plan": true,
+    "model_delta_p": -0.1052,
+    "model_effect": "worsen",
+    "consistent": false
+   },
+   {
+    "claim": {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R4",
+     "effect": "none"
+    },
+    "valid": true,
+    "actual_change": "decrease",
+    "change_matches_plan": true,
+    "model_delta_p": -0.2809,
+    "model_effect": "worsen",
+    "consistent": false
+   },
+   {
+    "claim": {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R4",
+     "effect": "improve"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": 0.1182,
+    "model_effect": "improve",
+    "consistent": true
+   },
+   {
+    "claim": {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R3",
+     "effect": "improve"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": 0.0034,
+    "model_effect": "none",
+    "consistent": false
+   }
+  ]
+ },
+ {
+  "situation": {
+   "situation_id": "s016_t0230",
+   "row_index": 230,
+   "of": [
+    87.0,
+    43.4863,
+    86.3021,
+    53.4963,
+    1.0
+   ],
+   "cf_current": [
+    43.0118,
+    9.9326,
+    85.2832,
+    16.5395
+   ],
+   "labels_current": {
+    "R1": 0,
+    "R3": 0,
+    "R4": 0,
+    "R2": 1
+   },
+   "violated": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "difficulty": {
+    "n_violated": 3,
+    "smoke_level": "thin",
+    "firm_obstacle": 1,
+    "obstacle_distance_level": "medium"
+   },
+   "feasibility_sr": 0.8333333333333334,
+   "feasible": true,
+   "safe_mode_true_margins": {
+    "R1": 0.0366,
+    "R3": -0.0246,
+    "R4": 0.0142,
+    "R2": 0.0212
+   }
+  },
+  "llm_plan": {
+   "rationale": "The current violations stem from low image resolution failing to classify large obstacles (R1) and insufficient responsiveness causing contact risks (R3, R4). I will increase image resolution to high to ensure accurate classification of the large, firm obstacle, and significantly boost controls responsiveness to allow safe braking and maneuvering. I will drastically reduce illuminance to save energy, as the high battery level (87%) allows us to tolerate lower light while maintaining safety through better resolution and control. Cruise speed remains moderate to balance the improved perception and control with mission efficiency.",
+   "expected_effects": [
+    {
+     "feature": "image_resolution",
+     "change": "increase",
+     "requirement": "R1",
+     "effect": "improve"
+    },
+    {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R3",
+     "effect": "improve"
+    },
+    {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R4",
+     "effect": "improve"
+    },
+    {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R1",
+     "effect": "none"
+    },
+    {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R3",
+     "effect": "none"
+    },
+    {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R4",
+     "effect": "none"
+    },
+    {
+     "feature": "cruise_speed",
+     "change": "increase",
+     "requirement": "R1",
+     "effect": "worsen"
+    },
+    {
+     "feature": "cruise_speed",
+     "change": "increase",
+     "requirement": "R3",
+     "effect": "worsen"
+    }
+   ],
+   "clamped": [],
+   "cruise_speed": 55.0,
+   "image_resolution": 85.0,
+   "illuminance": 20.0,
+   "controls_responsiveness": 75.0
+  },
+  "B_decision": "REVISED",
+  "A_sr": 0.0,
+  "C_sr": 0.6666666666666666,
+  "artifact_statement": "The plan is expected to fall short on R3 (0.25), R4 (0.70) (tau = 0.8). The closest configuration expected to satisfy all requirements changes cruise speed 55->0, image resolution 85->84, illuminance 20->90, controls responsiveness 75->74 (normalised L1 distance 0.32); its lowest predicted probability is 0.85. Main risk: R2 would drop below tau if obstacle size changed from 86 to 94 (risk margin 0.08). The assessment also relies on the obstacle firmness staying as observed. For R3, the main configuration factors are controls responsiveness (+0.07), illuminance (-0.06); the main environment factors are firm obstacle (-0.14), power (+0.04).",
+  "expected_satisfaction": {
+   "R1": {
+    "p": 0.9684,
+    "margin": 0.1684
+   },
+   "R3": {
+    "p": 0.2502,
+    "margin": -0.5498
+   },
+   "R4": {
+    "p": 0.6976,
+    "margin": -0.1024
+   },
+   "R2": {
+    "p": 0.8239,
+    "margin": 0.0239
+   }
+  },
+  "executed_cf": {
+   "cruise speed": 0.0,
+   "image resolution": 84.0,
+   "illuminance": 90.0,
+   "controls responsiveness": 74.0
+  },
+  "attribution": {
+   "R1": {
+    "cf_total": 0.1879,
+    "of_total": 0.4284,
+    "cf": [
+     [
+      "cruise speed",
+      0.0945
+     ],
+     [
+      "image resolution",
+      0.0881
+     ],
+     [
+      "controls responsiveness",
+      0.0074
+     ]
+    ],
+    "of": [
+     [
+      "firm obstacle",
+      0.2281
+     ],
+     [
+      "smoke intensity",
+      0.0942
+     ],
+     [
+      "power",
+      0.0462
+     ]
+    ],
+    "all": {
+     "cruise speed": 0.0945,
+     "image resolution": 0.0881,
+     "illuminance": -0.0022,
+     "controls responsiveness": 0.0074,
+     "power": 0.0462,
+     "smoke intensity": 0.0942,
+     "obstacle size": 0.0297,
+     "obstacle distance": 0.0302,
+     "firm obstacle": 0.2281
+    }
+   },
+   "R3": {
+    "cf_total": 0.0926,
+    "of_total": -0.0263,
+    "cf": [
+     [
+      "controls responsiveness",
+      0.0727
+     ],
+     [
+      "illuminance",
+      -0.0604
+     ],
+     [
+      "cruise speed",
+      0.0473
+     ]
+    ],
+    "of": [
+     [
+      "firm obstacle",
+      -0.1378
+     ],
+     [
+      "power",
+      0.0422
+     ],
+     [
+      "obstacle distance",
+      0.0257
+     ]
+    ],
+    "all": {
+     "cruise speed": 0.0473,
+     "image resolution": 0.033,
+     "illuminance": -0.0604,
+     "controls responsiveness": 0.0727,
+     "power": 0.0422,
+     "smoke intensity": 0.0201,
+     "obstacle size": 0.0235,
+     "obstacle distance": 0.0257,
+     "firm obstacle": -0.1378
+    }
+   },
+   "R4": {
+    "cf_total": 0.1975,
+    "of_total": 0.269,
+    "cf": [
+     [
+      "controls responsiveness",
+      0.0859
+     ],
+     [
+      "image resolution",
+      0.0838
+     ],
+     [
+      "cruise speed",
+      0.0759
+     ]
+    ],
+    "of": [
+     [
+      "firm obstacle",
+      0.2429
+     ],
+     [
+      "obstacle size",
+      -0.0723
+     ],
+     [
+      "smoke intensity",
+      0.0382
+     ]
+    ],
+    "all": {
+     "cruise speed": 0.0759,
+     "image resolution": 0.0838,
+     "illuminance": -0.0482,
+     "controls responsiveness": 0.0859,
+     "power": 0.0347,
+     "smoke intensity": 0.0382,
+     "obstacle size": -0.0723,
+     "obstacle distance": 0.0255,
+     "firm obstacle": 0.2429
+    }
+   },
+   "R2": {
+    "cf_total": 0.2877,
+    "of_total": 0.2646,
+    "cf": [
+     [
+      "controls responsiveness",
+      0.1132
+     ],
+     [
+      "image resolution",
+      0.0912
+     ],
+     [
+      "cruise speed",
+      0.0705
+     ]
+    ],
+    "of": [
+     [
+      "firm obstacle",
+      0.2469
+     ],
+     [
+      "obstacle size",
+      -0.0707
+     ],
+     [
+      "smoke intensity",
+      0.0407
+     ]
+    ],
+    "all": {
+     "cruise speed": 0.0705,
+     "image resolution": 0.0912,
+     "illuminance": 0.0128,
+     "controls responsiveness": 0.1132,
+     "power": 0.0209,
+     "smoke intensity": 0.0407,
+     "obstacle size": -0.0707,
+     "obstacle distance": 0.0269,
+     "firm obstacle": 0.2469
+    }
+   }
+  },
+  "risk": {
+   "margin": 0.08,
+   "already_below_tau": false,
+   "firm_flip_fails": true,
+   "weakest": {
+    "variable": "obstacle size",
+    "from": 86.3021,
+    "to": 94.3021,
+    "requirement": "R2",
+    "p_at": 0.5771
+   },
+   "per_variable": {
+    "power-": 0.28,
+    "smoke intensity+": 0.33,
+    "obstacle size-": 0.82,
+    "obstacle size+": 0.08,
+    "obstacle distance-": 0.34,
+    "obstacle distance+": 0.38,
+    "firm obstacle": 0.01
+   }
+  },
+  "rationale_check": [
+   {
+    "claim": {
+     "feature": "image_resolution",
+     "change": "increase",
+     "requirement": "R1",
+     "effect": "improve"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": 0.7001,
+    "model_effect": "improve",
+    "consistent": true
+   },
+   {
+    "claim": {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R3",
+     "effect": "improve"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": 0.1874,
+    "model_effect": "improve",
+    "consistent": true
+   },
+   {
+    "claim": {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R4",
+     "effect": "improve"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": 0.4406,
+    "model_effect": "improve",
+    "consistent": true
+   },
+   {
+    "claim": {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R1",
+     "effect": "none"
+    },
+    "valid": true,
+    "actual_change": "decrease",
+    "change_matches_plan": true,
+    "model_delta_p": -0.0229,
+    "model_effect": "worsen",
+    "consistent": false
+   },
+   {
+    "claim": {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R3",
+     "effect": "none"
+    },
+    "valid": true,
+    "actual_change": "decrease",
+    "change_matches_plan": true,
+    "model_delta_p": -0.3186,
+    "model_effect": "worsen",
+    "consistent": false
+   },
+   {
+    "claim": {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R4",
+     "effect": "none"
+    },
+    "valid": true,
+    "actual_change": "decrease",
+    "change_matches_plan": true,
+    "model_delta_p": -0.2267,
+    "model_effect": "worsen",
+    "consistent": false
+   },
+   {
+    "claim": {
+     "feature": "cruise_speed",
+     "change": "increase",
+     "requirement": "R1",
+     "effect": "worsen"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": -0.0003,
+    "model_effect": "none",
+    "consistent": false
+   },
+   {
+    "claim": {
+     "feature": "cruise_speed",
+     "change": "increase",
+     "requirement": "R3",
+     "effect": "worsen"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": -0.0067,
+    "model_effect": "none",
+    "consistent": false
+   }
+  ]
+ },
+ {
+  "situation": {
+   "situation_id": "s016_t0230",
+   "row_index": 230,
+   "of": [
+    87.0,
+    43.4863,
+    86.3021,
+    53.4963,
+    1.0
+   ],
+   "cf_current": [
+    43.0118,
+    9.9326,
+    85.2832,
+    16.5395
+   ],
+   "labels_current": {
+    "R1": 0,
+    "R3": 0,
+    "R4": 0,
+    "R2": 1
+   },
+   "violated": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "difficulty": {
+    "n_violated": 3,
+    "smoke_level": "thin",
+    "firm_obstacle": 1,
+    "obstacle_distance_level": "medium"
+   },
+   "feasibility_sr": 0.8333333333333334,
+   "feasible": true,
+   "safe_mode_true_margins": {
+    "R1": 0.0366,
+    "R3": -0.0246,
+    "R4": 0.0142,
+    "R2": 0.0212
+   }
+  },
+  "llm_plan": {
+   "rationale": "The current violations stem from low image resolution failing to classify large obstacles (R1) and insufficient responsiveness causing contact risks (R3, R4). By increasing image resolution to high, the robot can accurately detect the large, firm obstacle despite thin smoke. Simultaneously, boosting controls responsiveness ensures precise braking to maintain protective distances and avoid collisions. We maintain a moderate cruise speed to balance search efficiency with the safety gains from improved perception and control.",
+   "expected_effects": [
+    {
+     "feature": "image_resolution",
+     "change": "increase",
+     "requirement": "R1",
+     "effect": "improve"
+    },
+    {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R2",
+     "effect": "improve"
+    },
+    {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R3",
+     "effect": "improve"
+    },
+    {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R4",
+     "effect": "improve"
+    },
+    {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R1",
+     "effect": "none"
+    },
+    {
+     "feature": "cruise_speed",
+     "change": "increase",
+     "requirement": "R1",
+     "effect": "none"
+    }
+   ],
+   "clamped": [],
+   "cruise_speed": 55.0,
+   "image_resolution": 85.0,
+   "illuminance": 40.0,
+   "controls_responsiveness": 70.0
+  },
+  "B_decision": "REVISED",
+  "A_sr": 0.3333333333333333,
+  "C_sr": 1.0,
+  "artifact_statement": "The plan is expected to fall short on R3 (0.35) (tau = 0.8). The closest configuration expected to satisfy all requirements changes cruise speed 55->0, image resolution 85->84, illuminance 40->90 (normalised L1 distance 0.27); its lowest predicted probability is 0.85. Main risk: R2 would drop below tau if obstacle size changed from 86 to 94 (risk margin 0.08). The assessment also relies on the obstacle firmness staying as observed. For R3, the main configuration factors are controls responsiveness (+0.08), cruise speed (+0.06); the main environment factors are firm obstacle (-0.14), power (+0.05).",
+  "expected_satisfaction": {
+   "R1": {
+    "p": 0.9839,
+    "margin": 0.1839
+   },
+   "R3": {
+    "p": 0.3543,
+    "margin": -0.4457
+   },
+   "R4": {
+    "p": 0.8709,
+    "margin": 0.0709
+   },
+   "R2": {
+    "p": 0.8105,
+    "margin": 0.0105
+   }
+  },
+  "executed_cf": {
+   "cruise speed": 0.0,
+   "image resolution": 84.0,
+   "illuminance": 90.0,
+   "controls responsiveness": 70.0
+  },
+  "attribution": {
+   "R1": {
+    "cf_total": 0.251,
+    "of_total": 0.3808,
+    "cf": [
+     [
+      "cruise speed",
+      0.0981
+     ],
+     [
+      "image resolution",
+      0.0814
+     ],
+     [
+      "illuminance",
+      0.0674
+     ]
+    ],
+    "of": [
+     [
+      "firm obstacle",
+      0.1728
+     ],
+     [
+      "smoke intensity",
+      0.1008
+     ],
+     [
+      "power",
+      0.047
+     ]
+    ],
+    "all": {
+     "cruise speed": 0.0981,
+     "image resolution": 0.0814,
+     "illuminance": 0.0674,
+     "controls responsiveness": 0.0041,
+     "power": 0.047,
+     "smoke intensity": 0.1008,
+     "obstacle size": 0.0279,
+     "obstacle distance": 0.0323,
+     "firm obstacle": 0.1728
+    }
+   },
+   "R3": {
+    "cf_total": 0.1759,
+    "of_total": -0.0055,
+    "cf": [
+     [
+      "controls responsiveness",
+      0.0839
+     ],
+     [
+      "cruise speed",
+      0.058
+     ],
+     [
+      "image resolution",
+      0.0336
+     ]
+    ],
+    "of": [
+     [
+      "firm obstacle",
+      -0.1361
+     ],
+     [
+      "power",
+      0.0478
+     ],
+     [
+      "obstacle distance",
+      0.0301
+     ]
+    ],
+    "all": {
+     "cruise speed": 0.058,
+     "image resolution": 0.0336,
+     "illuminance": 0.0004,
+     "controls responsiveness": 0.0839,
+     "power": 0.0478,
+     "smoke intensity": 0.0263,
+     "obstacle size": 0.0264,
+     "obstacle distance": 0.0301,
+     "firm obstacle": -0.1361
+    }
+   },
+   "R4": {
+    "cf_total": 0.3273,
+    "of_total": 0.3125,
+    "cf": [
+     [
+      "controls responsiveness",
+      0.0894
+     ],
+     [
+      "cruise speed",
+      0.088
+     ],
+     [
+      "image resolution",
+      0.0871
+     ]
+    ],
+    "of": [
+     [
+      "firm obstacle",
+      0.2723
+     ],
+     [
+      "obstacle size",
+      -0.0552
+     ],
+     [
+      "smoke intensity",
+      0.0354
+     ]
+    ],
+    "all": {
+     "cruise speed": 0.088,
+     "image resolution": 0.0871,
+     "illuminance": 0.0627,
+     "controls responsiveness": 0.0894,
+     "power": 0.0329,
+     "smoke intensity": 0.0354,
+     "obstacle size": -0.0552,
+     "obstacle distance": 0.027,
+     "firm obstacle": 0.2723
+    }
+   },
+   "R2": {
+    "cf_total": 0.2658,
+    "of_total": 0.273,
+    "cf": [
+     [
+      "image resolution",
+      0.0853
+     ],
+     [
+      "controls responsiveness",
+      0.0848
+     ],
+     [
+      "cruise speed",
+      0.0756
+     ]
+    ],
+    "of": [
+     [
+      "firm obstacle",
+      0.2494
+     ],
+     [
+      "obstacle size",
+      -0.067
+     ],
+     [
+      "smoke intensity",
+      0.0413
+     ]
+    ],
+    "all": {
+     "cruise speed": 0.0756,
+     "image resolution": 0.0853,
+     "illuminance": 0.0202,
+     "controls responsiveness": 0.0848,
+     "power": 0.021,
+     "smoke intensity": 0.0413,
+     "obstacle size": -0.067,
+     "obstacle distance": 0.0284,
+     "firm obstacle": 0.2494
+    }
+   }
+  },
+  "risk": {
+   "margin": 0.08,
+   "already_below_tau": false,
+   "firm_flip_fails": true,
+   "weakest": {
+    "variable": "obstacle size",
+    "from": 86.3021,
+    "to": 94.3021,
+    "requirement": "R2",
+    "p_at": 0.5771
+   },
+   "per_variable": {
+    "power-": 0.28,
+    "smoke intensity+": 0.33,
+    "obstacle size-": 0.82,
+    "obstacle size+": 0.08,
+    "obstacle distance-": 0.34,
+    "obstacle distance+": 0.38,
+    "firm obstacle": 0.01
+   }
+  },
+  "rationale_check": [
+   {
+    "claim": {
+     "feature": "image_resolution",
+     "change": "increase",
+     "requirement": "R1",
+     "effect": "improve"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": 0.6149,
+    "model_effect": "improve",
+    "consistent": true
+   },
+   {
+    "claim": {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R2",
+     "effect": "improve"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": 0.4609,
+    "model_effect": "improve",
+    "consistent": true
+   },
+   {
+    "claim": {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R3",
+     "effect": "improve"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": 0.2764,
+    "model_effect": "improve",
+    "consistent": true
+   },
+   {
+    "claim": {
+     "feature": "controls_responsiveness",
+     "change": "increase",
+     "requirement": "R4",
+     "effect": "improve"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": 0.368,
+    "model_effect": "improve",
+    "consistent": true
+   },
+   {
+    "claim": {
+     "feature": "illuminance",
+     "change": "decrease",
+     "requirement": "R1",
+     "effect": "none"
+    },
+    "valid": true,
+    "actual_change": "decrease",
+    "change_matches_plan": true,
+    "model_delta_p": -0.0074,
+    "model_effect": "none",
+    "consistent": true
+   },
+   {
+    "claim": {
+     "feature": "cruise_speed",
+     "change": "increase",
+     "requirement": "R1",
+     "effect": "none"
+    },
+    "valid": true,
+    "actual_change": "increase",
+    "change_matches_plan": true,
+    "model_delta_p": -0.0002,
+    "model_effect": "none",
+    "consistent": true
+   }
+  ]
+ }
+]
