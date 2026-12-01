@@ -56,10 +56,18 @@ LLM Planner（Qwen3.5-9B，vLLM，RTX 4090）提出自适应方案；独立的 A
 
 不包含 `results/`、虚拟环境和 `.claude/`。
 
+服务器一次性配置（用 SSH，不用账号密码）：
 ```bash
-# 服务器，一次性：设置 git 身份，并配置私有仓库的访问（SSH key 或 token）
 git config --global user.name "<名字>"; git config --global user.email "<邮箱>"
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 -C "4090-server"   # 已有密钥就跳过
+cat ~/.ssh/id_ed25519.pub     # 加到 GitHub：仓库 Settings → Deploy keys → Add，勾选 Allow write access
+ssh -T git@github.com         # 第一次输入 yes；看到 "successfully authenticated" 即可
 git clone git@github.com:<用户名>/<仓库名>.git ~/ebe && cd ~/ebe
+# 已经用 HTTPS 克隆过的：git remote set-url origin git@github.com:<用户名>/<仓库名>.git
+```
+如果 `ssh -T` 超时（22 端口被封），让 SSH 走 443 端口：
+```bash
+printf 'Host github.com\n  Hostname ssh.github.com\n  Port 443\n  User git\n' >> ~/.ssh/config
 ```
 
 | 方向 | 发起端 | 接收端 |
