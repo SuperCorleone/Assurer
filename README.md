@@ -92,10 +92,9 @@ bash scripts/stop_llm.sh             # 用完后停止，释放显存
 
 ### 3.4 试验（目标：12/3 前完成）
 ```bash
-bash scripts/run_bg.sh configs/pilot.yaml     # 后台运行，约 15–20 分钟
-tail -f results/logs/pilot_*.log              # 看进度；Ctrl-c 只是退出查看，不影响运行
-kill -0 $(cat results/pilot.pid) && echo running || echo finished
-bash scripts/push_results.sh pilot            # 跑完后把结果推到 GitHub（模型和缓存不推）
+bash scripts/run_bg.sh configs/pilot.yaml     # 后台运行，约 15–20 分钟；会打印日志文件的确切路径
+bash scripts/run_status.sh pilot              # 随时查看：是否还在跑 + 最近的进度
+bash scripts/push_results.sh pilot            # 等 run_status 显示 not running 且日志里有 advice 后再推送
 ```
 - **规模**：20 个情境 × k=5，所有变体都跑。
 - **输出**：日志在 `results/logs/`，结果在 `results/pilot/`，最后会打印判断规则的结论（`ebe.analysis.pilot`）。

@@ -25,7 +25,7 @@ from typing import Iterable, Sequence
 
 import numpy as np
 
-from ebe.config import FEATURES, REQ_COLS
+from ebe.config import FEATURES, REQ_COLS, default_workers
 from ebe.utils import append_jsonl, read_jsonl, stable_int
 
 ROUND = 2  # decimals used for the cache key
@@ -115,6 +115,9 @@ def evaluate(X: Iterable[Sequence[float]], reps: int = 1, workers: int = 4,
                 if progress and (i % 20 == 0 or i == len(todo)):
                     print(f"[oracle] {i}/{len(todo)}  {time.time() - t0:.0f}s", file=sys.stderr, flush=True)
         else:
+            if method == "fork":
+                from ebe.oracle.simulator import _patch
+                _patch()                 # imports mdp_simulator/arviz once; children share the pages
             ctx = mp.get_context(method)
             with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as ex:
                 futs = [ex.submit(_worker, t) for t in todo]
@@ -173,7 +176,7 @@ def main(argv=None):
     ap.add_argument("--in", dest="inp", required=True)
     ap.add_argument("--out", required=True, help="JSONL cache/output (appended, resumable)")
     ap.add_argument("--reps", type=int, default=1)
-    ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
+    ap.add_argument("--workers", type=int, default=default_workers())
     ap.add_argument("--n-steps", type=int, default=10000)
     ap.add_argument("--base-seed", type=int, default=2026)
     a = ap.parse_args(argv)

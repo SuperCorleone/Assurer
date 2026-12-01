@@ -8,7 +8,7 @@ source scripts/_env.sh
 PY="$(ebe_python)" || { echo "ebe environment not found: run  bash scripts/setup_env.sh"; exit 1; }
 CFG="${1:?usage: run.sh <config.yaml> [runner args]}"; shift || true
 mkdir -p results/logs
-LOG="results/logs/$(basename "$CFG" .yaml)_$(date +%m%d_%H%M).log"
+LOG="${LOG:-results/logs/$(basename "$CFG" .yaml)_$(date +%m%d_%H%M).log}"
 echo "log: $LOG"
 {
   "$PY" -m ebe.runner --config "$CFG" "$@"

@@ -20,6 +20,34 @@ PROJECT_DIR = CODE_DIR                                   # kept for backwards co
 RR_MODEL_DIR = Path(__file__).resolve().parent / "oracle" / "rr_model"
 
 
+def available_cpus() -> int:
+    """CPUs this process may really use: CPU affinity and cgroup quota (Docker/Kubernetes
+    containers often report the host's core count through os.cpu_count())."""
+    n = os.cpu_count() or 2
+    try:
+        n = min(n, len(os.sched_getaffinity(0)))
+    except (AttributeError, OSError):
+        pass
+    try:                                                     # cgroup v2
+        quota, period = open("/sys/fs/cgroup/cpu.max").read().split()[:2]
+        if quota != "max":
+            n = min(n, max(1, int(int(quota) / int(period))))
+    except (OSError, ValueError):
+        try:                                                 # cgroup v1
+            quota = int(open("/sys/fs/cgroup/cpu/cpu.cfs_quota_us").read())
+            period = int(open("/sys/fs/cgroup/cpu/cpu.cfs_period_us").read())
+            if quota > 0:
+                n = min(n, max(1, quota // period))
+        except (OSError, ValueError):
+            pass
+    return max(1, n)
+
+
+def default_workers() -> int:
+    """Simulation processes: leave 2 CPUs free, at most 32 (each worker holds ~200 MB)."""
+    return max(1, min(available_cpus() - 2, 32))
+
+
 def _default_dataset() -> Path:
     env = os.environ.get("EBE_DATASET")
     if env:
@@ -97,7 +125,7 @@ DEFAULTS: dict[str, Any] = {
         "check": "hdi",                    # hdi (as XDA-II) | expected | true
         "reps": 3,                         # simulations per executed configuration
         "feasibility_reps": 6,             # simulations of the safe mode per candidate situation
-        "workers": max(1, (os.cpu_count() or 2) - 2),
+        "workers": default_workers(),
         "n_steps": 10000,
         "base_seed": 2026,
         "cache": None,                     # None -> <results_dir>/oracle_cache.jsonl (shared by runs)

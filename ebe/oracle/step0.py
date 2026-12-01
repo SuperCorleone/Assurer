@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score
 
-from ebe.config import FEATURES, OF, REQ_COLS, load_config
+from ebe.config import FEATURES, OF, REQ_COLS, default_workers, load_config
 from ebe.oracle.analytic import MAX_SAFETY_CF, get_analytic
 from ebe.oracle.constraints import CONSTRAINT_SETS, VERSIONS, check_points, margin_to_bounds
 from ebe.oracle.mdp_oracle import evaluate, success_table
@@ -133,7 +133,7 @@ def main(argv=None):
     ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--reps", type=int, default=2)
     ap.add_argument("--n-feas", type=int, default=200)
-    ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
+    ap.add_argument("--workers", type=int, default=default_workers())
     ap.add_argument("--n-steps", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None)
