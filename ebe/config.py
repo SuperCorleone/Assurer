@@ -128,7 +128,7 @@ DEFAULTS: dict[str, Any] = {
     },
     "llm": {
         "backend": "openai",               # openai (vLLM server) | mock
-        "base_url": "http://localhost:8000/v1",
+        "base_url": "http://127.0.0.1:8000/v1",
         "api_key": "EMPTY",
         "model": "Qwen/Qwen3.5-9B",
         "temperature": 0.7,

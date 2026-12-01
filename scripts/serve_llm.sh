@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Start the OpenAI-compatible vLLM server with Qwen3.5-9B on one RTX 4090 (24 GB).
-# Run it inside tmux so it survives a closed browser tab:
-#   tmux new -s llm 'bash scripts/serve_llm.sh'          # detach: Ctrl-b d ; re-attach: tmux attach -t llm
-# Extra vLLM flags can be appended, e.g.  bash scripts/serve_llm.sh --quantization fp8
+# Normally started in the background with  bash scripts/start_llm.sh  (stop: bash scripts/stop_llm.sh).
+# Extra vLLM flags can be appended, e.g.  bash scripts/start_llm.sh --quantization fp8
 set -euo pipefail
 cd "$(dirname "$0")/.."
 MODEL="${MODEL:-Qwen/Qwen3.5-9B}"           # HF id or a local directory
@@ -11,8 +10,8 @@ PORT="${PORT:-8000}"
 MAXLEN="${MAXLEN:-8192}"          # prompts are ~1k tokens, answers < 1k (thinking off)
 GPU_UTIL="${GPU_UTIL:-0.92}"
 TEXT_ONLY="${TEXT_ONLY:-1}"       # 1: --language-model-only (skip the vision encoder, frees memory)
-VLLM="${VLLM:-.venv-llm/bin/vllm}"
-[[ -x "$VLLM" ]] || VLLM=vllm
+source scripts/_env.sh
+VLLM="$(vllm_bin)" || { echo "vllm not found: run  bash scripts/setup_llm_env.sh"; exit 1; }
 MM=()
 if [[ "$TEXT_ONLY" == "1" ]]; then MM=(--language-model-only)
 else MM=(--limit-mm-per-prompt '{"image":0,"video":0}'); fi

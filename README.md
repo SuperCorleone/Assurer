@@ -67,34 +67,40 @@ git clone git@github.com:<用户名>/<仓库名>.git ~/ebe && cd ~/ebe
 | 代码：本地 → 服务器 | Mac：`git add -A && git commit -m "..." && git push` | 服务器：`git pull` |
 | 结果：服务器 → 本地 | 服务器：`bash scripts/push_results.sh pilot` | Mac：`git pull` |
 
-### 3.2 建环境（一次性）
+### 3.2 建环境（一次性；可以重复运行）
 ```bash
-pip install uv                      # 没有 uv 时；也可以用 conda：bash scripts/setup_env.sh conda
 bash scripts/setup_env.sh           # 环境 "ebe"：Python 3.11 + 仿真器 + Assurer + 分析，最后跑单元测试
-bash scripts/setup_llm_env.sh       # 环境 ".venv-llm"：vLLM（与 ebe 分开，因为 vLLM 自带 torch/numpy 版本）
-source .venv/bin/activate           # 之后的 python 都指这个环境（或者直接写 .venv/bin/python）
+bash scripts/setup_llm_env.sh       # 环境 "ebe-llm"：vLLM（与 ebe 分开，因为 vLLM 自带 torch/numpy 版本）
 ```
+- 两个脚本会自动选择工具，顺序是 uv → conda → python3.11。uv 装在 `~/.local/bin` 里也能找到。conda 走 conda-forge 频道。
+- 已经存在的 conda 环境 `ebe` / `ebe-llm` 会被直接复用，不会重装。
+- 无论用哪种工具，最后都统一成 `.venv/bin/python` 和 `.venv-llm/bin/vllm`。
+- 日志在 `results/logs/setup_*.log`。最后一行是 `[setup] OK ...` 才算成功。
 
-### 3.3 启动 LLM 服务器（tmux 里，断开 SSH 也不会停）
+### 3.3 启动 LLM 服务器（后台运行，断开 SSH 也不会停；不需要 tmux）
 ```bash
-tmux new -d -s llm 'bash scripts/serve_llm.sh 2>&1 | tee ~/vllm.log'    # 日志放在仓库外
-tail -f ~/vllm.log                          # 看到 "Application startup complete" 后 Ctrl-c
-python -m ebe.planner.check --config configs/pilot.yaml --n 2 --show-prompt
+bash scripts/start_llm.sh            # 后台启动 vLLM；第一次会下载约 19 GB 的模型
+tail -f results/vllm.log             # 出现 "Application startup complete" 即就绪；Ctrl-c 只是退出查看
+bash scripts/llm_status.sh           # 随时查看：进程是否在跑、服务器是否就绪、日志最后几行
+.venv/bin/python -m ebe.planner.check --config configs/pilot.yaml --n 2 --show-prompt
+bash scripts/stop_llm.sh             # 用完后停止，释放显存
 ```
-- 第一次启动会下载约 19 GB 的模型。
 - `check` 会打印方案 JSON、耗时和 token 数。如果提示 "reasoning content present"，说明思考模式没关掉。
-- 显存不够时运行 `bash scripts/serve_llm.sh --quantization fp8`；如果 vLLM 不认识 `--language-model-only`，用 `TEXT_ONLY=0 bash scripts/serve_llm.sh`。
-- tmux 常用命令：`tmux ls` 列出会话，`tmux attach -t llm` 进入，进入后 `Ctrl-b d` 脱离，`tmux kill-session -t llm` 停止服务器。
+- 显存不够时：`bash scripts/stop_llm.sh && bash scripts/start_llm.sh --quantization fp8`。
+- 如果 vLLM 不认识 `--language-model-only`：`TEXT_ONLY=0 bash scripts/start_llm.sh`。
+- 想用 tmux 的话，没有 sudo 也可以装：`conda install -c conda-forge tmux`。
 
 ### 3.4 试验（目标：12/3 前完成）
 ```bash
-tmux new -d -s exp 'bash scripts/run.sh configs/pilot.yaml'
-tail -f results/logs/pilot_*.log            # 看进度，Ctrl-c 退出查看（不影响运行）
-bash scripts/push_results.sh pilot          # 跑完后把结果推到 GitHub（模型和缓存不推）
+bash scripts/run_bg.sh configs/pilot.yaml     # 后台运行，约 15–20 分钟
+tail -f results/logs/pilot_*.log              # 看进度；Ctrl-c 只是退出查看，不影响运行
+kill -0 $(cat results/pilot.pid) && echo running || echo finished
+bash scripts/push_results.sh pilot            # 跑完后把结果推到 GitHub（模型和缓存不推）
 ```
 - **规模**：20 个情境 × k=5，所有变体都跑。
 - **输出**：日志在 `results/logs/`，结果在 `results/pilot/`，最后会打印判断规则的结论（`ebe.analysis.pilot`）。
 - **在服务器上直接看结果**：`less results/pilot/analysis/summary.md`。
+- **中途停止**：`kill -- -$(cat results/pilot.pid)`。重跑时已完成的部分会自动跳过（LLM 调用和仿真都有缓存）。
 - **按方案第 4.3 节调整**：
   - A 在可行情境上成功率 > 85%：把抽样偏向更难的情境。
   - 可行情境太少：增大 `pool_size`。
@@ -102,7 +108,7 @@ bash scripts/push_results.sh pilot          # 跑完后把结果推到 GitHub（
 
 ### 3.5 正式实验（12/10–12/13）
 ```bash
-tmux new -d -s exp 'bash scripts/run.sh configs/main.yaml'
+bash scripts/run_bg.sh configs/main.yaml
 bash scripts/push_results.sh main
 ```
 `configs/main.yaml` 的规模是 100 个情境 × k=5，可行情境占 70%（按试验结果调整）。
@@ -128,7 +134,7 @@ bash scripts/run.sh configs/main.yaml --stages assure,decisions,oracle,merge,ana
 
 ## 4. 不用 GPU 的联调（Mac 上）
 ```bash
-.venv/bin/python -m pytest -q tests                              # 11 个单元测试
+.venv/bin/python -m pytest -q tests                              # 12 个单元测试
 .venv/bin/python -m ebe.runner --config configs/smoke.yaml       # mock LLM，全流程约 1 分钟，数字无意义
 .venv/bin/python -m ebe.runner --config configs/prepilot_mock.yaml   # mock 方案 + 真实设置，约 8 分钟
 ```

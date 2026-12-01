@@ -1,6 +1,6 @@
 # environments, build artefacts, tool folders
-.venv/
-.venv-llm/
+/.venv
+/.venv-llm
 __pycache__/
 *.egg-info/
 .pytest_cache/

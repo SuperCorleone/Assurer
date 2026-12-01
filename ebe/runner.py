@@ -79,6 +79,40 @@ class Run:
         self._llm = None
         self._lock = threading.Lock()
 
+    # ------------------------------------------------------------ run lock
+    def acquire_lock(self) -> None:
+        """Refuse to run if another live process is working on the same run_id (avoids
+        duplicated LLM calls/simulations and interleaved records). Stale locks are taken over."""
+        import atexit
+        import os
+        lock = self.dir / ".lock"
+        if lock.exists():
+            try:
+                pid = int(lock.read_text().strip() or 0)
+            except ValueError:
+                pid = 0
+            alive = False
+            if pid > 0:
+                try:
+                    os.kill(pid, 0)
+                    alive = True
+                except ProcessLookupError:
+                    alive = False
+                except PermissionError:
+                    alive = True
+            if alive:
+                raise SystemExit(f"run '{self.cfg['run_id']}' is already in progress (pid {pid}). "
+                                 f"Wait for it, stop it (kill -- -{pid}), or use another --run-id.")
+        lock.write_text(str(os.getpid()))
+
+        def _release():
+            try:
+                if lock.read_text().strip() == str(os.getpid()):
+                    lock.unlink()
+            except OSError:
+                pass
+        atexit.register(_release)
+
     # ------------------------------------------------------------ lazy resources
     @property
     def data(self):
@@ -399,6 +433,7 @@ def main(argv=None):
         over["run_id"] = a.run_id
     cfg = load_config(a.config, **over)
     run = Run(cfg)
+    run.acquire_lock()
     stages = STAGES if a.stages == "all" else [s.strip() for s in a.stages.split(",")]
     log(f"run {cfg['run_id']} -> {_rel(run.dir)}; stages: {stages}")
     for st in stages:

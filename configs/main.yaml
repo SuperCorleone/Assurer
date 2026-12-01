@@ -6,7 +6,7 @@ oracle: {thresholds: v1, check: hdi, reps: 5, feasibility_reps: 6}
 assurer: {tau: 0.8, fallback: [5.0, 100.0, 100.0, 100.0], rho: [0.05, 0.10], tau_sensitivity: [0.7, 0.8, 0.9]}
 llm:
   backend: openai
-  base_url: http://localhost:8000/v1
+  base_url: http://127.0.0.1:8000/v1
   model: Qwen/Qwen3.5-9B
   temperature: 0.7
   top_p: 0.8

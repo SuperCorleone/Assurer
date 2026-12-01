@@ -81,8 +81,13 @@ class LLMClient:
     def __init__(self, cfg: dict, cache_path=None):
         from openai import OpenAI
         self.cfg = dict(cfg)
+        import openai
+        from urllib.parse import urlparse
+        local = urlparse(cfg["base_url"]).hostname in ("localhost", "127.0.0.1", "::1")
+        # a local vLLM server must not be reached through HTTP(S)_PROXY settings of the shell
+        http_client = openai.DefaultHttpxClient(trust_env=False) if local else None
         self.client = OpenAI(base_url=cfg["base_url"], api_key=cfg.get("api_key", "EMPTY"),
-                             timeout=cfg.get("timeout", 120), max_retries=1)
+                             timeout=cfg.get("timeout", 120), max_retries=1, http_client=http_client)
         self.cache = _Cache(cache_path)
         self.model = cfg["model"]
 

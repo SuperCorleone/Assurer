@@ -148,3 +148,15 @@ def test_quality_distance():
     from ebe.data import quality_distance
     assert quality_distance(IDEAL_CF) == 0
     assert np.isclose(quality_distance([0, 100, 100, 100]), 1.0)
+
+
+def test_run_lock_blocks_second_runner(tmp_path):
+    from ebe.config import load_config
+    from ebe.runner import Run
+    cfg = load_config(None, results_dir=str(tmp_path), run_id="locktest")
+    r1 = Run(cfg)
+    r1.acquire_lock()
+    with pytest.raises(SystemExit):
+        Run(cfg).acquire_lock()            # same live pid holds the lock
+    (tmp_path / "locktest" / ".lock").write_text("999999")   # stale lock is taken over
+    Run(cfg).acquire_lock()
