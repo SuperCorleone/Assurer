@@ -59,6 +59,8 @@ LLM Planner（Qwen3.5-9B，vLLM，RTX 4090）提出自适应方案；独立的 A
 服务器一次性配置（用 SSH，不用账号密码）：
 ```bash
 git config --global user.name "<名字>"; git config --global user.email "<邮箱>"
+command -v ssh-keygen || conda install -y -c conda-forge --override-channels openssh   # 容器里常常没有 ssh
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
 ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 -C "4090-server"   # 已有密钥就跳过
 cat ~/.ssh/id_ed25519.pub     # 加到 GitHub：仓库 Settings → Deploy keys → Add，勾选 Allow write access
 ssh -T git@github.com         # 第一次输入 yes；看到 "successfully authenticated" 即可
