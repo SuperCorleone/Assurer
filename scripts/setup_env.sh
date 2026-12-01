@@ -15,7 +15,7 @@ main() {
 
   create() {   # create .venv with the given tool
     case "$1" in
-      uv)    [[ -n "$UV" ]] && "$UV" venv .venv --python 3.11 ;;
+      uv)    [[ -n "$UV" ]] && "$UV" venv --no-project .venv --python 3.11 ;;
       conda) [[ -n "$CONDA" ]] && "$CONDA" create -y -p "$PWD/.venv" -c conda-forge --override-channels python=3.11 ;;
       venv)  command -v python3.11 >/dev/null && python3.11 -m venv .venv ;;
     esac

@@ -18,12 +18,18 @@ main() {
       ln -sfn "$OLD" .venv-llm && echo "[setup-llm] reusing the existing conda env 'ebe-llm' (linked as .venv-llm)"
     fi
   fi
+  if ! works && [[ -e .venv-llm ]]; then
+    # never delete an existing environment automatically (vLLM is several GB)
+    echo "[setup-llm] .venv-llm exists but 'import vllm' fails. Error:"
+    .venv-llm/bin/python -c "import vllm" 2>&1 | tail -5 || true
+    echo "[setup-llm] to reinstall from scratch:  rm -rf .venv-llm && bash scripts/setup_llm_env.sh"
+    exit 1
+  fi
   if ! works; then
-    rm -rf .venv-llm
-    if [[ "$MODE" != conda && -n "$UV" ]] && "$UV" venv .venv-llm --python 3.12; then
+    if [[ "$MODE" != conda && -n "$UV" ]] && "$UV" venv --no-project .venv-llm --python 3.12; then
       "$UV" pip install --python .venv-llm/bin/python "$VLLM_SPEC" --torch-backend=auto
     elif [[ -n "$CONDA" ]]; then
-      rm -rf .venv-llm
+      rm -rf .venv-llm      # only a half-created env from the uv attempt above
       "$CONDA" create -y -p "$PWD/.venv-llm" -c conda-forge --override-channels python=3.12
       .venv-llm/bin/python -m pip install -U pip && .venv-llm/bin/python -m pip install "$VLLM_SPEC"
     else
