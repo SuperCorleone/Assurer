@@ -10,7 +10,7 @@ assurer:
   repair_rule: toward_safe         # framework step 3: alternative executed by REPAIR (variant C)
   rule_variants: [nearest, efficient]   # offline variants C-NEAR, C-EFF on the same plans
   rho: [0.05, 0.10]
-  tau_sensitivity: [0.7, 0.8, 0.9]
+  tau_sensitivity: [0.5, 0.6, 0.7, 0.8, 0.9]   # confidence vs mission-quality curve
 llm:
   backend: openai
   base_url: http://127.0.0.1:8000/v1
