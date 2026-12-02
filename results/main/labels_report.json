@@ -1,0 +1,24 @@
+{
+ "rows": 5000,
+ "relabelled": 5000,
+ "label_reps": 1,
+ "label_base_seed": 2027,
+ "agreement_with_dataset": {
+  "R1": 0.8644,
+  "R3": 0.8448,
+  "R4": 0.893,
+  "R2": 0.8766
+ },
+ "positive_rate_dataset": {
+  "R1": 0.3448,
+  "R3": 0.179,
+  "R4": 0.2286,
+  "R2": 0.2604
+ },
+ "positive_rate_simulator": {
+  "R1": 0.306,
+  "R3": 0.1298,
+  "R4": 0.168,
+  "R2": 0.2294
+ }
+}

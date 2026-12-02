@@ -1,0 +1,4 @@
+group,n_claims,consistent_share,change_mismatch_share,n_plans,failure_rate
+all claims,4659.0,0.6791156900622451,0.026829791800815624,,
+plans with inconsistent claim = False,,,,72.0,0.9444444444444444
+plans with inconsistent claim = True,,,,428.0,0.9742990654205608

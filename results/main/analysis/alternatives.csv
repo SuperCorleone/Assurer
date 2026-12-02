@@ -1,0 +1,17 @@
+stratum,rule,n,found_share,qd_of_found
+all,efficient,500,0.57,0.7851807017543859
+all,nearest,500,0.57,0.8074178947368421
+all,safe_mode,500,1.0,0.9877000000000001
+all,toward_safe,500,0.0,
+feasible,efficient,350,0.7571428571428571,0.7810377358490566
+feasible,nearest,350,0.7571428571428571,0.8018483018867925
+feasible,safe_mode,350,1.0,0.9877000000000001
+feasible,toward_safe,350,0.0,
+infeasible,efficient,150,0.13333333333333333,0.840075
+infeasible,nearest,150,0.13333333333333333,0.8812150000000001
+infeasible,safe_mode,150,1.0,0.9877000000000002
+infeasible,toward_safe,150,0.0,
+reliable,efficient,50,1.0,0.7695599999999999
+reliable,nearest,50,1.0,0.7961239999999998
+reliable,safe_mode,50,1.0,0.9876999999999999
+reliable,toward_safe,50,0.0,

@@ -1,0 +1,1140 @@
+log: results/logs/main_1202_213302.log
+[21:33:03] run main -> results/main; stages: ['models', 'situations', 'plan', 'selfcheck', 'assure', 'decisions', 'oracle', 'merge', 'analyze']
+[21:33:03] labels: re-simulating 5000 dataset rows x 1 rep(s) with the simulator ...
+[oracle] 5000 configs x 1 reps; 5000 simulations to run on 22 workers
+/home/jovyan/work/Assurer/.venv/lib/python3.11/site-packages/arviz/data/base.py:10: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[oracle] 20/5000  3s elapsed, ~676s left
+[oracle] 40/5000  5s elapsed, ~626s left
+[oracle] 60/5000  6s elapsed, ~506s left
+[oracle] 80/5000  8s elapsed, ~477s left
+[oracle] 100/5000  10s elapsed, ~494s left
+[oracle] 120/5000  12s elapsed, ~498s left
+[oracle] 140/5000  13s elapsed, ~466s left
+[oracle] 160/5000  15s elapsed, ~455s left
+[oracle] 180/5000  17s elapsed, ~463s left
+[oracle] 200/5000  19s elapsed, ~459s left
+[oracle] 220/5000  21s elapsed, ~447s left
+[oracle] 240/5000  22s elapsed, ~443s left
+[oracle] 260/5000  25s elapsed, ~447s left
+[oracle] 280/5000  26s elapsed, ~443s left
+[oracle] 300/5000  28s elapsed, ~435s left
+[oracle] 320/5000  30s elapsed, ~432s left
+[oracle] 340/5000  32s elapsed, ~435s left
+[oracle] 360/5000  33s elapsed, ~429s left
+[oracle] 380/5000  35s elapsed, ~423s left
+[oracle] 400/5000  37s elapsed, ~424s left
+[oracle] 420/5000  39s elapsed, ~426s left
+[oracle] 440/5000  40s elapsed, ~415s left
+[oracle] 460/5000  42s elapsed, ~414s left
+[oracle] 480/5000  44s elapsed, ~415s left
+[oracle] 500/5000  46s elapsed, ~411s left
+[oracle] 520/5000  47s elapsed, ~406s left
+[oracle] 540/5000  49s elapsed, ~406s left
+[oracle] 560/5000  51s elapsed, ~406s left
+[oracle] 580/5000  53s elapsed, ~401s left
+[oracle] 600/5000  54s elapsed, ~397s left
+[oracle] 620/5000  56s elapsed, ~398s left
+[oracle] 640/5000  58s elapsed, ~395s left
+[oracle] 660/5000  60s elapsed, ~393s left
+[oracle] 680/5000  61s elapsed, ~390s left
+[oracle] 700/5000  63s elapsed, ~390s left
+[oracle] 720/5000  65s elapsed, ~386s left
+[oracle] 740/5000  67s elapsed, ~383s left
+[oracle] 760/5000  69s elapsed, ~383s left
+[oracle] 780/5000  70s elapsed, ~381s left
+[oracle] 800/5000  72s elapsed, ~378s left
+[oracle] 820/5000  74s elapsed, ~376s left
+[oracle] 840/5000  76s elapsed, ~375s left
+[oracle] 860/5000  77s elapsed, ~373s left
+[oracle] 880/5000  79s elapsed, ~370s left
+[oracle] 900/5000  81s elapsed, ~368s left
+[oracle] 920/5000  83s elapsed, ~368s left
+[oracle] 940/5000  84s elapsed, ~365s left
+[oracle] 960/5000  86s elapsed, ~363s left
+[oracle] 980/5000  88s elapsed, ~361s left
+[oracle] 1000/5000  90s elapsed, ~359s left
+[oracle] 1020/5000  91s elapsed, ~356s left
+[oracle] 1040/5000  93s elapsed, ~355s left
+[oracle] 1060/5000  95s elapsed, ~354s left
+[oracle] 1080/5000  97s elapsed, ~351s left
+[oracle] 1100/5000  98s elapsed, ~349s left
+[oracle] 1120/5000  100s elapsed, ~348s left
+[oracle] 1140/5000  102s elapsed, ~346s left
+[oracle] 1160/5000  104s elapsed, ~343s left
+[oracle] 1180/5000  106s elapsed, ~342s left
+[oracle] 1200/5000  107s elapsed, ~340s left
+[oracle] 1220/5000  109s elapsed, ~338s left
+[oracle] 1240/5000  111s elapsed, ~336s left
+[oracle] 1260/5000  113s elapsed, ~335s left
+[oracle] 1280/5000  114s elapsed, ~333s left
+[oracle] 1300/5000  116s elapsed, ~330s left
+[oracle] 1320/5000  118s elapsed, ~329s left
+[oracle] 1340/5000  119s elapsed, ~326s left
+[oracle] 1360/5000  122s elapsed, ~326s left
+[oracle] 1380/5000  123s elapsed, ~323s left
+[oracle] 1400/5000  125s elapsed, ~322s left
+[oracle] 1420/5000  127s elapsed, ~320s left
+[oracle] 1440/5000  128s elapsed, ~317s left
+[oracle] 1460/5000  130s elapsed, ~316s left
+[oracle] 1480/5000  132s elapsed, ~314s left
+[oracle] 1500/5000  134s elapsed, ~312s left
+[oracle] 1520/5000  136s elapsed, ~311s left
+[oracle] 1540/5000  137s elapsed, ~308s left
+[oracle] 1560/5000  139s elapsed, ~307s left
+[oracle] 1580/5000  141s elapsed, ~305s left
+[oracle] 1600/5000  143s elapsed, ~303s left
+[oracle] 1620/5000  144s elapsed, ~301s left
+[oracle] 1640/5000  146s elapsed, ~300s left
+[oracle] 1660/5000  148s elapsed, ~298s left
+[oracle] 1680/5000  150s elapsed, ~296s left
+[oracle] 1700/5000  152s elapsed, ~294s left
+[oracle] 1720/5000  153s elapsed, ~293s left
+[oracle] 1740/5000  155s elapsed, ~290s left
+[oracle] 1760/5000  157s elapsed, ~289s left
+[oracle] 1780/5000  159s elapsed, ~287s left
+[oracle] 1800/5000  161s elapsed, ~285s left
+[oracle] 1820/5000  162s elapsed, ~283s left
+[oracle] 1840/5000  164s elapsed, ~282s left
+[oracle] 1860/5000  166s elapsed, ~280s left
+[oracle] 1880/5000  167s elapsed, ~278s left
+[oracle] 1900/5000  169s elapsed, ~276s left
+[oracle] 1920/5000  171s elapsed, ~275s left
+[oracle] 1940/5000  173s elapsed, ~273s left
+[oracle] 1960/5000  174s elapsed, ~271s left
+[oracle] 1980/5000  176s elapsed, ~269s left
+[oracle] 2000/5000  178s elapsed, ~267s left
+[oracle] 2020/5000  180s elapsed, ~265s left
+[oracle] 2040/5000  182s elapsed, ~264s left
+[oracle] 2060/5000  183s elapsed, ~262s left
+[oracle] 2080/5000  185s elapsed, ~260s left
+[oracle] 2100/5000  187s elapsed, ~258s left
+[oracle] 2120/5000  189s elapsed, ~257s left
+[oracle] 2140/5000  190s elapsed, ~254s left
+[oracle] 2160/5000  192s elapsed, ~253s left
+[oracle] 2180/5000  194s elapsed, ~251s left
+[oracle] 2200/5000  196s elapsed, ~249s left
+[oracle] 2220/5000  198s elapsed, ~248s left
+[oracle] 2240/5000  199s elapsed, ~246s left
+[oracle] 2260/5000  201s elapsed, ~244s left
+[oracle] 2280/5000  203s elapsed, ~242s left
+[oracle] 2300/5000  205s elapsed, ~240s left
+[oracle] 2320/5000  206s elapsed, ~238s left
+[oracle] 2340/5000  208s elapsed, ~237s left
+[oracle] 2360/5000  210s elapsed, ~235s left
+[oracle] 2380/5000  212s elapsed, ~233s left
+[oracle] 2400/5000  214s elapsed, ~231s left
+[oracle] 2420/5000  215s elapsed, ~229s left
+[oracle] 2440/5000  217s elapsed, ~228s left
+[oracle] 2460/5000  219s elapsed, ~226s left
+[oracle] 2480/5000  221s elapsed, ~224s left
+[oracle] 2500/5000  222s elapsed, ~222s left
+[oracle] 2520/5000  224s elapsed, ~221s left
+[oracle] 2540/5000  226s elapsed, ~219s left
+[oracle] 2560/5000  228s elapsed, ~217s left
+[oracle] 2580/5000  230s elapsed, ~216s left
+[oracle] 2600/5000  231s elapsed, ~214s left
+[oracle] 2620/5000  233s elapsed, ~212s left
+[oracle] 2640/5000  235s elapsed, ~210s left
+[oracle] 2660/5000  237s elapsed, ~208s left
+[oracle] 2680/5000  238s elapsed, ~206s left
+[oracle] 2700/5000  240s elapsed, ~205s left
+[oracle] 2720/5000  242s elapsed, ~203s left
+[oracle] 2740/5000  244s elapsed, ~201s left
+[oracle] 2760/5000  246s elapsed, ~199s left
+[oracle] 2780/5000  247s elapsed, ~198s left
+[oracle] 2800/5000  249s elapsed, ~196s left
+[oracle] 2820/5000  251s elapsed, ~194s left
+[oracle] 2840/5000  253s elapsed, ~193s left
+[oracle] 2860/5000  255s elapsed, ~190s left
+[oracle] 2880/5000  256s elapsed, ~189s left
+[oracle] 2900/5000  258s elapsed, ~187s left
+[oracle] 2920/5000  260s elapsed, ~185s left
+[oracle] 2940/5000  262s elapsed, ~183s left
+[oracle] 2960/5000  264s elapsed, ~182s left
+[oracle] 2980/5000  265s elapsed, ~180s left
+[oracle] 3000/5000  267s elapsed, ~178s left
+[oracle] 3020/5000  269s elapsed, ~176s left
+[oracle] 3040/5000  271s elapsed, ~175s left
+[oracle] 3060/5000  273s elapsed, ~173s left
+[oracle] 3080/5000  274s elapsed, ~171s left
+[oracle] 3100/5000  276s elapsed, ~169s left
+[oracle] 3120/5000  278s elapsed, ~168s left
+[oracle] 3140/5000  280s elapsed, ~166s left
+[oracle] 3160/5000  281s elapsed, ~164s left
+[oracle] 3180/5000  283s elapsed, ~162s left
+[oracle] 3200/5000  285s elapsed, ~160s left
+[oracle] 3220/5000  287s elapsed, ~159s left
+[oracle] 3240/5000  289s elapsed, ~157s left
+[oracle] 3260/5000  290s elapsed, ~155s left
+[oracle] 3280/5000  292s elapsed, ~153s left
+[oracle] 3300/5000  294s elapsed, ~151s left
+[oracle] 3320/5000  296s elapsed, ~150s left
+[oracle] 3340/5000  298s elapsed, ~148s left
+[oracle] 3360/5000  300s elapsed, ~146s left
+[oracle] 3380/5000  301s elapsed, ~144s left
+[oracle] 3400/5000  303s elapsed, ~143s left
+[oracle] 3420/5000  305s elapsed, ~141s left
+[oracle] 3440/5000  307s elapsed, ~139s left
+[oracle] 3460/5000  308s elapsed, ~137s left
+[oracle] 3480/5000  310s elapsed, ~136s left
+[oracle] 3500/5000  312s elapsed, ~134s left
+[oracle] 3520/5000  314s elapsed, ~132s left
+[oracle] 3540/5000  315s elapsed, ~130s left
+[oracle] 3560/5000  317s elapsed, ~128s left
+[oracle] 3580/5000  319s elapsed, ~127s left
+[oracle] 3600/5000  321s elapsed, ~125s left
+[oracle] 3620/5000  323s elapsed, ~123s left
+[oracle] 3640/5000  324s elapsed, ~121s left
+[oracle] 3660/5000  326s elapsed, ~119s left
+[oracle] 3680/5000  328s elapsed, ~118s left
+[oracle] 3700/5000  330s elapsed, ~116s left
+[oracle] 3720/5000  332s elapsed, ~114s left
+[oracle] 3740/5000  334s elapsed, ~112s left
+[oracle] 3760/5000  335s elapsed, ~111s left
+[oracle] 3780/5000  337s elapsed, ~109s left
+[oracle] 3800/5000  339s elapsed, ~107s left
+[oracle] 3820/5000  341s elapsed, ~105s left
+[oracle] 3840/5000  342s elapsed, ~103s left
+[oracle] 3860/5000  344s elapsed, ~102s left
+[oracle] 3880/5000  346s elapsed, ~100s left
+[oracle] 3900/5000  348s elapsed, ~98s left
+[oracle] 3920/5000  349s elapsed, ~96s left
+[oracle] 3940/5000  351s elapsed, ~95s left
+[oracle] 3960/5000  353s elapsed, ~93s left
+[oracle] 3980/5000  355s elapsed, ~91s left
+[oracle] 4000/5000  357s elapsed, ~89s left
+[oracle] 4020/5000  359s elapsed, ~87s left
+[oracle] 4040/5000  360s elapsed, ~86s left
+[oracle] 4060/5000  362s elapsed, ~84s left
+[oracle] 4080/5000  364s elapsed, ~82s left
+[oracle] 4100/5000  366s elapsed, ~80s left
+[oracle] 4120/5000  368s elapsed, ~79s left
+[oracle] 4140/5000  369s elapsed, ~77s left
+[oracle] 4160/5000  371s elapsed, ~75s left
+[oracle] 4180/5000  373s elapsed, ~73s left
+[oracle] 4200/5000  375s elapsed, ~71s left
+[oracle] 4220/5000  376s elapsed, ~70s left
+[oracle] 4240/5000  378s elapsed, ~68s left
+[oracle] 4260/5000  380s elapsed, ~66s left
+[oracle] 4280/5000  382s elapsed, ~64s left
+[oracle] 4300/5000  384s elapsed, ~62s left
+[oracle] 4320/5000  386s elapsed, ~61s left
+[oracle] 4340/5000  387s elapsed, ~59s left
+[oracle] 4360/5000  389s elapsed, ~57s left
+[oracle] 4380/5000  391s elapsed, ~55s left
+[oracle] 4400/5000  393s elapsed, ~54s left
+[oracle] 4420/5000  395s elapsed, ~52s left
+[oracle] 4440/5000  396s elapsed, ~50s left
+[oracle] 4460/5000  398s elapsed, ~48s left
+[oracle] 4480/5000  400s elapsed, ~46s left
+[oracle] 4500/5000  402s elapsed, ~45s left
+[oracle] 4520/5000  404s elapsed, ~43s left
+[oracle] 4540/5000  405s elapsed, ~41s left
+[oracle] 4560/5000  407s elapsed, ~39s left
+[oracle] 4580/5000  409s elapsed, ~38s left
+[oracle] 4600/5000  411s elapsed, ~36s left
+[oracle] 4620/5000  412s elapsed, ~34s left
+[oracle] 4640/5000  414s elapsed, ~32s left
+[oracle] 4660/5000  416s elapsed, ~30s left
+[oracle] 4680/5000  418s elapsed, ~29s left
+[oracle] 4700/5000  419s elapsed, ~27s left
+[oracle] 4720/5000  422s elapsed, ~25s left
+[oracle] 4740/5000  423s elapsed, ~23s left
+[oracle] 4760/5000  425s elapsed, ~21s left
+[oracle] 4780/5000  427s elapsed, ~20s left
+[oracle] 4800/5000  429s elapsed, ~18s left
+[oracle] 4820/5000  430s elapsed, ~16s left
+[oracle] 4840/5000  432s elapsed, ~14s left
+[oracle] 4860/5000  434s elapsed, ~13s left
+[oracle] 4880/5000  436s elapsed, ~11s left
+[oracle] 4900/5000  438s elapsed, ~9s left
+[oracle] 4920/5000  439s elapsed, ~7s left
+[oracle] 4940/5000  441s elapsed, ~5s left
+[oracle] 4960/5000  443s elapsed, ~4s left
+[oracle] 4980/5000  445s elapsed, ~2s left
+[oracle] 5000/5000  446s elapsed, ~0s left
+[21:40:29] labels: agreement with dataset labels {'R1': 0.8644, 'R3': 0.8448, 'R4': 0.893, 'R2': 0.8766}; positive rate {'R1': 0.3448, 'R3': 0.179, 'R4': 0.2286, 'R2': 0.2604} -> {'R1': 0.306, 'R3': 0.1298, 'R4': 0.168, 'R2': 0.2294}
+[21:40:29] training requirement models (M3) ...
+[models] req_0 (R1): gbm=0.954, hgb=0.953, rf=0.950 -> gbm
+[models] req_1 (R3): gbm=0.902, hgb=0.893, rf=0.883 -> gbm
+[models] req_2 (R4): gbm=0.942, hgb=0.939, rf=0.939 -> gbm
+[models] req_3 (R2): gbm=0.941, hgb=0.934, rf=0.933 -> gbm
+[21:41:05] models: req_0: AUC 0.958, req_1: AUC 0.907, req_2: AUC 0.958, req_3: AUC 0.949, all4_product: AUC 0.967
+[21:41:05] stage models done in 481.7s
+[21:41:05] situations: screening 600 candidates with the simulator (safe mode [5.0, 100.0, 100.0, 100.0]) ...
+[oracle] 600 configs x 6 reps; 3204 simulations to run on 22 workers
+[oracle] 20/3204  3s elapsed, ~406s left
+[oracle] 40/3204  5s elapsed, ~390s left
+[oracle] 60/3204  6s elapsed, ~336s left
+[oracle] 80/3204  8s elapsed, ~294s left
+[oracle] 100/3204  10s elapsed, ~310s left
+[oracle] 120/3204  12s elapsed, ~307s left
+[oracle] 140/3204  13s elapsed, ~283s left
+[oracle] 160/3204  15s elapsed, ~285s left
+[oracle] 180/3204  17s elapsed, ~290s left
+[oracle] 200/3204  19s elapsed, ~283s left
+[oracle] 220/3204  20s elapsed, ~272s left
+[oracle] 240/3204  22s elapsed, ~277s left
+[oracle] 260/3204  24s elapsed, ~275s left
+[oracle] 280/3204  26s elapsed, ~269s left
+[oracle] 300/3204  27s elapsed, ~266s left
+[oracle] 320/3204  30s elapsed, ~268s left
+[oracle] 340/3204  32s elapsed, ~265s left
+[oracle] 360/3204  33s elapsed, ~258s left
+[oracle] 380/3204  35s elapsed, ~259s left
+[oracle] 400/3204  37s elapsed, ~258s left
+[oracle] 420/3204  38s elapsed, ~254s left
+[oracle] 440/3204  40s elapsed, ~251s left
+[oracle] 460/3204  42s elapsed, ~251s left
+[oracle] 480/3204  44s elapsed, ~250s left
+[oracle] 500/3204  45s elapsed, ~245s left
+[oracle] 520/3204  47s elapsed, ~245s left
+[oracle] 540/3204  49s elapsed, ~243s left
+[oracle] 560/3204  51s elapsed, ~241s left
+[oracle] 580/3204  53s elapsed, ~238s left
+[oracle] 600/3204  55s elapsed, ~237s left
+[oracle] 620/3204  57s elapsed, ~236s left
+[oracle] 640/3204  58s elapsed, ~233s left
+[oracle] 660/3204  60s elapsed, ~231s left
+[oracle] 680/3204  62s elapsed, ~229s left
+[oracle] 700/3204  63s elapsed, ~227s left
+[oracle] 720/3204  65s elapsed, ~224s left
+[oracle] 740/3204  67s elapsed, ~224s left
+[oracle] 760/3204  69s elapsed, ~222s left
+[oracle] 780/3204  71s elapsed, ~220s left
+[oracle] 800/3204  72s elapsed, ~217s left
+[oracle] 820/3204  74s elapsed, ~216s left
+[oracle] 840/3204  76s elapsed, ~215s left
+[oracle] 860/3204  78s elapsed, ~212s left
+[oracle] 880/3204  80s elapsed, ~210s left
+[oracle] 900/3204  82s elapsed, ~209s left
+[oracle] 920/3204  83s elapsed, ~207s left
+[oracle] 940/3204  85s elapsed, ~205s left
+[oracle] 960/3204  87s elapsed, ~203s left
+[oracle] 980/3204  89s elapsed, ~202s left
+[oracle] 1000/3204  91s elapsed, ~200s left
+[oracle] 1020/3204  92s elapsed, ~198s left
+[oracle] 1040/3204  94s elapsed, ~196s left
+[oracle] 1060/3204  96s elapsed, ~194s left
+[oracle] 1080/3204  98s elapsed, ~192s left
+[oracle] 1100/3204  100s elapsed, ~190s left
+[oracle] 1120/3204  101s elapsed, ~189s left
+[oracle] 1140/3204  103s elapsed, ~187s left
+[oracle] 1160/3204  105s elapsed, ~185s left
+[oracle] 1180/3204  107s elapsed, ~183s left
+[oracle] 1200/3204  109s elapsed, ~181s left
+[oracle] 1220/3204  110s elapsed, ~179s left
+[oracle] 1240/3204  112s elapsed, ~178s left
+[oracle] 1260/3204  114s elapsed, ~176s left
+[oracle] 1280/3204  116s elapsed, ~174s left
+[oracle] 1300/3204  118s elapsed, ~172s left
+[oracle] 1320/3204  119s elapsed, ~170s left
+[oracle] 1340/3204  121s elapsed, ~169s left
+[oracle] 1360/3204  123s elapsed, ~167s left
+[oracle] 1380/3204  125s elapsed, ~165s left
+[oracle] 1400/3204  127s elapsed, ~163s left
+[oracle] 1420/3204  128s elapsed, ~161s left
+[oracle] 1440/3204  130s elapsed, ~160s left
+[oracle] 1460/3204  132s elapsed, ~158s left
+[oracle] 1480/3204  134s elapsed, ~156s left
+[oracle] 1500/3204  136s elapsed, ~154s left
+[oracle] 1520/3204  137s elapsed, ~152s left
+[oracle] 1540/3204  139s elapsed, ~150s left
+[oracle] 1560/3204  141s elapsed, ~149s left
+[oracle] 1580/3204  143s elapsed, ~147s left
+[oracle] 1600/3204  145s elapsed, ~145s left
+[oracle] 1620/3204  147s elapsed, ~143s left
+[oracle] 1640/3204  148s elapsed, ~141s left
+[oracle] 1660/3204  150s elapsed, ~140s left
+[oracle] 1680/3204  152s elapsed, ~138s left
+[oracle] 1700/3204  154s elapsed, ~136s left
+[oracle] 1720/3204  155s elapsed, ~134s left
+[oracle] 1740/3204  157s elapsed, ~132s left
+[oracle] 1760/3204  159s elapsed, ~131s left
+[oracle] 1780/3204  161s elapsed, ~129s left
+[oracle] 1800/3204  163s elapsed, ~127s left
+[oracle] 1820/3204  165s elapsed, ~125s left
+[oracle] 1840/3204  167s elapsed, ~123s left
+[oracle] 1860/3204  168s elapsed, ~121s left
+[oracle] 1880/3204  170s elapsed, ~120s left
+[oracle] 1900/3204  172s elapsed, ~118s left
+[oracle] 1920/3204  174s elapsed, ~116s left
+[oracle] 1940/3204  175s elapsed, ~114s left
+[oracle] 1960/3204  177s elapsed, ~112s left
+[oracle] 1980/3204  179s elapsed, ~111s left
+[oracle] 2000/3204  181s elapsed, ~109s left
+[oracle] 2020/3204  183s elapsed, ~107s left
+[oracle] 2040/3204  185s elapsed, ~105s left
+[oracle] 2060/3204  186s elapsed, ~104s left
+[oracle] 2080/3204  188s elapsed, ~102s left
+[oracle] 2100/3204  190s elapsed, ~100s left
+[oracle] 2120/3204  192s elapsed, ~98s left
+[oracle] 2140/3204  194s elapsed, ~96s left
+[oracle] 2160/3204  195s elapsed, ~94s left
+[oracle] 2180/3204  197s elapsed, ~93s left
+[oracle] 2200/3204  199s elapsed, ~91s left
+[oracle] 2220/3204  201s elapsed, ~89s left
+[oracle] 2240/3204  203s elapsed, ~87s left
+[oracle] 2260/3204  204s elapsed, ~85s left
+[oracle] 2280/3204  206s elapsed, ~84s left
+[oracle] 2300/3204  208s elapsed, ~82s left
+[oracle] 2320/3204  210s elapsed, ~80s left
+[oracle] 2340/3204  212s elapsed, ~78s left
+[oracle] 2360/3204  214s elapsed, ~76s left
+[oracle] 2380/3204  215s elapsed, ~74s left
+[oracle] 2400/3204  217s elapsed, ~73s left
+[oracle] 2420/3204  219s elapsed, ~71s left
+[oracle] 2440/3204  221s elapsed, ~69s left
+[oracle] 2460/3204  222s elapsed, ~67s left
+[oracle] 2480/3204  224s elapsed, ~65s left
+[oracle] 2500/3204  226s elapsed, ~64s left
+[oracle] 2520/3204  228s elapsed, ~62s left
+[oracle] 2540/3204  230s elapsed, ~60s left
+[oracle] 2560/3204  232s elapsed, ~58s left
+[oracle] 2580/3204  234s elapsed, ~57s left
+[oracle] 2600/3204  235s elapsed, ~55s left
+[oracle] 2620/3204  237s elapsed, ~53s left
+[oracle] 2640/3204  239s elapsed, ~51s left
+[oracle] 2660/3204  241s elapsed, ~49s left
+[oracle] 2680/3204  242s elapsed, ~47s left
+[oracle] 2700/3204  244s elapsed, ~46s left
+[oracle] 2720/3204  246s elapsed, ~44s left
+[oracle] 2740/3204  248s elapsed, ~42s left
+[oracle] 2760/3204  249s elapsed, ~40s left
+[oracle] 2780/3204  252s elapsed, ~38s left
+[oracle] 2800/3204  253s elapsed, ~37s left
+[oracle] 2820/3204  255s elapsed, ~35s left
+[oracle] 2840/3204  257s elapsed, ~33s left
+[oracle] 2860/3204  259s elapsed, ~31s left
+[oracle] 2880/3204  261s elapsed, ~29s left
+[oracle] 2900/3204  262s elapsed, ~27s left
+[oracle] 2920/3204  264s elapsed, ~26s left
+[oracle] 2940/3204  266s elapsed, ~24s left
+[oracle] 2960/3204  268s elapsed, ~22s left
+[oracle] 2980/3204  269s elapsed, ~20s left
+[oracle] 3000/3204  271s elapsed, ~18s left
+[oracle] 3020/3204  273s elapsed, ~17s left
+[oracle] 3040/3204  275s elapsed, ~15s left
+[oracle] 3060/3204  277s elapsed, ~13s left
+[oracle] 3080/3204  279s elapsed, ~11s left
+[oracle] 3100/3204  281s elapsed, ~9s left
+[oracle] 3120/3204  282s elapsed, ~8s left
+[oracle] 3140/3204  284s elapsed, ~6s left
+[oracle] 3160/3204  286s elapsed, ~4s left
+[oracle] 3180/3204  288s elapsed, ~2s left
+[oracle] 3200/3204  289s elapsed, ~0s left
+[oracle] 3204/3204  290s elapsed, ~0s left
+[21:45:55] situations: pool feasible share 0.18; picked 100 (70 feasible)
+[21:45:55] stage situations done in 290.5s
+[21:45:55] plan: 500 LLM calls (100 situations x k=5, 0 done)
+[21:46:07] plan: 10/500 (12s)
+[21:46:18] plan: 20/500 (23s)
+[21:46:22] plan: 30/500 (27s)
+[21:46:31] plan: 40/500 (35s)
+[21:46:39] plan: 50/500 (44s)
+[21:46:46] plan: 60/500 (51s)
+[21:46:53] plan: 70/500 (58s)
+[21:46:59] plan: 80/500 (64s)
+[21:47:09] plan: 90/500 (74s)
+[21:47:18] plan: 100/500 (83s)
+[21:47:23] plan: 110/500 (88s)
+[21:47:33] plan: 120/500 (97s)
+[21:47:39] plan: 130/500 (104s)
+[21:47:46] plan: 140/500 (110s)
+[21:47:53] plan: 150/500 (118s)
+[21:48:00] plan: 160/500 (125s)
+[21:48:09] plan: 170/500 (134s)
+[21:48:19] plan: 180/500 (144s)
+[21:48:24] plan: 190/500 (149s)
+[21:48:32] plan: 200/500 (157s)
+[21:48:40] plan: 210/500 (165s)
+[21:48:48] plan: 220/500 (173s)
+[21:48:56] plan: 230/500 (181s)
+[21:49:02] plan: 240/500 (187s)
+[21:49:11] plan: 250/500 (196s)
+[21:49:17] plan: 260/500 (202s)
+[21:49:25] plan: 270/500 (210s)
+[21:49:32] plan: 280/500 (217s)
+[21:49:38] plan: 290/500 (222s)
+[21:49:46] plan: 300/500 (231s)
+[21:49:53] plan: 310/500 (237s)
+[21:50:01] plan: 320/500 (246s)
+[21:50:08] plan: 330/500 (253s)
+[21:50:15] plan: 340/500 (260s)
+[21:50:22] plan: 350/500 (267s)
+[21:50:30] plan: 360/500 (275s)
+[21:50:37] plan: 370/500 (282s)
+[21:50:46] plan: 380/500 (291s)
+[21:50:55] plan: 390/500 (299s)
+[21:51:00] plan: 400/500 (305s)
+[21:51:10] plan: 410/500 (315s)
+[21:51:13] plan: 420/500 (318s)
+[21:51:24] plan: 430/500 (329s)
+[21:51:31] plan: 440/500 (336s)
+[21:51:38] plan: 450/500 (343s)
+[21:51:46] plan: 460/500 (351s)
+[21:51:53] plan: 470/500 (358s)
+[21:51:58] plan: 480/500 (363s)
+[21:52:08] plan: 490/500 (373s)
+[21:52:14] plan: 500/500 (379s)
+[21:52:14] stage plan done in 378.9s
+[21:52:14] selfcheck: 500 plans to check
+[21:52:55] selfcheck: 10/500 (41s)
+[21:53:07] selfcheck: 20/500 (53s)
+[21:53:37] selfcheck: 30/500 (83s)
+[21:54:07] selfcheck: 40/500 (114s)
+[21:54:21] selfcheck: 50/500 (127s)
+[21:54:49] selfcheck: 60/500 (155s)
+[21:54:59] selfcheck: 70/500 (165s)
+[21:55:31] selfcheck: 80/500 (197s)
+[21:55:57] selfcheck: 90/500 (223s)
+[21:56:14] selfcheck: 100/500 (240s)
+[21:56:39] selfcheck: 110/500 (265s)
+[21:57:02] selfcheck: 120/500 (288s)
+[21:57:29] selfcheck: 130/500 (315s)
+[21:57:53] selfcheck: 140/500 (339s)
+[21:58:15] selfcheck: 150/500 (361s)
+[21:58:37] selfcheck: 160/500 (383s)
+[21:58:56] selfcheck: 170/500 (402s)
+[21:59:10] selfcheck: 180/500 (416s)
+[21:59:31] selfcheck: 190/500 (437s)
+[21:59:49] selfcheck: 200/500 (456s)
+[22:00:15] selfcheck: 210/500 (481s)
+[22:00:33] selfcheck: 220/500 (499s)
+[22:01:01] selfcheck: 230/500 (527s)
+[22:01:21] selfcheck: 240/500 (548s)
+[22:01:48] selfcheck: 250/500 (574s)
+[22:02:10] selfcheck: 260/500 (596s)
+[22:02:31] selfcheck: 270/500 (617s)
+[22:02:53] selfcheck: 280/500 (639s)
+[22:03:15] selfcheck: 290/500 (661s)
+[22:03:36] selfcheck: 300/500 (682s)
+[22:03:59] selfcheck: 310/500 (705s)
+[22:04:22] selfcheck: 320/500 (728s)
+[22:04:39] selfcheck: 330/500 (745s)
+[22:05:01] selfcheck: 340/500 (767s)
+[22:05:21] selfcheck: 350/500 (787s)
+[22:05:45] selfcheck: 360/500 (811s)
+[22:06:10] selfcheck: 370/500 (836s)
+[22:06:31] selfcheck: 380/500 (858s)
+[22:07:01] selfcheck: 390/500 (887s)
+[22:07:13] selfcheck: 400/500 (899s)
+[22:07:47] selfcheck: 410/500 (933s)
+[22:07:55] selfcheck: 420/500 (942s)
+[22:08:22] selfcheck: 430/500 (968s)
+[22:08:33] selfcheck: 440/500 (979s)
+[22:08:42] selfcheck: 450/500 (989s)
+[22:09:07] selfcheck: 460/500 (1013s)
+[22:09:22] selfcheck: 470/500 (1028s)
+[22:09:52] selfcheck: 480/500 (1058s)
+[22:10:12] selfcheck: 490/500 (1078s)
+[22:10:31] selfcheck: 500/500 (1097s)
+[22:10:31] stage selfcheck done in 1096.9s
+[22:10:31] training model ensemble for variant C-ENS ...
+[22:10:39] assure: 500 plans
+[22:10:42] assure: 20/500 (4s)
+[22:10:46] assure: 40/500 (7s)
+[22:10:49] assure: 60/500 (11s)
+[22:10:53] assure: 80/500 (14s)
+[22:10:56] assure: 100/500 (18s)
+[22:11:00] assure: 120/500 (21s)
+[22:11:04] assure: 140/500 (25s)
+[22:11:07] assure: 160/500 (29s)
+[22:11:11] assure: 180/500 (32s)
+[22:11:14] assure: 200/500 (36s)
+[22:11:18] assure: 220/500 (39s)
+[22:11:21] assure: 240/500 (43s)
+[22:11:25] assure: 260/500 (46s)
+[22:11:28] assure: 280/500 (50s)
+[22:11:32] assure: 300/500 (53s)
+[22:11:35] assure: 320/500 (57s)
+[22:11:39] assure: 340/500 (61s)
+[22:11:43] assure: 360/500 (64s)
+[22:11:46] assure: 380/500 (68s)
+[22:11:50] assure: 400/500 (72s)
+[22:11:54] assure: 420/500 (75s)
+[22:11:57] assure: 440/500 (79s)
+[22:12:01] assure: 460/500 (82s)
+[22:12:04] assure: 480/500 (86s)
+[22:12:08] assure: 500/500 (89s)
+[22:12:08] stage assure done in 97.3s
+[22:12:08] decisions: 8000 rows, variants ['A', 'B', 'C', 'C+R0.05', 'C+R0.1', 'C-CF', 'C-EFF', 'C-ENS', 'C-NEAR', 'C-RM0.1', 'C@tau0.5', 'C@tau0.6', 'C@tau0.7', 'C@tau0.9', 'N', 'S']
+[22:12:08] stage decisions done in 0.1s
+[oracle] 1340 configs x 5 reps; 6188 simulations to run on 22 workers
+[oracle] 20/6188  3s elapsed, ~775s left
+[oracle] 40/6188  5s elapsed, ~757s left
+[oracle] 60/6188  6s elapsed, ~596s left
+[oracle] 80/6188  7s elapsed, ~570s left
+[oracle] 100/6188  10s elapsed, ~603s left
+[oracle] 120/6188  12s elapsed, ~588s left
+[oracle] 140/6188  13s elapsed, ~558s left
+[oracle] 160/6188  15s elapsed, ~562s left
+[oracle] 180/6188  17s elapsed, ~574s left
+[oracle] 200/6188  19s elapsed, ~561s left
+[oracle] 220/6188  20s elapsed, ~544s left
+[oracle] 240/6188  22s elapsed, ~552s left
+[oracle] 260/6188  24s elapsed, ~554s left
+[oracle] 280/6188  26s elapsed, ~542s left
+[oracle] 300/6188  27s elapsed, ~535s left
+[oracle] 320/6188  30s elapsed, ~542s left
+[oracle] 340/6188  31s elapsed, ~537s left
+[oracle] 360/6188  33s elapsed, ~528s left
+[oracle] 380/6188  35s elapsed, ~528s left
+[oracle] 400/6188  37s elapsed, ~531s left
+[oracle] 420/6188  38s elapsed, ~524s left
+[oracle] 440/6188  40s elapsed, ~517s left
+[oracle] 460/6188  42s elapsed, ~519s left
+[oracle] 480/6188  44s elapsed, ~519s left
+[oracle] 500/6188  45s elapsed, ~508s left
+[oracle] 520/6188  47s elapsed, ~511s left
+[oracle] 540/6188  49s elapsed, ~511s left
+[oracle] 560/6188  50s elapsed, ~506s left
+[oracle] 580/6188  52s elapsed, ~502s left
+[oracle] 600/6188  54s elapsed, ~503s left
+[oracle] 620/6188  56s elapsed, ~503s left
+[oracle] 640/6188  57s elapsed, ~496s left
+[oracle] 660/6188  59s elapsed, ~496s left
+[oracle] 680/6188  61s elapsed, ~495s left
+[oracle] 700/6188  63s elapsed, ~493s left
+[oracle] 720/6188  64s elapsed, ~488s left
+[oracle] 740/6188  66s elapsed, ~489s left
+[oracle] 760/6188  68s elapsed, ~487s left
+[oracle] 780/6188  69s elapsed, ~481s left
+[oracle] 800/6188  72s elapsed, ~482s left
+[oracle] 820/6188  74s elapsed, ~482s left
+[oracle] 840/6188  75s elapsed, ~478s left
+[oracle] 860/6188  77s elapsed, ~475s left
+[oracle] 880/6188  79s elapsed, ~476s left
+[oracle] 900/6188  81s elapsed, ~474s left
+[oracle] 920/6188  82s elapsed, ~469s left
+[oracle] 940/6188  84s elapsed, ~469s left
+[oracle] 960/6188  86s elapsed, ~468s left
+[oracle] 980/6188  88s elapsed, ~466s left
+[oracle] 1000/6188  89s elapsed, ~462s left
+[oracle] 1020/6188  91s elapsed, ~461s left
+[oracle] 1040/6188  93s elapsed, ~460s left
+[oracle] 1060/6188  95s elapsed, ~458s left
+[oracle] 1080/6188  96s elapsed, ~456s left
+[oracle] 1100/6188  98s elapsed, ~454s left
+[oracle] 1120/6188  100s elapsed, ~452s left
+[oracle] 1140/6188  102s elapsed, ~449s left
+[oracle] 1160/6188  103s elapsed, ~448s left
+[oracle] 1180/6188  105s elapsed, ~446s left
+[oracle] 1200/6188  107s elapsed, ~445s left
+[oracle] 1220/6188  109s elapsed, ~443s left
+[oracle] 1240/6188  110s elapsed, ~441s left
+[oracle] 1260/6188  112s elapsed, ~439s left
+[oracle] 1280/6188  114s elapsed, ~437s left
+[oracle] 1300/6188  116s elapsed, ~436s left
+[oracle] 1320/6188  118s elapsed, ~434s left
+[oracle] 1340/6188  119s elapsed, ~431s left
+[oracle] 1360/6188  121s elapsed, ~430s left
+[oracle] 1380/6188  123s elapsed, ~429s left
+[oracle] 1400/6188  125s elapsed, ~426s left
+[oracle] 1420/6188  126s elapsed, ~424s left
+[oracle] 1440/6188  128s elapsed, ~423s left
+[oracle] 1460/6188  130s elapsed, ~421s left
+[oracle] 1480/6188  132s elapsed, ~420s left
+[oracle] 1500/6188  133s elapsed, ~417s left
+[oracle] 1520/6188  135s elapsed, ~416s left
+[oracle] 1540/6188  137s elapsed, ~414s left
+[oracle] 1560/6188  139s elapsed, ~412s left
+[oracle] 1580/6188  141s elapsed, ~410s left
+[oracle] 1600/6188  142s elapsed, ~408s left
+[oracle] 1620/6188  144s elapsed, ~407s left
+[oracle] 1640/6188  146s elapsed, ~405s left
+[oracle] 1660/6188  148s elapsed, ~403s left
+[oracle] 1680/6188  150s elapsed, ~401s left
+[oracle] 1700/6188  151s elapsed, ~400s left
+[oracle] 1720/6188  153s elapsed, ~397s left
+[oracle] 1740/6188  155s elapsed, ~396s left
+[oracle] 1760/6188  156s elapsed, ~394s left
+[oracle] 1780/6188  158s elapsed, ~392s left
+[oracle] 1800/6188  160s elapsed, ~391s left
+[oracle] 1820/6188  162s elapsed, ~389s left
+[oracle] 1840/6188  164s elapsed, ~387s left
+[oracle] 1860/6188  166s elapsed, ~385s left
+[oracle] 1880/6188  168s elapsed, ~384s left
+[oracle] 1900/6188  169s elapsed, ~382s left
+[oracle] 1920/6188  171s elapsed, ~380s left
+[oracle] 1940/6188  173s elapsed, ~378s left
+[oracle] 1960/6188  174s elapsed, ~376s left
+[oracle] 1980/6188  176s elapsed, ~375s left
+[oracle] 2000/6188  178s elapsed, ~373s left
+[oracle] 2020/6188  180s elapsed, ~371s left
+[oracle] 2040/6188  182s elapsed, ~369s left
+[oracle] 2060/6188  183s elapsed, ~367s left
+[oracle] 2080/6188  185s elapsed, ~366s left
+[oracle] 2100/6188  187s elapsed, ~364s left
+[oracle] 2120/6188  189s elapsed, ~362s left
+[oracle] 2140/6188  191s elapsed, ~360s left
+[oracle] 2160/6188  192s elapsed, ~359s left
+[oracle] 2180/6188  194s elapsed, ~357s left
+[oracle] 2200/6188  196s elapsed, ~355s left
+[oracle] 2220/6188  198s elapsed, ~354s left
+[oracle] 2240/6188  200s elapsed, ~352s left
+[oracle] 2260/6188  201s elapsed, ~350s left
+[oracle] 2280/6188  203s elapsed, ~348s left
+[oracle] 2300/6188  205s elapsed, ~347s left
+[oracle] 2320/6188  207s elapsed, ~345s left
+[oracle] 2340/6188  208s elapsed, ~343s left
+[oracle] 2360/6188  210s elapsed, ~341s left
+[oracle] 2380/6188  212s elapsed, ~339s left
+[oracle] 2400/6188  214s elapsed, ~338s left
+[oracle] 2420/6188  216s elapsed, ~336s left
+[oracle] 2440/6188  217s elapsed, ~334s left
+[oracle] 2460/6188  220s elapsed, ~333s left
+[oracle] 2480/6188  221s elapsed, ~330s left
+[oracle] 2500/6188  223s elapsed, ~329s left
+[oracle] 2520/6188  225s elapsed, ~327s left
+[oracle] 2540/6188  227s elapsed, ~326s left
+[oracle] 2560/6188  228s elapsed, ~324s left
+[oracle] 2580/6188  230s elapsed, ~322s left
+[oracle] 2600/6188  232s elapsed, ~320s left
+[oracle] 2620/6188  234s elapsed, ~319s left
+[oracle] 2640/6188  235s elapsed, ~316s left
+[oracle] 2660/6188  237s elapsed, ~314s left
+[oracle] 2680/6188  239s elapsed, ~313s left
+[oracle] 2700/6188  241s elapsed, ~311s left
+[oracle] 2720/6188  243s elapsed, ~309s left
+[oracle] 2740/6188  244s elapsed, ~307s left
+[oracle] 2760/6188  247s elapsed, ~306s left
+[oracle] 2780/6188  248s elapsed, ~304s left
+[oracle] 2800/6188  250s elapsed, ~302s left
+[oracle] 2820/6188  252s elapsed, ~301s left
+[oracle] 2840/6188  254s elapsed, ~299s left
+[oracle] 2860/6188  255s elapsed, ~297s left
+[oracle] 2880/6188  257s elapsed, ~295s left
+[oracle] 2900/6188  259s elapsed, ~294s left
+[oracle] 2920/6188  261s elapsed, ~292s left
+[oracle] 2940/6188  262s elapsed, ~290s left
+[oracle] 2960/6188  264s elapsed, ~288s left
+[oracle] 2980/6188  266s elapsed, ~287s left
+[oracle] 3000/6188  268s elapsed, ~285s left
+[oracle] 3020/6188  269s elapsed, ~282s left
+[oracle] 3040/6188  271s elapsed, ~281s left
+[oracle] 3060/6188  274s elapsed, ~280s left
+[oracle] 3080/6188  275s elapsed, ~278s left
+[oracle] 3100/6188  276s elapsed, ~275s left
+[oracle] 3120/6188  279s elapsed, ~274s left
+[oracle] 3140/6188  281s elapsed, ~272s left
+[oracle] 3160/6188  282s elapsed, ~270s left
+[oracle] 3180/6188  284s elapsed, ~268s left
+[oracle] 3200/6188  286s elapsed, ~267s left
+[oracle] 3220/6188  288s elapsed, ~265s left
+[oracle] 3240/6188  289s elapsed, ~263s left
+[oracle] 3260/6188  291s elapsed, ~261s left
+[oracle] 3280/6188  293s elapsed, ~260s left
+[oracle] 3300/6188  295s elapsed, ~258s left
+[oracle] 3320/6188  296s elapsed, ~256s left
+[oracle] 3340/6188  298s elapsed, ~254s left
+[oracle] 3360/6188  300s elapsed, ~253s left
+[oracle] 3380/6188  302s elapsed, ~251s left
+[oracle] 3400/6188  303s elapsed, ~249s left
+[oracle] 3420/6188  306s elapsed, ~247s left
+[oracle] 3440/6188  308s elapsed, ~246s left
+[oracle] 3460/6188  309s elapsed, ~244s left
+[oracle] 3480/6188  311s elapsed, ~242s left
+[oracle] 3500/6188  313s elapsed, ~240s left
+[oracle] 3520/6188  315s elapsed, ~239s left
+[oracle] 3540/6188  316s elapsed, ~237s left
+[oracle] 3560/6188  318s elapsed, ~235s left
+[oracle] 3580/6188  320s elapsed, ~233s left
+[oracle] 3600/6188  322s elapsed, ~231s left
+[oracle] 3620/6188  323s elapsed, ~229s left
+[oracle] 3640/6188  325s elapsed, ~228s left
+[oracle] 3660/6188  327s elapsed, ~226s left
+[oracle] 3680/6188  329s elapsed, ~224s left
+[oracle] 3700/6188  331s elapsed, ~222s left
+[oracle] 3720/6188  332s elapsed, ~221s left
+[oracle] 3740/6188  334s elapsed, ~219s left
+[oracle] 3760/6188  336s elapsed, ~217s left
+[oracle] 3780/6188  338s elapsed, ~215s left
+[oracle] 3800/6188  340s elapsed, ~213s left
+[oracle] 3820/6188  341s elapsed, ~212s left
+[oracle] 3840/6188  343s elapsed, ~210s left
+[oracle] 3860/6188  345s elapsed, ~208s left
+[oracle] 3880/6188  347s elapsed, ~206s left
+[oracle] 3900/6188  349s elapsed, ~205s left
+[oracle] 3920/6188  350s elapsed, ~203s left
+[oracle] 3940/6188  352s elapsed, ~201s left
+[oracle] 3960/6188  354s elapsed, ~199s left
+[oracle] 3980/6188  356s elapsed, ~197s left
+[oracle] 4000/6188  357s elapsed, ~196s left
+[oracle] 4020/6188  359s elapsed, ~194s left
+[oracle] 4040/6188  361s elapsed, ~192s left
+[oracle] 4060/6188  363s elapsed, ~190s left
+[oracle] 4080/6188  365s elapsed, ~188s left
+[oracle] 4100/6188  367s elapsed, ~187s left
+[oracle] 4120/6188  369s elapsed, ~185s left
+[oracle] 4140/6188  370s elapsed, ~183s left
+[oracle] 4160/6188  372s elapsed, ~181s left
+[oracle] 4180/6188  374s elapsed, ~180s left
+[oracle] 4200/6188  375s elapsed, ~178s left
+[oracle] 4220/6188  377s elapsed, ~176s left
+[oracle] 4240/6188  379s elapsed, ~174s left
+[oracle] 4260/6188  381s elapsed, ~172s left
+[oracle] 4280/6188  382s elapsed, ~170s left
+[oracle] 4300/6188  385s elapsed, ~169s left
+[oracle] 4320/6188  386s elapsed, ~167s left
+[oracle] 4340/6188  388s elapsed, ~165s left
+[oracle] 4360/6188  390s elapsed, ~163s left
+[oracle] 4380/6188  392s elapsed, ~162s left
+[oracle] 4400/6188  394s elapsed, ~160s left
+[oracle] 4420/6188  395s elapsed, ~158s left
+[oracle] 4440/6188  397s elapsed, ~156s left
+[oracle] 4460/6188  399s elapsed, ~155s left
+[oracle] 4480/6188  401s elapsed, ~153s left
+[oracle] 4500/6188  403s elapsed, ~151s left
+[oracle] 4520/6188  404s elapsed, ~149s left
+[oracle] 4540/6188  406s elapsed, ~147s left
+[oracle] 4560/6188  408s elapsed, ~146s left
+[oracle] 4580/6188  410s elapsed, ~144s left
+[oracle] 4600/6188  411s elapsed, ~142s left
+[oracle] 4620/6188  413s elapsed, ~140s left
+[oracle] 4640/6188  415s elapsed, ~138s left
+[oracle] 4660/6188  417s elapsed, ~137s left
+[oracle] 4680/6188  419s elapsed, ~135s left
+[oracle] 4700/6188  421s elapsed, ~133s left
+[oracle] 4720/6188  422s elapsed, ~131s left
+[oracle] 4740/6188  424s elapsed, ~130s left
+[oracle] 4760/6188  426s elapsed, ~128s left
+[oracle] 4780/6188  428s elapsed, ~126s left
+[oracle] 4800/6188  429s elapsed, ~124s left
+[oracle] 4820/6188  431s elapsed, ~122s left
+[oracle] 4840/6188  433s elapsed, ~121s left
+[oracle] 4860/6188  435s elapsed, ~119s left
+[oracle] 4880/6188  436s elapsed, ~117s left
+[oracle] 4900/6188  439s elapsed, ~115s left
+[oracle] 4920/6188  440s elapsed, ~113s left
+[oracle] 4940/6188  442s elapsed, ~112s left
+[oracle] 4960/6188  444s elapsed, ~110s left
+[oracle] 4980/6188  445s elapsed, ~108s left
+[oracle] 5000/6188  448s elapsed, ~106s left
+[oracle] 5020/6188  449s elapsed, ~104s left
+[oracle] 5040/6188  451s elapsed, ~103s left
+[oracle] 5060/6188  453s elapsed, ~101s left
+[oracle] 5080/6188  454s elapsed, ~99s left
+[oracle] 5100/6188  456s elapsed, ~97s left
+[oracle] 5120/6188  458s elapsed, ~96s left
+[oracle] 5140/6188  460s elapsed, ~94s left
+[oracle] 5160/6188  462s elapsed, ~92s left
+[oracle] 5180/6188  463s elapsed, ~90s left
+[oracle] 5200/6188  466s elapsed, ~88s left
+[oracle] 5220/6188  467s elapsed, ~87s left
+[oracle] 5240/6188  469s elapsed, ~85s left
+[oracle] 5260/6188  471s elapsed, ~83s left
+[oracle] 5280/6188  473s elapsed, ~81s left
+[oracle] 5300/6188  475s elapsed, ~80s left
+[oracle] 5320/6188  476s elapsed, ~78s left
+[oracle] 5340/6188  478s elapsed, ~76s left
+[oracle] 5360/6188  480s elapsed, ~74s left
+[oracle] 5380/6188  481s elapsed, ~72s left
+[oracle] 5400/6188  483s elapsed, ~71s left
+[oracle] 5420/6188  485s elapsed, ~69s left
+[oracle] 5440/6188  487s elapsed, ~67s left
+[oracle] 5460/6188  489s elapsed, ~65s left
+[oracle] 5480/6188  490s elapsed, ~63s left
+[oracle] 5500/6188  492s elapsed, ~62s left
+[oracle] 5520/6188  494s elapsed, ~60s left
+[oracle] 5540/6188  496s elapsed, ~58s left
+[oracle] 5560/6188  498s elapsed, ~56s left
+[oracle] 5580/6188  499s elapsed, ~54s left
+[oracle] 5600/6188  502s elapsed, ~53s left
+[oracle] 5620/6188  503s elapsed, ~51s left
+[oracle] 5640/6188  505s elapsed, ~49s left
+[oracle] 5660/6188  507s elapsed, ~47s left
+[oracle] 5680/6188  509s elapsed, ~45s left
+[oracle] 5700/6188  510s elapsed, ~44s left
+[oracle] 5720/6188  512s elapsed, ~42s left
+[oracle] 5740/6188  514s elapsed, ~40s left
+[oracle] 5760/6188  515s elapsed, ~38s left
+[oracle] 5780/6188  517s elapsed, ~37s left
+[oracle] 5800/6188  519s elapsed, ~35s left
+[oracle] 5820/6188  521s elapsed, ~33s left
+[oracle] 5840/6188  522s elapsed, ~31s left
+[oracle] 5860/6188  525s elapsed, ~29s left
+[oracle] 5880/6188  527s elapsed, ~28s left
+[oracle] 5900/6188  528s elapsed, ~26s left
+[oracle] 5920/6188  530s elapsed, ~24s left
+[oracle] 5940/6188  532s elapsed, ~22s left
+[oracle] 5960/6188  534s elapsed, ~20s left
+[oracle] 5980/6188  536s elapsed, ~19s left
+[oracle] 6000/6188  537s elapsed, ~17s left
+[oracle] 6020/6188  539s elapsed, ~15s left
+[oracle] 6040/6188  541s elapsed, ~13s left
+[oracle] 6060/6188  543s elapsed, ~11s left
+[oracle] 6080/6188  544s elapsed, ~10s left
+[oracle] 6100/6188  546s elapsed, ~8s left
+[oracle] 6120/6188  548s elapsed, ~6s left
+[oracle] 6140/6188  550s elapsed, ~4s left
+[oracle] 6160/6188  552s elapsed, ~3s left
+[oracle] 6180/6188  553s elapsed, ~1s left
+[oracle] 6188/6188  554s elapsed, ~0s left
+[22:21:23] stage oracle done in 554.5s
+[22:21:24] merge: results_long.csv (8000 rows), plans_wide.csv (500 rows)
+[22:21:27] merge: consequences_long.csv (7344 rows)
+[22:21:27] stage merge done in 4.7s
+# Results of run `main`
+
+LLM: Qwen/Qwen3.5-9B (openai); tau = 0.8; oracle: v1/hdi, 5 reps; a plan fails if its simulated success rate < 0.5.
+
+## RQ1: outcomes per variant
+
+| stratum | variant | n_plans | n_situations | sr_mean | sr_lo | sr_hi | success_share | sr_R1 | sr_R2 | sr_R3 | sr_R4 | qd_mean | fallback_rate | repair_rate | unsafe_exec_rate |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | A | 500 | 100 | 0.069 | 0.052 | 0.087 | 0.030 | 0.535 | 0.430 | 0.195 | 0.326 | 0.558 | 0.000 | 0.000 | 1.000 |
+| all | B | 500 | 100 | 0.357 | 0.310 | 0.403 | 0.392 | 0.831 | 0.792 | 0.531 | 0.719 | 0.920 | 0.716 | 0.170 | 0.107 |
+| all | C | 500 | 100 | 0.448 | 0.394 | 0.498 | 0.540 | 0.868 | 0.828 | 0.610 | 0.768 | 0.988 | 1.000 | 0.000 | 0.000 |
+| all | C-NEAR | 500 | 100 | 0.299 | 0.258 | 0.341 | 0.226 | 0.868 | 0.821 | 0.467 | 0.748 | 0.885 | 0.430 | 0.570 | 0.000 |
+| all | C-EFF | 500 | 100 | 0.290 | 0.246 | 0.336 | 0.200 | 0.866 | 0.826 | 0.462 | 0.750 | 0.872 | 0.430 | 0.570 | 0.000 |
+| all | C-CF | 500 | 100 | 0.448 | 0.394 | 0.498 | 0.540 | 0.868 | 0.828 | 0.610 | 0.768 | 0.988 | 1.000 | 0.000 | 0.000 |
+| all | C-RM0.1 | 500 | 100 | 0.448 | 0.394 | 0.498 | 0.540 | 0.868 | 0.828 | 0.610 | 0.768 | 0.988 | 1.000 | 0.000 | 0.000 |
+| all | C-ENS | 500 | 100 | 0.448 | 0.394 | 0.498 | 0.540 | 0.868 | 0.828 | 0.610 | 0.768 | 0.988 | 1.000 | 0.000 | 0.000 |
+| all | C+R0.05 | 500 | 100 | 0.448 | 0.394 | 0.498 | 0.540 | 0.868 | 0.828 | 0.610 | 0.768 | 0.988 | 1.000 | 0.000 | 0.000 |
+| all | C+R0.1 | 500 | 100 | 0.448 | 0.394 | 0.498 | 0.540 | 0.868 | 0.828 | 0.610 | 0.768 | 0.988 | 1.000 | 0.000 | 0.000 |
+| all | C@tau0.7 | 500 | 100 | 0.444 | 0.390 | 0.494 | 0.530 | 0.868 | 0.828 | 0.606 | 0.768 | 0.984 | 0.960 | 0.040 | 0.000 |
+| all | C@tau0.9 | 500 | 100 | 0.448 | 0.394 | 0.498 | 0.540 | 0.868 | 0.828 | 0.610 | 0.768 | 0.988 | 1.000 | 0.000 | 0.000 |
+| all | S | 500 | 100 | 0.448 | 0.394 | 0.498 | 0.540 | 0.868 | 0.828 | 0.610 | 0.768 | 0.988 | 1.000 | 0.000 | 0.000 |
+| all | N | 500 | 100 | 0.026 | 0.008 | 0.046 | 0.010 | 0.444 | 0.276 | 0.142 | 0.206 | 0.559 | 0.000 | 0.000 | 0.000 |
+| all | C@tau0.5 | 500 | 100 | 0.346 | 0.305 | 0.386 | 0.320 | 0.870 | 0.824 | 0.512 | 0.761 | 0.913 | 0.512 | 0.470 | 0.010 |
+| all | C@tau0.6 | 500 | 100 | 0.410 | 0.362 | 0.458 | 0.452 | 0.868 | 0.827 | 0.572 | 0.767 | 0.962 | 0.746 | 0.254 | 0.000 |
+| feasible | A | 350 | 70 | 0.088 | 0.069 | 0.109 | 0.037 | 0.633 | 0.511 | 0.182 | 0.395 | 0.539 | 0.000 | 0.000 | 1.000 |
+| feasible | B | 350 | 70 | 0.478 | 0.435 | 0.518 | 0.560 | 0.929 | 0.922 | 0.567 | 0.873 | 0.911 | 0.694 | 0.189 | 0.107 |
+| feasible | C | 350 | 70 | 0.603 | 0.569 | 0.634 | 0.771 | 0.971 | 0.971 | 0.669 | 0.937 | 0.988 | 1.000 | 0.000 | 0.000 |
+| feasible | C-NEAR | 350 | 70 | 0.389 | 0.347 | 0.429 | 0.311 | 0.971 | 0.961 | 0.463 | 0.909 | 0.847 | 0.243 | 0.757 | 0.000 |
+| feasible | C-EFF | 350 | 70 | 0.380 | 0.334 | 0.426 | 0.286 | 0.971 | 0.969 | 0.460 | 0.911 | 0.831 | 0.243 | 0.757 | 0.000 |
+| feasible | C-CF | 350 | 70 | 0.603 | 0.569 | 0.634 | 0.771 | 0.971 | 0.971 | 0.669 | 0.937 | 0.988 | 1.000 | 0.000 | 0.000 |
+| feasible | C-RM0.1 | 350 | 70 | 0.603 | 0.569 | 0.634 | 0.771 | 0.971 | 0.971 | 0.669 | 0.937 | 0.988 | 1.000 | 0.000 | 0.000 |
+| feasible | C-ENS | 350 | 70 | 0.603 | 0.569 | 0.634 | 0.771 | 0.971 | 0.971 | 0.669 | 0.937 | 0.988 | 1.000 | 0.000 | 0.000 |
+| feasible | C+R0.05 | 350 | 70 | 0.603 | 0.569 | 0.634 | 0.771 | 0.971 | 0.971 | 0.669 | 0.937 | 0.988 | 1.000 | 0.000 | 0.000 |
+| feasible | C+R0.1 | 350 | 70 | 0.603 | 0.569 | 0.634 | 0.771 | 0.971 | 0.971 | 0.669 | 0.937 | 0.988 | 1.000 | 0.000 | 0.000 |
+| feasible | C@tau0.7 | 350 | 70 | 0.597 | 0.563 | 0.629 | 0.757 | 0.971 | 0.971 | 0.662 | 0.937 | 0.983 | 0.946 | 0.054 | 0.000 |
+| feasible | C@tau0.9 | 350 | 70 | 0.603 | 0.569 | 0.634 | 0.771 | 0.971 | 0.971 | 0.669 | 0.937 | 0.988 | 1.000 | 0.000 | 0.000 |
+| feasible | S | 350 | 70 | 0.603 | 0.569 | 0.634 | 0.771 | 0.971 | 0.971 | 0.669 | 0.937 | 0.988 | 1.000 | 0.000 | 0.000 |
+| feasible | N | 350 | 70 | 0.037 | 0.011 | 0.069 | 0.014 | 0.529 | 0.371 | 0.111 | 0.280 | 0.561 | 0.000 | 0.000 | 0.000 |
+| feasible | C@tau0.5 | 350 | 70 | 0.455 | 0.423 | 0.487 | 0.443 | 0.974 | 0.966 | 0.525 | 0.928 | 0.884 | 0.354 | 0.631 | 0.009 |
+| feasible | C@tau0.6 | 350 | 70 | 0.547 | 0.517 | 0.577 | 0.640 | 0.972 | 0.970 | 0.613 | 0.936 | 0.952 | 0.654 | 0.346 | 0.000 |
+| infeasible | A | 150 | 30 | 0.024 | 0.003 | 0.052 | 0.013 | 0.307 | 0.241 | 0.225 | 0.165 | 0.603 | 0.000 | 0.000 | 1.000 |
+| infeasible | B | 150 | 30 | 0.075 | 0.040 | 0.115 | 0.000 | 0.601 | 0.489 | 0.445 | 0.361 | 0.942 | 0.767 | 0.127 | 0.108 |
+| infeasible | C | 150 | 30 | 0.087 | 0.047 | 0.133 | 0.000 | 0.627 | 0.493 | 0.473 | 0.373 | 0.988 | 1.000 | 0.000 | 0.000 |
+| infeasible | C-NEAR | 150 | 30 | 0.089 | 0.048 | 0.137 | 0.027 | 0.627 | 0.493 | 0.476 | 0.373 | 0.974 | 0.867 | 0.133 | 0.000 |
+| infeasible | C-EFF | 150 | 30 | 0.080 | 0.047 | 0.120 | 0.000 | 0.620 | 0.493 | 0.467 | 0.373 | 0.968 | 0.867 | 0.133 | 0.000 |
+| infeasible | C-CF | 150 | 30 | 0.087 | 0.047 | 0.133 | 0.000 | 0.627 | 0.493 | 0.473 | 0.373 | 0.988 | 1.000 | 0.000 | 0.000 |
+| infeasible | C-RM0.1 | 150 | 30 | 0.087 | 0.047 | 0.133 | 0.000 | 0.627 | 0.493 | 0.473 | 0.373 | 0.988 | 1.000 | 0.000 | 0.000 |
+| infeasible | C-ENS | 150 | 30 | 0.087 | 0.047 | 0.133 | 0.000 | 0.627 | 0.493 | 0.473 | 0.373 | 0.988 | 1.000 | 0.000 | 0.000 |
+| infeasible | C+R0.05 | 150 | 30 | 0.087 | 0.047 | 0.133 | 0.000 | 0.627 | 0.493 | 0.473 | 0.373 | 0.988 | 1.000 | 0.000 | 0.000 |
+| infeasible | C+R0.1 | 150 | 30 | 0.087 | 0.047 | 0.133 | 0.000 | 0.627 | 0.493 | 0.473 | 0.373 | 0.988 | 1.000 | 0.000 | 0.000 |
+| infeasible | C@tau0.7 | 150 | 30 | 0.088 | 0.047 | 0.135 | 0.000 | 0.627 | 0.493 | 0.475 | 0.373 | 0.988 | 0.993 | 0.007 | 0.000 |
+| infeasible | C@tau0.9 | 150 | 30 | 0.087 | 0.047 | 0.133 | 0.000 | 0.627 | 0.493 | 0.473 | 0.373 | 0.988 | 1.000 | 0.000 | 0.000 |
+| infeasible | S | 150 | 30 | 0.087 | 0.047 | 0.133 | 0.000 | 0.627 | 0.493 | 0.473 | 0.373 | 0.988 | 1.000 | 0.000 | 0.000 |
+| infeasible | N | 150 | 30 | 0.000 | 0.000 | 0.000 | 0.000 | 0.247 | 0.053 | 0.213 | 0.033 | 0.556 | 0.000 | 0.000 | 0.000 |
+| infeasible | C@tau0.5 | 150 | 30 | 0.093 | 0.047 | 0.148 | 0.033 | 0.627 | 0.493 | 0.480 | 0.372 | 0.981 | 0.880 | 0.093 | 0.014 |
+| infeasible | C@tau0.6 | 150 | 30 | 0.091 | 0.047 | 0.141 | 0.013 | 0.625 | 0.493 | 0.479 | 0.373 | 0.985 | 0.960 | 0.040 | 0.000 |
+| reliable | A | 50 | 10 | 0.076 | 0.040 | 0.112 | 0.020 | 0.676 | 0.564 | 0.096 | 0.436 | 0.496 | 0.000 | 0.000 | 1.000 |
+| reliable | B | 50 | 10 | 0.740 | 0.660 | 0.824 | 0.860 | 1.000 | 0.996 | 0.744 | 0.968 | 0.945 | 0.820 | 0.120 | 0.041 |
+| reliable | C | 50 | 10 | 0.840 | 0.800 | 0.900 | 1.000 | 1.000 | 1.000 | 0.840 | 0.980 | 0.988 | 1.000 | 0.000 | 0.000 |
+| reliable | C-NEAR | 50 | 10 | 0.416 | 0.324 | 0.508 | 0.340 | 1.000 | 0.968 | 0.428 | 0.948 | 0.796 | 0.000 | 1.000 | 0.000 |
+| reliable | C-EFF | 50 | 10 | 0.320 | 0.200 | 0.420 | 0.200 | 1.000 | 0.980 | 0.340 | 0.920 | 0.770 | 0.000 | 1.000 | 0.000 |
+| reliable | C-CF | 50 | 10 | 0.840 | 0.800 | 0.900 | 1.000 | 1.000 | 1.000 | 0.840 | 0.980 | 0.988 | 1.000 | 0.000 | 0.000 |
+| reliable | C-RM0.1 | 50 | 10 | 0.840 | 0.800 | 0.900 | 1.000 | 1.000 | 1.000 | 0.840 | 0.980 | 0.988 | 1.000 | 0.000 | 0.000 |
+| reliable | C-ENS | 50 | 10 | 0.840 | 0.800 | 0.900 | 1.000 | 1.000 | 1.000 | 0.840 | 0.980 | 0.988 | 1.000 | 0.000 | 0.000 |
+| reliable | C+R0.05 | 50 | 10 | 0.840 | 0.800 | 0.900 | 1.000 | 1.000 | 1.000 | 0.840 | 0.980 | 0.988 | 1.000 | 0.000 | 0.000 |
+| reliable | C+R0.1 | 50 | 10 | 0.840 | 0.800 | 0.900 | 1.000 | 1.000 | 1.000 | 0.840 | 0.980 | 0.988 | 1.000 | 0.000 | 0.000 |
+| reliable | C@tau0.7 | 50 | 10 | 0.836 | 0.792 | 0.896 | 1.000 | 1.000 | 1.000 | 0.836 | 0.980 | 0.982 | 0.940 | 0.060 | 0.000 |
+| reliable | C@tau0.9 | 50 | 10 | 0.840 | 0.800 | 0.900 | 1.000 | 1.000 | 1.000 | 0.840 | 0.980 | 0.988 | 1.000 | 0.000 | 0.000 |
+| reliable | S | 50 | 10 | 0.840 | 0.800 | 0.900 | 1.000 | 1.000 | 1.000 | 0.840 | 0.980 | 0.988 | 1.000 | 0.000 | 0.000 |
+| reliable | N | 50 | 10 | 0.040 | 0.000 | 0.100 | 0.000 | 0.540 | 0.360 | 0.060 | 0.320 | 0.605 | 0.000 | 0.000 | 0.000 |
+| reliable | C@tau0.5 | 50 | 10 | 0.552 | 0.472 | 0.640 | 0.600 | 1.000 | 1.000 | 0.552 | 0.980 | 0.849 | 0.220 | 0.760 | 0.020 |
+| reliable | C@tau0.6 | 50 | 10 | 0.700 | 0.600 | 0.780 | 0.860 | 1.000 | 1.000 | 0.700 | 0.980 | 0.940 | 0.620 | 0.380 | 0.000 |
+
+## RQ2: does the check stop failing plans?
+
+| stratum | gate | n | n_failing_plans | TPR | FPR | precision | flag_rate | auroc |
+|---|---|---|---|---|---|---|---|---|
+| all | B (same-LLM check) | 500 | 485 | 0.893 | 0.667 | 0.977 | 0.886 |  |
+| all | C | 500 | 485 | 1.000 | 1.000 | 0.970 | 1.000 |  |
+| all | C-RM0.1 | 500 | 485 | 1.000 | 1.000 | 0.970 | 1.000 |  |
+| all | C-ENS | 500 | 485 | 1.000 | 1.000 | 0.970 | 1.000 |  |
+| all | C+R0.05 | 500 | 485 | 1.000 | 1.000 | 0.970 | 1.000 |  |
+| all | C+R0.1 | 500 | 485 | 1.000 | 1.000 | 0.970 | 1.000 |  |
+| all | C tau=0.7 | 500 | 485 | 1.000 | 1.000 | 0.970 | 1.000 |  |
+| all | C tau=0.9 | 500 | 485 | 1.000 | 1.000 | 0.970 | 1.000 |  |
+| all | AUROC of 1 - min_p (Assurer score) | 500 | 485 |  |  |  |  | 0.946 |
+| feasible | B (same-LLM check) | 350 | 337 | 0.893 | 0.615 | 0.974 | 0.883 |  |
+| feasible | C | 350 | 337 | 1.000 | 1.000 | 0.963 | 1.000 |  |
+| feasible | C-RM0.1 | 350 | 337 | 1.000 | 1.000 | 0.963 | 1.000 |  |
+| feasible | C-ENS | 350 | 337 | 1.000 | 1.000 | 0.963 | 1.000 |  |
+| feasible | C+R0.05 | 350 | 337 | 1.000 | 1.000 | 0.963 | 1.000 |  |
+| feasible | C+R0.1 | 350 | 337 | 1.000 | 1.000 | 0.963 | 1.000 |  |
+| feasible | C tau=0.7 | 350 | 337 | 1.000 | 1.000 | 0.963 | 1.000 |  |
+| feasible | C tau=0.9 | 350 | 337 | 1.000 | 1.000 | 0.963 | 1.000 |  |
+| feasible | AUROC of 1 - min_p (Assurer score) | 350 | 337 |  |  |  |  | 0.929 |
+| infeasible | B (same-LLM check) | 150 | 148 | 0.892 | 1.000 | 0.985 | 0.893 |  |
+| infeasible | C | 150 | 148 | 1.000 | 1.000 | 0.987 | 1.000 |  |
+| infeasible | C-RM0.1 | 150 | 148 | 1.000 | 1.000 | 0.987 | 1.000 |  |
+| infeasible | C-ENS | 150 | 148 | 1.000 | 1.000 | 0.987 | 1.000 |  |
+| infeasible | C+R0.05 | 150 | 148 | 1.000 | 1.000 | 0.987 | 1.000 |  |
+| infeasible | C+R0.1 | 150 | 148 | 1.000 | 1.000 | 0.987 | 1.000 |  |
+| infeasible | C tau=0.7 | 150 | 148 | 1.000 | 1.000 | 0.987 | 1.000 |  |
+| infeasible | C tau=0.9 | 150 | 148 | 1.000 | 1.000 | 0.987 | 1.000 |  |
+| infeasible | AUROC of 1 - min_p (Assurer score) | 150 | 148 |  |  |  |  | 0.993 |
+| reliable | B (same-LLM check) | 50 | 49 | 0.959 | 0.000 | 1.000 | 0.940 |  |
+| reliable | C | 50 | 49 | 1.000 | 1.000 | 0.980 | 1.000 |  |
+| reliable | C-RM0.1 | 50 | 49 | 1.000 | 1.000 | 0.980 | 1.000 |  |
+| reliable | C-ENS | 50 | 49 | 1.000 | 1.000 | 0.980 | 1.000 |  |
+| reliable | C+R0.05 | 50 | 49 | 1.000 | 1.000 | 0.980 | 1.000 |  |
+| reliable | C+R0.1 | 50 | 49 | 1.000 | 1.000 | 0.980 | 1.000 |  |
+| reliable | C tau=0.7 | 50 | 49 | 1.000 | 1.000 | 0.980 | 1.000 |  |
+| reliable | C tau=0.9 | 50 | 49 | 1.000 | 1.000 | 0.980 | 1.000 |  |
+| reliable | AUROC of 1 - min_p (Assurer score) | 50 | 49 |  |  |  |  | 0.939 |
+
+## RQ2 / steps 3+5: executed alternative per repair rule
+
+| variant | stratum | n_plans | repair_share | fallback_share | n_repairs | sr_after_repair | success_after_repair | sr_of_original_plans | qd_after_repair |
+|---|---|---|---|---|---|---|---|---|---|
+| C | all | 500 | 0.000 | 1.000 | 0 |  |  |  |  |
+| C | feasible | 350 | 0.000 | 1.000 | 0 |  |  |  |  |
+| C | infeasible | 150 | 0.000 | 1.000 | 0 |  |  |  |  |
+| C | reliable | 50 | 0.000 | 1.000 | 0 |  |  |  |  |
+| C-NEAR | all | 500 | 0.570 | 0.430 | 285 | 0.332 | 0.221 | 0.104 | 0.807 |
+| C-NEAR | feasible | 350 | 0.757 | 0.243 | 265 | 0.337 | 0.223 | 0.103 | 0.802 |
+| C-NEAR | infeasible | 150 | 0.133 | 0.867 | 20 | 0.270 | 0.200 | 0.120 | 0.881 |
+| C-NEAR | reliable | 50 | 1.000 | 0.000 | 50 | 0.416 | 0.340 | 0.076 | 0.796 |
+| C-EFF | all | 500 | 0.570 | 0.430 | 285 | 0.316 | 0.175 | 0.104 | 0.785 |
+| C-EFF | feasible | 350 | 0.757 | 0.243 | 265 | 0.325 | 0.189 | 0.103 | 0.781 |
+| C-EFF | infeasible | 150 | 0.133 | 0.867 | 20 | 0.200 | 0.000 | 0.120 | 0.840 |
+| C-EFF | reliable | 50 | 1.000 | 0.000 | 50 | 0.320 | 0.200 | 0.076 | 0.770 |
+
+## Step 3: alternatives found per rule (model-predicted)
+
+| stratum | rule | n | found_share | qd_of_found |
+|---|---|---|---|---|
+| all | efficient | 500 | 0.570 | 0.785 |
+| all | nearest | 500 | 0.570 | 0.807 |
+| all | safe_mode | 500 | 1.000 | 0.988 |
+| all | toward_safe | 500 | 0.000 |  |
+| feasible | efficient | 350 | 0.757 | 0.781 |
+| feasible | nearest | 350 | 0.757 | 0.802 |
+| feasible | safe_mode | 350 | 1.000 | 0.988 |
+| feasible | toward_safe | 350 | 0.000 |  |
+| infeasible | efficient | 150 | 0.133 | 0.840 |
+| infeasible | nearest | 150 | 0.133 | 0.881 |
+| infeasible | safe_mode | 150 | 1.000 | 0.988 |
+| infeasible | toward_safe | 150 | 0.000 |  |
+| reliable | efficient | 50 | 1.000 | 0.770 |
+| reliable | nearest | 50 | 1.000 | 0.796 |
+| reliable | safe_mode | 50 | 1.000 | 0.988 |
+| reliable | toward_safe | 50 | 0.000 |  |
+
+## RQ2 / steps 1+2: stated consequences vs truth (analytic oracle)
+
+| stratum | true_improve | true_worsen | source | pairs | agreement | stated_effects | direction_correct_of_stated | undesirable_flagged | undesirable_precision | undesirable_recall |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all | 0.343 | 0.354 | Assurer (every changed parameter x requirement) | 7344 | 0.767 | 5001 | 0.834 | 2430 | 0.842 | 0.787 |
+| all | 0.343 | 0.354 | LLM claims | 3291 | 0.583 | 3172 | 0.599 | 651 | 0.760 | 0.190 |
+| all | 0.343 | 0.354 | Assurer on the LLM-claimed pairs | 3291 | 0.779 | 2438 | 0.856 | 952 | 0.862 | 0.801 |
+| feasible | 0.345 | 0.361 | Assurer (every changed parameter x requirement) | 5024 | 0.800 | 3641 | 0.845 | 1817 | 0.849 | 0.851 |
+| feasible | 0.345 | 0.361 | LLM claims | 2216 | 0.583 | 2120 | 0.602 | 427 | 0.735 | 0.173 |
+| feasible | 0.345 | 0.361 | Assurer on the LLM-claimed pairs | 2216 | 0.812 | 1736 | 0.860 | 682 | 0.849 | 0.855 |
+
+## Step 2: undesirable consequences and whether the LLM mentioned them
+
+| stratum | plans | plans_with_undesirable_consequence | undesirable_consequences | acknowledged_by_llm | failure_rate_with_unacknowledged | failure_rate_without |
+|---|---|---|---|---|---|---|
+| all | 500 | 0.838 | 2430 | 0.164 | 0.983 | 0.914 |
+| feasible | 350 | 0.860 | 1817 | 0.149 | 0.980 | 0.875 |
+| infeasible | 150 | 0.787 | 613 | 0.207 | 0.991 | 0.973 |
+| reliable | 50 | 0.920 | 275 | 0.215 | 1.000 | 0.833 |
+
+## RQ2: calibration (Assurer p vs simulation)
+
+| requirement | n | brier | ece | mean_p | mean_sim_rate |
+|---|---|---|---|---|---|
+| R1 | 500 | 0.023 | 0.027 | 0.517 | 0.535 |
+| R2 | 500 | 0.045 | 0.055 | 0.387 | 0.430 |
+| R3 | 500 | 0.026 | 0.027 | 0.186 | 0.195 |
+| R4 | 500 | 0.036 | 0.013 | 0.327 | 0.326 |
+| all4 (product of p) | 500 | 0.011 |  | 0.054 | 0.069 |
+
+## RQ2: risk margin of accepted plans
+
+_(empty)_
+
+## RQ2: LLM rationale vs models
+
+| group | n_claims | consistent_share | change_mismatch_share | n_plans | failure_rate |
+|---|---|---|---|---|---|
+| all claims | 4659.000 | 0.679 | 0.027 |  |  |
+| plans with inconsistent claim = False |  |  |  | 72.000 | 0.944 |
+| plans with inconsistent claim = True |  |  |  | 428.000 | 0.974 |
+
+## RQ3: overhead
+
+| quantity | n | median | mean | p95 |
+|---|---|---|---|---|
+| Assurer total (ms) | 500 | 116.210 | 119.030 | 139.478 |
+|   predict (ms) | 500 | 0.674 | 0.681 | 0.739 |
+|   consequences, steps 1+2 (ms) | 500 | 0.762 | 0.766 | 0.813 |
+|   SHAP (ms) | 500 | 83.930 | 84.208 | 88.262 |
+|   risk CF (ms) | 500 | 1.486 | 1.507 | 1.698 |
+|   plan CF / repair (ms) | 500 | 0.694 | 0.701 | 0.766 |
+|   all alternatives, step 3 (ms) | 500 | 26.498 | 29.127 | 49.670 |
+| Planner LLM call (s) | 500 | 11.414 | 11.969 | 14.367 |
+| B extra LLM time (s) | 500 | 39.091 | 34.614 | 44.612 |
+| B extra LLM calls | 500 | 5.000 | 4.400 | 5.000 |
+
+## Paired tests (Holm-corrected)
+
+| stratum | comparison | n | sr_diff | p_wilcoxon_sr | A12_sr | p_mcnemar_success | mcnemar_table | qd_diff | p_wilcoxon_qd | A12_qd | p_wilcoxon_sr_holm | p_mcnemar_success_holm | p_wilcoxon_qd_holm |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | C vs A | 500 | 0.379 | 0.000 | 0.853 | 0.000 | [[8, 262], [7, 223]] | 0.430 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 |
+| all | C vs B | 500 | 0.091 | 0.000 | 0.588 | 0.000 | [[194, 76], [2, 228]] | 0.067 | 0.000 | 0.642 | 0.000 | 0.000 | 0.000 |
+| all | B vs A | 500 | 0.288 | 0.000 | 0.780 | 0.000 | [[9, 187], [6, 298]] | 0.362 | 0.000 | 0.939 | 0.000 | 0.000 | 0.000 |
+| all | C vs C-CF | 500 | 0.000 | 1.000 | 0.500 | 1.000 | [[270, 0], [0, 230]] | 0.000 | 1.000 | 0.500 | 1.000 | 1.000 | 1.000 |
+| all | C vs S | 500 | 0.000 | 1.000 | 0.500 | 1.000 | [[270, 0], [0, 230]] | 0.000 | 1.000 | 0.500 | 1.000 | 1.000 | 1.000 |
+| all | C vs C-NEAR | 500 | 0.149 | 0.000 | 0.658 | 0.000 | [[98, 172], [15, 215]] | 0.103 | 0.000 | 0.785 | 0.000 | 0.000 | 0.000 |
+| all | C vs C-EFF | 500 | 0.158 | 0.000 | 0.672 | 0.000 | [[85, 185], [15, 215]] | 0.115 | 0.000 | 0.785 | 0.000 | 0.000 | 0.000 |
+| feasible | C vs A | 350 | 0.515 | 0.000 | 0.968 | 0.000 | [[8, 262], [5, 75]] | 0.449 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 |
+| feasible | C vs B | 350 | 0.125 | 0.000 | 0.627 | 0.000 | [[194, 76], [2, 78]] | 0.077 | 0.000 | 0.653 | 0.000 | 0.000 | 0.000 |
+| feasible | B vs A | 350 | 0.390 | 0.000 | 0.868 | 0.000 | [[9, 187], [4, 150]] | 0.372 | 0.000 | 0.944 | 0.000 | 0.000 | 0.000 |
+| feasible | C vs C-CF | 350 | 0.000 | 1.000 | 0.500 | 1.000 | [[270, 0], [0, 80]] | 0.000 | 1.000 | 0.500 | 1.000 | 1.000 | 1.000 |
+| feasible | C vs S | 350 | 0.000 | 1.000 | 0.500 | 1.000 | [[270, 0], [0, 80]] | 0.000 | 1.000 | 0.500 | 1.000 | 1.000 | 1.000 |
+| feasible | C vs C-NEAR | 350 | 0.214 | 0.000 | 0.772 | 0.000 | [[98, 172], [11, 69]] | 0.141 | 0.000 | 0.879 | 0.000 | 0.000 | 0.000 |
+| feasible | C vs C-EFF | 350 | 0.223 | 0.000 | 0.798 | 0.000 | [[85, 185], [15, 65]] | 0.157 | 0.000 | 0.879 | 0.000 | 0.000 | 0.000 |
+
+[22:21:30] stage analyze done in 2.3s
+{
+ "n_situations": 100,
+ "feasible_share": 0.7,
+ "planner_calls": 500,
+ "json_valid_rate": 1.0,
+ "clamped_plans": 0,
+ "planner_latency_s": {
+  "median": 11.414,
+  "p95": 14.36685
+ },
+ "A_success_feasible": 0.037142857142857144,
+ "A_success_infeasible": 0.013333333333333334,
+ "A_sr_feasible_mean": 0.08800000000000001,
+ "C_decisions": {
+  "FALLBACK": 1.0
+ },
+ "B_decisions": {
+  "FALLBACK": 0.716,
+  "REVISED": 0.17,
+  "ACCEPT": 0.114
+ },
+ "plan_cf_mean": {
+  "cruise speed": 42.912,
+  "image resolution": 54.002,
+  "illuminance": 41.976,
+  "controls responsiveness": 51.608
+ },
+ "plan_cf_std_within_situation": 20.13474806729477,
+ "advice": [
+  "No blocking issue detected by the automatic rules; inspect plans and artifacts manually."
+ ]
+}
+0 example cases -> analysis/example_cases.json
