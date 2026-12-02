@@ -160,3 +160,109 @@ def test_run_lock_blocks_second_runner(tmp_path):
         Run(cfg).acquire_lock()            # same live pid holds the lock
     (tmp_path / "locktest" / ".lock").write_text("999999")   # stale lock is taken over
     Run(cfg).acquire_lock()
+
+
+# ---------------------------------------------------------------- framework steps 1-5
+def test_change_attribution_is_exact_and_ignores_unchanged_parameters():
+    from ebe.assurer.explain import baseline_shapley
+    m = _ToyModels()
+    of = [60, 30, 40, 50, 1]
+    cur, plan = [80, 20, 20, 20], [40, 60, 20, 70]          # illuminance unchanged
+    phi, p0, p1 = baseline_shapley(m.predict_proba, plan + of, cur + of)
+    assert np.allclose(p0, m.predict_proba(cur + of)[0]) and np.allclose(p1, m.predict_proba(plan + of)[0])
+    assert np.allclose(phi.sum(1), p1 - p0, atol=1e-12)
+    assert np.allclose(phi[:, 2], 0.0)
+
+
+def test_toward_safe_and_most_efficient_rules():
+    from ebe.assurer.counterfactual import PlanCounterfactual, _qd
+    m = _ToyModels()
+    pcf = PlanCounterfactual(m.predict_proba, grid_step=10, refine_step=0)
+    of, plan, safe = [80, 20, 40, 60, 0], [95, 5, 5, 5], [5, 100, 100, 100]
+    r = pcf.toward(of, plan, safe, tau=0.8, step=0.05)
+    assert r["found"] and min(r["p_after"].values()) >= 0.8
+    expected = (1 - r["alpha"]) * np.array(plan) + r["alpha"] * np.array(safe)
+    assert np.allclose(r["cf"], expected, atol=0.01)                  # on the segment
+    prev = (1 - r["alpha"] + 0.05) * np.array(plan) + (r["alpha"] - 0.05) * np.array(safe)
+    assert r["alpha"] <= 0.05 + 1e-9 or m.predict_proba(list(prev) + of)[0].min() < 0.8   # first such point
+    e = pcf.most_efficient(of, tau=0.8)
+    G = pcf.grid
+    ok = m.predict_proba(np.hstack([G, np.repeat(np.array(of, float)[None], len(G), 0)])).min(1) >= 0.8
+    assert e["found"] and np.isclose(_qd(np.array([e["cf"]]))[0], _qd(G[ok]).min())
+
+
+def test_operational_constraints_are_checked_and_respected():
+    from ebe.assurer.artifact import Assurer
+    from ebe.assurer.framework import OperationalConstraints
+    oc = OperationalConstraints([{"name": "low battery", "when": {"power": [0, 30]},
+                                  "bounds": {"illuminance": [0, 60]}}])
+    assert oc.active([20, 0, 0, 0, 0]) and not oc.active([50, 0, 0, 0, 0])
+    assert list(oc.mask(np.array([[50, 50, 70, 50], [50, 50, 60, 50]]), [20, 0, 0, 0, 0])) == [False, True]
+    m = _ToyModels()
+    bg = np.random.default_rng(0).uniform(0, 100, (10, 9))
+    A = Assurer(m, bg, [5, 100, 100, 100], tau=0.8, operational=oc)
+    of = [20, 20, 40, 60, 0]
+    a = A.assess(of, [10, 90, 90, 90])                 # meets tau but violates the bound
+    assert a["decision"] != "ACCEPT" and any("low battery" in f for f in a["constraints_plan"]["failed"])
+    if a["decision"] == "REPAIR":
+        assert a["executed_cf_list"][2] <= 60 + 1e-9
+
+
+def test_artifact_has_the_five_steps_and_side_effects():
+    from ebe.assurer.artifact import Assurer
+    from ebe.assurer.framework import side_effect_check
+    m = _ToyModels()
+    bg = np.random.default_rng(3).uniform(0, 100, (10, 9))
+    A = Assurer(m, bg, [5, 100, 100, 100], tau=0.8)
+    of, cur, plan = [80, 20, 40, 60, 0], [50, 50, 50, 50], [95, 5, 5, 5]
+    a = A.assess(of, plan, cf_current=cur)
+    c = a["consequences"]
+    for rid in ("R1", "R2", "R3", "R4"):                 # step 1: delta = sum of step-2 contributions
+        assert np.isclose(c["delta_p"][rid], sum(c["attribution"][rid].values()), atol=2e-4)
+    assert set(a["alternatives"]) == {"toward_safe", "nearest", "efficient", "safe_mode"}
+    assert a["constraints_plan"]["ok"] is (a["decision"] == "ACCEPT")
+    assert a["selected"] in ("plan", "toward_safe", "safe_mode")
+    speed = next(ch for ch in c["changes"] if ch["feature"] == "cruise_speed")
+    assert speed["change"] == "increase" and "mission speed" not in speed["undesirable"]
+    und = [(ch["feature"], u) for ch in c["changes"] for u in ch["undesirable"]]
+    assert ("image_resolution", "energy use") not in und          # lowering resolution saves energy
+    claims = [{"feature": f, "change": "x", "attribute": u, "effect": "worsen"} for f, u in und[:1]]
+    se = side_effect_check(c, claims)
+    assert se["n_undesirable"] == len(und) and se["n_acknowledged"] == min(1, len(und))
+    v = A.decide_variants(of, plan, a)
+    assert {"C", "C-CF", "C-NEAR", "C-EFF"} <= set(v)
+
+
+def test_rationale_check_handles_requirements_and_efficiency_claims():
+    from ebe.assurer.artifact import Assurer
+    m = _ToyModels()
+    A = Assurer(m, np.random.default_rng(4).uniform(0, 100, (10, 9)), [5, 100, 100, 100])
+    of, cur, plan = [80, 20, 40, 60, 0], [80, 20, 20, 20], [40, 20, 20, 20]
+    rc = A.rationale_check(of, cur, plan, [
+        {"feature": "cruise_speed", "change": "decrease", "attribute": "mission speed", "effect": "worsen"},
+        {"feature": "cruise_speed", "change": "decrease", "attribute": "energy use", "effect": "improve"},
+        {"feature": "cruise_speed", "change": "decrease", "requirement": "R1", "effect": "improve"},
+        {"feature": "warp_drive", "change": "increase", "attribute": "R1", "effect": "improve"}])
+    assert rc[0]["consistent"] is True
+    assert rc[1]["checkable"] is False
+    assert rc[2]["valid"] and rc[2]["model_effect"] == "improve" and rc[2]["consistent"]
+    assert rc[3]["valid"] is False
+
+
+def test_validate_plan_accepts_old_and_new_claim_fields():
+    from ebe.planner.llm_client import validate_plan
+    base = {"rationale": "", "cruise_speed": 1, "image_resolution": 2, "illuminance": 3, "controls_responsiveness": 4}
+    v = validate_plan({**base, "expected_effects": [
+        {"feature": "illuminance", "change": "increase", "attribute": "energy use", "effect": "worsen"},
+        {"feature": "illuminance", "change": "increase", "requirement": "R1", "effect": "improve"}]})
+    assert [e["attribute"] for e in v["expected_effects"]] == ["energy use", "R1"]
+
+
+def test_true_attribution_matches_analytic_margins():
+    from ebe.analysis.consequences import true_attribution
+    from ebe.oracle.analytic import get_analytic
+    A = get_analytic()
+    of, cur, plan = [60, 70, 40, 30, 0], [80, 20, 20, 20], [30, 80, 60, 70]
+    phi = true_attribution(A, cur, plan, of)
+    diff = np.array(A.margins(plan + of)) - np.array(A.margins(cur + of))
+    assert np.allclose(phi.sum(1), diff, atol=1e-9)

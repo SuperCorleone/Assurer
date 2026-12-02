@@ -1,9 +1,13 @@
-"""M6: the Assurer -- assurance artifact + decision (ACCEPT / REPAIR / FALLBACK).
+"""M6: the Assurer -- assurance artifact + decision, following the five steps of the framework
+(see framework.py): 1 predict the consequences of the proposed adaptation, 2 explain them,
+3 explore counterfactual alternatives, 4 check proposed and alternative configurations against
+the runtime constraints, 5 select: ACCEPT the plan, or reject it and REPAIR (execute an
+alternative) or FALLBACK (safe mode).
 
 Independence by construction (advisor's point 2): ``Assurer.assess`` receives only
-numbers (environment OF and the planned CF). The LLM's rationale and claimed
-effects are *not* inputs to the decision; they are compared against the models
-afterwards in ``Assurer.rationale_check`` purely for reporting.
+numbers (environment OF, the current and the planned CF). The LLM's rationale and claimed
+effects are *not* inputs to the decision; they are compared against the models afterwards
+in ``Assurer.rationale_check`` / ``framework.side_effect_check`` purely for reporting.
 
 Wording (advisor's point 1): the artifact states what the plan is *expected* to do
 and with what *confidence*; it never claims that a plan is verified or correct.
@@ -20,11 +24,15 @@ import numpy as np
 
 from ebe.assurer.counterfactual import PlanCounterfactual, risk_margin
 from ebe.assurer.explain import ExactShapley, attribution_summary
-from ebe.config import CF, CF_KEYS, FEATURES, OF, RIDS, RID2IDX
+from ebe.assurer.framework import (ATTRIBUTES, OperationalConstraints, change_direction,
+                                   check_constraints, claim_attribute, consequences, efficiency_effect,
+                                   quality_profile)
+from ebe.config import CF, CF_KEYS, OF, RID_ORDER, RIDS
 from ebe.data import quality_distance
 
 ACCEPT, REPAIR, FALLBACK = "ACCEPT", "REPAIR", "FALLBACK"
-EFFECT_EPS = 0.01
+RULES = ("toward_safe", "nearest", "efficient")
+VARIANT_OF_RULE = {"toward_safe": "C-TS", "nearest": "C-NEAR", "efficient": "C-EFF"}
 
 
 def _ms(t0: float) -> float:
@@ -34,7 +42,11 @@ def _ms(t0: float) -> float:
 class Assurer:
     def __init__(self, models, background: np.ndarray, fallback_cf: Sequence[float], tau: float = 0.8,
                  top_k: int = 3, grid_step: float = 10, refine_step: float = 2, risk_step: float = 1.0,
-                 repair_margin: float = 0.0, robust_repair: bool = False, repair_models=None):
+                 repair_margin: float = 0.0, robust_repair: bool = False, repair_models=None,
+                 repair_rule: str = "toward_safe", rule_variants: Sequence[str] = ("nearest", "efficient"),
+                 segment_step: float = 0.05, effect_eps: float = 0.02, operational=None):
+        if repair_rule not in RULES or any(r not in RULES for r in rule_variants):
+            raise ValueError(f"repair rules must be in {RULES}")
         self.models = models
         self.predict = models.predict_proba
         self.background = np.asarray(background, float)
@@ -47,25 +59,78 @@ class Assurer:
         self.tau = tau
         self.top_k = top_k
         self.risk_step = risk_step
+        self.repair_rule = repair_rule
+        self.rule_variants = [r for r in dict.fromkeys(rule_variants) if r != repair_rule]
+        self.segment_step = segment_step
+        self.effect_eps = effect_eps
+        self.operational = (operational if isinstance(operational, OperationalConstraints)
+                            else OperationalConstraints(operational))
 
-    # ------------------------------------------------------------ core
-    def assess(self, of: Sequence[float], cf_plan: Sequence[float], *, tau: float | None = None,
-               repair: bool = True, rho: float | None = None, explain: bool = True,
-               risk: bool = True, repair_margin: float | None = None, pcf=None) -> dict:
+    # ------------------------------------------------------------ step 3: alternatives
+    def _repair(self, rule: str, of, cf_plan, tau_target: float, pcf, rho=None, tau_risk=None) -> dict:
+        """One counterfactual alternative by `rule` that is expected to reach tau_target (and, if
+        given, has risk margin >= rho and respects the operational constraints)."""
+        tau_risk = self.tau if tau_risk is None else tau_risk
+        mask = (lambda C: self.operational.mask(C, of)) if self.operational else None
+        point = None
+        if rho is not None:
+            def point(c):
+                return risk_margin(self.predict, c, of, tau_risk, self.risk_step)["margin"] >= rho
+        if rule == "nearest":
+            if point is None:
+                return pcf.search(of, cf_plan, tau_target,
+                                  extra_ok=(lambda C, P: mask(C)) if mask else None)
+            return self._search_with_margin(of, cf_plan, tau_target, rho, pcf, tau_risk=tau_risk, mask=mask)
+        if rule == "toward_safe":
+            return pcf.toward(of, cf_plan, self.fallback_cf, tau_target, self.segment_step, mask, point)
+        if rule == "efficient":
+            return pcf.most_efficient(of, tau_target, mask, point, cf_plan=cf_plan)
+        raise ValueError(rule)
+
+    def _alternative_entry(self, res: dict, of, cf_plan, tau, rho, risk: bool) -> dict:
+        if not res.get("found"):
+            return {"found": False, "best_min_p": res.get("best_min_p"), "best_cf": res.get("best_cf")}
+        cf = [float(v) for v in res["cf"]]
+        p = self.predict(np.asarray(cf + list(of))[None, :])[0]
+        rk = risk_margin(self.predict, cf, of, tau, self.risk_step) if (risk or rho is not None) else None
+        chk = check_constraints(cf, of, p, tau, rho, rk, self.operational)
+        return {"found": True, "cf": cf, "quality": quality_profile(cf, p), "min_p": round(float(p.min()), 4),
+                "l1_from_plan": round(float(np.abs(np.asarray(cf) - np.asarray(cf_plan)).sum() / 400.0), 4),
+                "risk_margin": None if rk is None else rk.get("margin"),
+                "constraints_ok": chk["ok"], "constraints_failed": chk["failed"],
+                **({"alpha": res["alpha"]} if "alpha" in res else {})}
+
+    # ------------------------------------------------------------ steps 1-5
+    def assess(self, of: Sequence[float], cf_plan: Sequence[float], *, cf_current: Sequence[float] | None = None,
+               tau: float | None = None, repair: bool = True, rho: float | None = None, explain: bool = True,
+               risk: bool = True, repair_margin: float | None = None, pcf=None, rule: str | None = None,
+               alternatives: bool | None = None) -> dict:
         """Build the assurance artifact and decide. Inputs are numbers only.
-        repair_margin / pcf override the defaults (used for offline ablation variants)."""
+        rule / repair_margin / pcf override the defaults (used for offline ablation variants);
+        alternatives=True adds the full trade-off table of step 3 (default: same as explain)."""
         tau = self.tau if tau is None else tau
         pcf = self.pcf if pcf is None else pcf
+        rule = self.repair_rule if rule is None else rule
         repair_margin = self.repair_margin if repair_margin is None else repair_margin
+        alternatives = explain if alternatives is None else alternatives
         of, cf_plan = [float(v) for v in of], [float(v) for v in cf_plan]
         x = cf_plan + of
         timing: dict[str, float] = {}
         t_all = time.perf_counter()
 
+        # step 1: expected consequences (requirement probabilities of the plan)
         t0 = time.perf_counter()
         p = self.predict(np.asarray(x)[None, :])[0]
         timing["predict"] = _ms(t0)
 
+        # steps 1+2: consequences of the adaptation current -> plan, per changed parameter
+        cons = None
+        if explain and cf_current is not None:
+            t0 = time.perf_counter()
+            cons = consequences(self.predict, cf_current, cf_plan, of, self.effect_eps)
+            timing["consequences"] = _ms(t0)
+
+        # step 2: why the plan's probabilities are what they are (global SHAP)
         attribution = None
         if explain:
             t0 = time.perf_counter()
@@ -79,23 +144,36 @@ class Assurer:
             risk_plan = risk_margin(self.predict, cf_plan, of, tau, self.risk_step)
             timing["risk_cf_plan"] = _ms(t0)
 
-        meets_tau = bool(p.min() >= tau)
-        meets_rho = rho is None or (risk_plan is not None and risk_plan["margin"] >= rho)
+        # step 4: runtime constraints of the proposed configuration
+        chk_plan = check_constraints(cf_plan, of, p, tau, rho, risk_plan, self.operational)
+
+        # step 5 (with step 3 when the plan is rejected)
         plan_cf = None
-        if meets_tau and meets_rho:
-            decision, executed = ACCEPT, cf_plan
+        if chk_plan["ok"]:
+            decision, executed, selected = ACCEPT, cf_plan, "plan"
         elif repair:
             t0 = time.perf_counter()
-            t_rep = tau + repair_margin
-            plan_cf = (pcf.search(of, cf_plan, t_rep) if rho is None
-                       else self._search_with_margin(of, cf_plan, t_rep, rho, pcf))
+            plan_cf = self._repair(rule, of, cf_plan, tau + repair_margin, pcf, rho, tau)
             timing["plan_cf"] = _ms(t0)
             if plan_cf["found"]:
-                decision, executed = REPAIR, plan_cf["cf"]
+                decision, executed, selected = REPAIR, [float(v) for v in plan_cf["cf"]], rule
             else:
-                decision, executed = FALLBACK, self.fallback_cf
+                decision, executed, selected = FALLBACK, self.fallback_cf, "safe_mode"
         else:
-            decision, executed = FALLBACK, self.fallback_cf
+            decision, executed, selected = FALLBACK, self.fallback_cf, "safe_mode"
+
+        # steps 3+4 for the artifact: all alternatives with their trade-offs
+        alts = None
+        if alternatives:
+            t0 = time.perf_counter()
+            alts = {}
+            for r in [rule] + [v for v in self.rule_variants if v != rule]:
+                res = plan_cf if (r == rule and plan_cf is not None) else \
+                    self._repair(r, of, cf_plan, tau + repair_margin, pcf, rho, tau)
+                alts[r] = self._alternative_entry(res, of, cf_plan, tau, rho, risk)
+            alts["safe_mode"] = self._alternative_entry({"found": True, "cf": self.fallback_cf}, of, cf_plan,
+                                                        tau, rho, risk)
+            timing["alternatives"] = _ms(t0)
 
         risk_exec = risk_plan
         if risk and executed != cf_plan:
@@ -107,16 +185,28 @@ class Assurer:
 
         art = {
             "situation": dict(zip(OF, of)),
+            "current": None if cf_current is None else dict(zip(CF, map(float, cf_current))),
             "plan": dict(zip(CF, cf_plan)),
             "tau": tau,
             "rho": rho,
+            # step 1
             "expected_satisfaction": {rid: {"p": round(float(p[i]), 4), "margin": round(float(p[i] - tau), 4)}
                                       for i, rid in enumerate(RIDS)},
             "min_p": round(float(p.min()), 4),
+            "quality_plan": quality_profile(cf_plan, p),
+            "consequences": cons,
+            # step 2
             "attribution": attribution,
             "risk_counterfactual_plan": risk_plan,
+            # step 4 (plan)
+            "constraints_plan": chk_plan,
+            # step 3 (+4 for each alternative)
+            "repair_rule": rule,
             "plan_counterfactual": plan_cf,
+            "alternatives": alts,
+            # step 5
             "decision": decision,
+            "selected": selected,
             "executed_cf": dict(zip(CF, executed)),
             "executed_cf_list": executed,
             "p_executed": {rid: round(float(p_exec[i]), 4) for i, rid in enumerate(RIDS)},
@@ -128,16 +218,23 @@ class Assurer:
         art["statement"] = self.statement(art)
         return art
 
-    def _search_with_margin(self, of, cf_plan, tau, rho, pcf=None, max_checks: int = 60) -> dict:
-        """Variant C+R repair: nearest coarse-grid configuration that meets tau AND has risk
-        margin >= rho. Candidates are checked in order of distance (at most max_checks)."""
+    def _search_with_margin(self, of, cf_plan, tau, rho, pcf=None, max_checks: int = 60,
+                            tau_risk=None, mask=None) -> dict:
+        """Rule nearest with a risk margin: nearest coarse-grid configuration that meets tau AND has
+        risk margin >= rho. Candidates are checked in order of distance (at most max_checks)."""
+        tau_risk = tau if tau_risk is None else tau_risk
         C, P, d, info = (pcf or self.pcf).ranked(of, cf_plan, tau)
+        if mask is not None and len(C):
+            keep = mask(C)
+            C, P, d = C[keep], P[keep], d[keep]
         for k in range(min(len(C), max_checks)):
-            if risk_margin(self.predict, C[k].tolist(), of, tau, self.risk_step)["margin"] >= rho:
-                return {"found": True, "cf": [float(v) for v in C[k]], "l1_distance": round(float(d[k]), 4),
+            if risk_margin(self.predict, C[k].tolist(), of, tau_risk, self.risk_step)["margin"] >= rho:
+                return {"found": True, "rule": "nearest", "cf": [float(v) for v in C[k]],
+                        "l1_distance": round(float(d[k]), 4),
                         "p_after": dict(zip(RIDS, np.round(P[k], 4).tolist())),
                         "min_p_after": float(P[k].min()), "n_checked": k + 1}
-        return {"found": False, "n_checked": int(min(len(C), max_checks)), "n_meeting_tau": int(len(C)), **info}
+        return {"found": False, "rule": "nearest", "n_checked": int(min(len(C), max_checks)),
+                "n_meeting_tau": int(len(C)), **info}
 
     # ------------------------------------------------------------ variants (offline, no extra LLM cost)
     def set_ensemble(self, ensemble, grid_step: float = 10, robust: bool = False) -> None:
@@ -147,10 +244,23 @@ class Assurer:
     def decide_variants(self, of, cf_plan, base: dict, rhos=(), taus=(), repair_margins=()) -> dict:
         """Cheap re-decisions for ablations, re-using the base artifact (variant C)."""
         out = {"C": {"decision": base["decision"], "executed_cf": base["executed_cf_list"]}}
-        if base["min_p"] >= base["tau"]:
+        accepted = base["decision"] == ACCEPT
+        if accepted:
             out["C-CF"] = {"decision": ACCEPT, "executed_cf": [float(v) for v in cf_plan]}
         else:
             out["C-CF"] = {"decision": FALLBACK, "executed_cf": self.fallback_cf}
+        alts = base.get("alternatives") or {}
+        for r in self.rule_variants:                       # other step-3 rules (C-NEAR, C-EFF, ...)
+            name = VARIANT_OF_RULE[r]
+            if accepted:
+                out[name] = out["C"]
+            elif r in alts:
+                a = alts[r]
+                out[name] = ({"decision": REPAIR, "executed_cf": a["cf"]} if a["found"]
+                             else {"decision": FALLBACK, "executed_cf": self.fallback_cf})
+            else:
+                a = self.assess(of, cf_plan, explain=False, risk=False, rule=r)
+                out[name] = {"decision": a["decision"], "executed_cf": a["executed_cf_list"]}
         for rho in rhos:
             a = self.assess(of, cf_plan, rho=rho, explain=False, risk=False)
             out[f"C+R{rho:g}"] = {"decision": a["decision"], "executed_cf": a["executed_cf_list"]}
@@ -160,13 +270,13 @@ class Assurer:
             a = self.assess(of, cf_plan, tau=tau, explain=False, risk=False)
             out[f"C@tau{tau:g}"] = {"decision": a["decision"], "executed_cf": a["executed_cf_list"]}
         for m in repair_margins:
-            if base["decision"] == ACCEPT:
+            if accepted:
                 out[f"C-RM{m:g}"] = out["C"]
             else:
                 a = self.assess(of, cf_plan, explain=False, risk=False, repair_margin=m)
                 out[f"C-RM{m:g}"] = {"decision": a["decision"], "executed_cf": a["executed_cf_list"]}
         if getattr(self, "ens_pcf", None) is not None:
-            if base["decision"] == ACCEPT:
+            if accepted:
                 out["C-ENS"] = out["C"]
             else:
                 a = self.assess(of, cf_plan, explain=False, risk=False, pcf=self.ens_pcf)
@@ -174,30 +284,36 @@ class Assurer:
         return out
 
     # ------------------------------------------------------------ reporting only
-    def rationale_check(self, of, cf_current, cf_plan, claims: list[dict]) -> list[dict]:
-        """Compare the planner's claimed effects with the Assurer's models (not used for decisions)."""
-        x_plan = np.asarray(list(cf_plan) + list(of), float)
+    def rationale_check(self, of, cf_current, cf_plan, claims: list[dict], cons: dict | None = None) -> list[dict]:
+        """Compare the planner's claimed effects with the Assurer's view of the adaptation (step 2
+        change attribution for R1-R4; the documented proxies for mission speed / energy use).
+        Not used for decisions."""
+        if cons is None:
+            cons = consequences(self.predict, cf_current, cf_plan, of, self.effect_eps)
+        att = cons["attribution"]
         out = []
         for c in claims or []:
-            try:
-                fkey, req = c["feature"], c["requirement"]
-                j = CF_KEYS.index(fkey)
-                i = RID2IDX[req]
-            except (KeyError, ValueError):
+            fkey, attr = c.get("feature"), claim_attribute(c)
+            if fkey not in CF_KEYS or attr not in ATTRIBUTES:
                 out.append({"claim": c, "valid": False})
                 continue
-            x_rev = x_plan.copy()
-            x_rev[j] = float(cf_current[j])
-            P = self.predict(np.vstack([x_rev, x_plan]))
-            dp = float(P[1, i] - P[0, i])
-            moved = float(cf_plan[j]) - float(cf_current[j])
-            actual_change = "increase" if moved > 0.5 else ("decrease" if moved < -0.5 else "keep")
-            model_effect = "improve" if dp > EFFECT_EPS else ("worsen" if dp < -EFFECT_EPS else "none")
-            claimed_change = c.get("change")
-            out.append({"claim": c, "valid": True, "actual_change": actual_change,
-                        "change_matches_plan": claimed_change == actual_change,
-                        "model_delta_p": round(dp, 4), "model_effect": model_effect,
-                        "consistent": (claimed_change == actual_change) and (c.get("effect") == model_effect)})
+            j = CF_KEYS.index(fkey)
+            actual = change_direction(float(cf_current[j]), float(cf_plan[j]))
+            rec = {"claim": c, "valid": True, "attribute": attr, "actual_change": actual,
+                   "change_matches_plan": c.get("change") == actual}
+            if attr in RIDS:
+                d = float(att[attr][fkey])
+                eff = "improve" if d > self.effect_eps else ("worsen" if d < -self.effect_eps else "none")
+                rec.update({"checkable": True, "model_delta_p": round(d, 4), "model_effect": eff})
+            else:
+                eff = efficiency_effect(attr, j, actual)
+                if eff == "n/a":                            # the proxy does not depend on this CF
+                    rec.update({"checkable": False, "model_effect": None, "consistent": None})
+                    out.append(rec)
+                    continue
+                rec.update({"checkable": True, "model_effect": eff})
+            rec["consistent"] = bool(rec["change_matches_plan"] and c.get("effect") == rec["model_effect"])
+            out.append(rec)
         return out
 
     def statement(self, art: dict) -> str:
@@ -205,39 +321,68 @@ class Assurer:
         ps = {rid: v["p"] for rid, v in art["expected_satisfaction"].items()}
         low = min(ps, key=ps.get)
         d = art["decision"]
-        if d == ACCEPT:
-            s = (f"Under the Assurer's requirement models the plan is expected to satisfy R1-R4 "
-                 f"(lowest predicted probability {low} = {ps[low]:.2f} >= tau = {tau}). "
-                 f"This expresses confidence, not a guarantee.")
-        elif d == REPAIR:
-            viol = ", ".join(f"{r} ({ps[r]:.2f})" for r in sorted(ps) if ps[r] < tau)
-            pc = art["plan_counterfactual"]
-            changes = ", ".join(f"{n} {a:.0f}->{b:.0f}" for n, a, b in
-                                zip(CF, art["plan"].values(), pc["cf"]) if abs(a - b) > 1e-6)
-            s = (f"The plan is expected to fall short on {viol} (tau = {tau}). The closest configuration "
-                 f"expected to satisfy all requirements changes {changes} (normalised L1 distance "
-                 f"{pc['l1_distance']:.2f}); its lowest predicted probability is {pc['min_p_after']:.2f}.")
+        s = []
+        cons = art.get("consequences")
+        if cons:                                            # steps 1+2
+            trans = ", ".join(f"{rid} {cons['p_current'][rid]:.2f}->{cons['p_plan'][rid]:.2f}" for rid in RID_ORDER)
+            s.append(f"Expected consequences of the proposed adaptation (predicted probability of satisfying "
+                     f"each requirement, current -> proposed): {trans}.")
+            bad = sorted(((ch["requirement_effects"][r], ch, r) for ch in cons["changes"]
+                          for r in ch["undesirable"] if r in RIDS), key=lambda t: t[0])[:3]
+            if bad:
+                s.append("Main undesirable consequences: " + "; ".join(
+                    f"{'raising' if ch['change'] == 'increase' else 'lowering'} {ch['name']} "
+                    f"{ch['from']:.0f}->{ch['to']:.0f} is expected to lower P({r}) by {-v:.2f}"
+                    for v, ch, r in bad) + ".")
+            qc, qp = cons["quality_current"], cons["quality_plan"]
+            s.append(f"Efficiency proxies: mission speed {qc['mission speed']:.2f}->{qp['mission speed']:.2f}, "
+                     f"energy use {qc['energy use']:.2f}->{qp['energy use']:.2f}.")
+        if d == ACCEPT:                                     # steps 4+5
+            s.append(f"The plan meets the runtime constraints under the Assurer's requirement models "
+                     f"(lowest predicted probability {low} = {ps[low]:.2f} >= tau = {tau}); it is accepted. "
+                     f"This expresses confidence, not a guarantee.")
         else:
+            failed = (art.get("constraints_plan") or {}).get("failed") or \
+                [f"P({r}) >= {tau:g}" for r in sorted(ps) if ps[r] < tau]
+            s.append(f"The plan is rejected: it is expected to violate {', '.join(failed)}.")
             pc = art.get("plan_counterfactual") or {}
-            best = pc.get("best_min_p")
-            s = ("No configuration in the search space is expected to satisfy all requirements in this "
-                 "environment" + (f" (best achievable lowest probability {best:.2f})" if best is not None else "")
-                 + f"; switching to safe mode {[round(v) for v in art['executed_cf_list']]}.")
+            if d == REPAIR:
+                changes = ", ".join(f"{n} {a:.0f}->{b:.0f}" for n, a, b in
+                                    zip(CF, art["plan"].values(), pc["cf"]) if abs(a - b) > 1e-6)
+                how = {"toward_safe": f"Moving the plan {pc.get('alpha', 0):.0%} of the way towards the safe mode",
+                       "nearest": "The closest configuration expected to satisfy all requirements",
+                       "efficient": "The most efficient configuration expected to satisfy all requirements"
+                       }.get(pc.get("rule"), "The selected alternative")
+                s.append(f"{how} changes {changes} (normalised L1 distance {pc.get('l1_distance', 0):.2f}); "
+                         f"its lowest predicted probability is {pc['min_p_after']:.2f}; it is executed instead.")
+            else:
+                best = pc.get("best_min_p")
+                where = ("between the plan and the safe mode" if pc.get("rule") == "toward_safe"
+                         else "in the search space")
+                s.append(f"No configuration {where} is expected to satisfy all requirements"
+                         + (f" (best lowest probability {best:.2f})" if best is not None else "")
+                         + f"; switching to safe mode {[round(v) for v in art['executed_cf_list']]}.")
+            others = [(k, v) for k, v in (art.get("alternatives") or {}).items()
+                      if k not in (art.get("repair_rule"), "safe_mode") and v.get("found")]
+            if others:
+                s.append("Other alternatives predicted to meet tau but not selected by the configured rule: "
+                         + "; ".join(f"{k} {[round(c) for c in v['cf']]} (lowest probability {v['min_p']:.2f})"
+                                     for k, v in others) + ".")
         r = art.get("risk_counterfactual_executed")
         if r and not r.get("already_below_tau") and r.get("weakest"):
             w = r["weakest"]
-            s += (f" Main risk: {w['requirement']} would drop below tau if {w['variable']} changed from "
-                  f"{w['from']:.0f} to {w['to']:.0f} (risk margin {r['margin']:.2f}).")
+            s.append(f"Main risk: {w['requirement']} would drop below tau if {w['variable']} changed from "
+                     f"{w['from']:.0f} to {w['to']:.0f} (risk margin {r['margin']:.2f}).")
         if r and r.get("firm_flip_fails"):
-            s += " The assessment also relies on the obstacle firmness staying as observed."
+            s.append("The assessment also relies on the obstacle firmness staying as observed.")
         att = art.get("attribution")
-        if att and d != FALLBACK:
+        if att and d != FALLBACK and not cons:
             a = att[low]
-            s += (f" For {low}, the main configuration factors are "
-                  + ", ".join(f"{n} ({v:+.2f})" for n, v in a["cf"][:2])
-                  + "; the main environment factors are "
-                  + ", ".join(f"{n} ({v:+.2f})" for n, v in a["of"][:2]) + ".")
-        return s
+            s.append(f"For {low}, the main configuration factors are "
+                     + ", ".join(f"{n} ({v:+.2f})" for n, v in a["cf"][:2])
+                     + "; the main environment factors are "
+                     + ", ".join(f"{n} ({v:+.2f})" for n, v in a["of"][:2]) + ".")
+        return " ".join(s)
 
 
 def make_background(train_X: np.ndarray, size: int, seed: int) -> np.ndarray:

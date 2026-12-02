@@ -3,7 +3,10 @@
 run_id: pilot
 situations: {n: 20, pool_size: 200, feasible_fraction: 0.7, seed: 7}
 oracle: {thresholds: v1, check: hdi, reps: 3, feasibility_reps: 6}
-assurer: {tau: 0.8, fallback: [5.0, 100.0, 100.0, 100.0]}
+# Design as run on 2026-12-01 (dataset labels, REPAIR = nearest); configs/pilot_fw.yaml re-assesses
+# the same plans with the framework-aligned Assurer.
+assurer: {tau: 0.8, fallback: [5.0, 100.0, 100.0, 100.0], train_labels: dataset, repair_rule: nearest,
+          rule_variants: []}
 llm:
   backend: openai
   base_url: http://127.0.0.1:8000/v1

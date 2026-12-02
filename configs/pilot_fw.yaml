@@ -1,0 +1,14 @@
+# The pilot's LLM plans re-assessed by the framework-aligned Assurer (no LLM calls):
+# simulator-relabelled training data, REPAIR = toward_safe, rules nearest/efficient as variants.
+#   bash scripts/run_bg.sh configs/pilot_fw.yaml --reuse-from pilot --stages models,assure,decisions,oracle,merge,analyze
+run_id: pilot_fw
+situations: {n: 20, pool_size: 200, feasible_fraction: 0.7, seed: 7}
+oracle: {thresholds: v1, check: hdi, reps: 3, feasibility_reps: 6}
+assurer:
+  tau: 0.8
+  fallback: [5.0, 100.0, 100.0, 100.0]
+  train_labels: simulator
+  repair_rule: toward_safe
+  rule_variants: [nearest, efficient]
+  tau_sensitivity: [0.5, 0.6, 0.7, 0.8, 0.9]
+llm: {backend: openai, model: Qwen/Qwen3.5-9B}

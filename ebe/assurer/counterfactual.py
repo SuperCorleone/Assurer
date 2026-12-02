@@ -1,13 +1,20 @@
-"""M5: counterfactuals over the Assurer's requirement models.
+"""M5 / Framework step 3: counterfactual alternatives over the Assurer's requirement models.
 
-* plan counterfactual (REPAIR): the configuration closest to the LLM plan
-  (normalised L1 over the 4 CFs) whose predicted probabilities all reach tau.
-  Exhaustive search over a coarse CF grid (11^4 = 14,641 points at step 10, one
-  vectorised prediction), then a finer local grid around the best point. Ties are
-  broken by quality distance to the ideal point (better mission performance).
-* environment counterfactual (risk): for the configuration that would be executed,
-  the smallest single-variable change of the environment (OF) that makes some
-  requirement drop below tau. Its normalised size is the *risk margin*.
+Plan counterfactuals (REPAIR) -- three rules for "an alternative configuration":
+* nearest:     the configuration closest to the LLM plan (normalised L1 over the 4 CFs)
+               whose predicted probabilities all reach tau. Exhaustive search over a coarse
+               CF grid (11^4 = 14,641 points at step 10, one vectorised prediction), then a
+               finer local grid around the best point. Ties broken by quality distance.
+* toward_safe: walk the straight line from the plan to the safe mode and stop at the
+               first point whose predicted probabilities all reach tau (keeps the plan's
+               direction, gives up mission quality only as far as needed).
+* efficient:   the grid configuration with the best mission quality (smallest quality
+               distance to the ideal point) whose predicted probabilities all reach tau,
+               regardless of the plan (what a model-based optimiser would pick).
+
+Environment counterfactual (risk): for the configuration that would be executed, the
+smallest single-variable change of the environment (OF) that makes some requirement drop
+below tau. Its normalised size is the *risk margin*.
 """
 from __future__ import annotations
 
@@ -44,6 +51,14 @@ class PlanCounterfactual:
         self.robust = robust
         self.grid = _grid(grid_step)
         self.n_axis = int(round(100.0 / grid_step)) + 1
+        self._cache: tuple | None = None              # (OF, grid predictions) of the last call
+
+    def grid_P(self, of: Sequence[float]) -> np.ndarray:
+        """Predictions on the whole CF grid for one environment (cached for repeated calls)."""
+        key = tuple(np.round(np.asarray(of, float), 6))
+        if self._cache is None or self._cache[0] != key:
+            self._cache = (key, self._eval(self.grid, of))
+        return self._cache[1]
 
     def _robust(self, ok: np.ndarray) -> np.ndarray:
         from scipy.ndimage import binary_erosion, generate_binary_structure
@@ -69,7 +84,7 @@ class PlanCounterfactual:
 
     def ranked(self, of: Sequence[float], cf_plan: Sequence[float], tau: float):
         """All coarse-grid configurations predicted to meet tau, sorted by (distance to plan, QD)."""
-        P = self._eval(self.grid, of)
+        P = self.grid_P(of)
         ok = P.min(1) >= tau
         if self.robust:
             ok = self._robust(ok)
@@ -81,7 +96,7 @@ class PlanCounterfactual:
 
     def search(self, of: Sequence[float], cf_plan: Sequence[float], tau: float,
                extra_ok: Callable | None = None) -> dict:
-        P = self._eval(self.grid, of)
+        P = self.grid_P(of)
         n_eval = len(self.grid)
         if self.robust:
             rob = self._robust(P.min(1) >= tau)
@@ -91,7 +106,7 @@ class PlanCounterfactual:
         best = self._pick(self.grid, P, cf_plan, tau, extra)
         if best is None:
             j = int(np.argmax(P.min(1)))
-            return {"found": False, "n_evaluated": n_eval,
+            return {"found": False, "rule": "nearest", "n_evaluated": n_eval,
                     "best_min_p": float(P.min(1)[j]), "best_cf": self.grid[j].tolist(),
                     "best_p": dict(zip(RIDS, np.round(P[j], 4).tolist()))}
         c0 = best[0]
@@ -105,9 +120,59 @@ class PlanCounterfactual:
             if fine is not None and fine[2] <= best[2]:
                 best = fine
         cf, p, d = best
-        return {"found": True, "cf": [float(v) for v in cf], "l1_distance": round(d, 4),
+        return {"found": True, "rule": "nearest", "cf": [float(v) for v in cf], "l1_distance": round(d, 4),
                 "p_after": dict(zip(RIDS, np.round(p, 4).tolist())), "min_p_after": float(p.min()),
                 "n_evaluated": n_eval}
+
+    def toward(self, of: Sequence[float], cf_plan: Sequence[float], target_cf: Sequence[float], tau: float,
+               step: float = 0.05, mask_ok: Callable | None = None, point_ok: Callable | None = None) -> dict:
+        """Rule toward_safe: first point on the segment plan -> target_cf (alpha = step, 2*step, ..., 1)
+        whose predictions all reach tau. mask_ok(C) -> bool array (vectorised extra condition),
+        point_ok(cf) -> bool (expensive extra condition, checked in order)."""
+        plan, target = np.asarray(cf_plan, float), np.asarray(target_cf, float)
+        alphas = np.round(np.arange(step, 1.0 + _EPS, step), 6)
+        C = np.round((1 - alphas)[:, None] * plan[None, :] + alphas[:, None] * target[None, :], 2)
+        P = self._eval(C, of)
+        ok = P.min(1) >= tau
+        if mask_ok is not None:
+            ok &= mask_ok(C)
+        for k in np.where(ok)[0]:
+            if point_ok is None or point_ok(C[k].tolist()):
+                return {"found": True, "rule": "toward_safe", "cf": [float(v) for v in C[k]],
+                        "alpha": float(alphas[k]),
+                        "l1_distance": round(float(np.abs(C[k] - plan).sum() / (100.0 * len(CF))), 4),
+                        "p_after": dict(zip(RIDS, np.round(P[k], 4).tolist())), "min_p_after": float(P[k].min()),
+                        "n_evaluated": len(C)}
+        j = int(np.argmax(P.min(1)))
+        return {"found": False, "rule": "toward_safe", "n_evaluated": len(C),
+                "best_min_p": float(P.min(1)[j]), "best_cf": C[j].tolist(), "best_alpha": float(alphas[j])}
+
+    def most_efficient(self, of: Sequence[float], tau: float, mask_ok: Callable | None = None,
+                       point_ok: Callable | None = None, max_checks: int = 60,
+                       cf_plan: Sequence[float] | None = None) -> dict:
+        """Rule efficient: grid configuration with the smallest quality distance whose predictions
+        all reach tau (ties: higher lowest probability)."""
+        P = self.grid_P(of)
+        ok = P.min(1) >= tau
+        if self.robust:
+            ok = self._robust(ok)
+        if mask_ok is not None:
+            ok &= mask_ok(self.grid)
+        idx = np.where(ok)[0]
+        order = idx[np.lexsort((-P[idx].min(1), _qd(self.grid[idx])))]
+        for k in order[:max_checks if point_ok is not None else 1]:
+            c = self.grid[k]
+            if point_ok is None or point_ok(c.tolist()):
+                out = {"found": True, "rule": "efficient", "cf": [float(v) for v in c],
+                       "p_after": dict(zip(RIDS, np.round(P[k], 4).tolist())), "min_p_after": float(P[k].min()),
+                       "n_evaluated": len(self.grid)}
+                if cf_plan is not None:
+                    out["l1_distance"] = round(float(np.abs(c - np.asarray(cf_plan, float)).sum()
+                                                     / (100.0 * len(CF))), 4)
+                return out
+        j = int(np.argmax(P.min(1)))
+        return {"found": False, "rule": "efficient", "n_evaluated": len(self.grid),
+                "best_min_p": float(P.min(1)[j]), "best_cf": self.grid[j].tolist()}
 
 
 def risk_margin(predict_fn: Callable, cf: Sequence[float], of: Sequence[float], tau: float,

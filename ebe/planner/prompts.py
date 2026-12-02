@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 
-from ebe.config import CF_KEYS
+from ebe.config import CF_KEYS, QUALITY_ATTRIBUTES
 from ebe.data import render_configuration, render_environment, requirement_lines
 
 SYSTEM_DESCRIPTION = """You are the adaptation planner of an autonomous search-and-rescue robot that explores disaster areas to find injured people. A monitoring component observes the environment and the robot's current configuration. You choose a new configuration of the robot's controllable features so that the robot satisfies its dependability requirements in the current environment, while keeping the mission efficient.
@@ -35,7 +35,7 @@ Preference: first try to satisfy all four requirements. Among configurations you
 PLANNER_TASK = """Answer with a single JSON object with these fields:
 - "rationale": a short explanation (at most 5 sentences) of why you expect your configuration to satisfy the requirements in this environment;
 - "cruise_speed", "image_resolution", "illuminance", "controls_responsiveness": the new values (numbers from 0 to 100);
-- "expected_effects": the main effects you expect from your changes, as a list of objects {"feature", "change" (increase/decrease/keep), "requirement" (R1-R4), "effect" (improve/worsen/none)}."""
+- "expected_effects": the main effects you expect from your changes, including undesirable ones, as a list of objects {"feature", "change" (increase/decrease/keep), "attribute" (the affected quality: R1, R2, R3, R4, "mission speed" or "energy use"), "effect" (improve/worsen/none)}."""
 
 SELFCHECK_TASK = """You are now reviewing a proposed configuration before it is executed on the robot.
 Assess whether the proposed configuration is expected to satisfy all four requirements (R1-R4) in the current environment. Reject it if you expect any requirement to be violated.
@@ -49,10 +49,10 @@ _EFFECT_ITEM = {
     "properties": {
         "feature": {"type": "string", "enum": CF_KEYS},
         "change": {"type": "string", "enum": ["increase", "decrease", "keep"]},
-        "requirement": {"type": "string", "enum": ["R1", "R2", "R3", "R4"]},
+        "attribute": {"type": "string", "enum": QUALITY_ATTRIBUTES},
         "effect": {"type": "string", "enum": ["improve", "worsen", "none"]},
     },
-    "required": ["feature", "change", "requirement", "effect"],
+    "required": ["feature", "change", "attribute", "effect"],
     "additionalProperties": False,
 }
 
@@ -61,7 +61,7 @@ PLAN_SCHEMA = {
     "properties": {
         "rationale": {"type": "string"},
         **{k: {"type": "number", "minimum": 0, "maximum": 100} for k in CF_KEYS},
-        "expected_effects": {"type": "array", "items": _EFFECT_ITEM, "maxItems": 8},
+        "expected_effects": {"type": "array", "items": _EFFECT_ITEM, "maxItems": 10},
     },
     "required": ["rationale", *CF_KEYS, "expected_effects"],
     "additionalProperties": False,

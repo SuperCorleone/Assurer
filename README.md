@@ -1,6 +1,18 @@
 # EBE 实验包：Explain Before Execute（SAGAI 2027 短文）
 
 LLM Planner（Qwen3.5-9B，vLLM，RTX 4090）提出自适应方案；独立的 Assurer（只用 CPU，不含 LLM）根据数据训练的需求模型、精确 SHAP 和反事实生成**保障制品**，再决定 ACCEPT / REPAIR / FALLBACK；最后由 XDA-II 的 MDP 仿真器测量实际结果。
+
+Assurer 按框架（Framework.docx）的五步工作，对应代码：
+
+| 步骤 | 做什么 | 代码 |
+|---|---|---|
+| 1 预测后果 | 当前配置 → 提议配置，各需求的预测满足概率及其变化；效率代理（mission speed、energy use） | `framework.consequences`、`framework.quality_profile` |
+| 2 解释 | 每个被改动的参数对每条需求的贡献（以当前配置为基准的精确 Shapley，16 次预测）；不良后果清单；另有对背景样本的全局 SHAP | `explain.baseline_shapley`、`explain.ExactShapley` |
+| 3 反事实备选 | 三种规则：toward_safe（沿方案→安全模式的线段找第一个达标点）、nearest（离方案最近的达标点）、efficient（达标点中 QD 最小）；加上安全模式 | `counterfactual.PlanCounterfactual` |
+| 4 约束检查 | 对提议方案和每个备选逐条检查：每条 p ≥ τ；可选风险余量 ≥ ρ、运行约束（YAML 配置） | `framework.check_constraints`、`framework.OperationalConstraints` |
+| 5 选择 | 通过 → ACCEPT；否则执行主规则的备选（REPAIR），找不到 → 安全模式（FALLBACK） | `artifact.Assurer.assess` |
+
+效率代理：基准没有能耗或任务时间的测量，所以用文档化的代理，与基准理想点 [100,0,0,0] 和 Planner 的说明一致。mission speed = 巡航速度/100（越高越好）；energy use = 分辨率、照度、控制响应度的均值/100（越低越好）。
 设计依据是实验方案文档（不在本仓库，只在本地 `2nd_paper/docs/`）。
 
 ## 1. 模块与文件
@@ -13,15 +25,16 @@ LLM Planner（Qwen3.5-9B，vLLM，RTX 4090）提出自适应方案；独立的 A
 | M2b | `ebe/oracle/analytic.py` | 精确转移概率（与仿真器使用的概率逐位相同），用于诊断和阈值分析 |
 | — | `ebe/oracle/constraints.py`、`ebe/oracle/step0.py` | v1/v2/v3 三组阈值与判定；Step 0 验证 |
 | M3 | `ebe/assurer/models.py` | 每条需求一个分类器（GBM/HGB/RF，5 折 CV 的 AUC 选优），报告 AUC/Brier/ECE |
-| M4 | `ebe/assurer/explain.py` | 精确的干预式 SHAP（枚举 2⁹ 个联盟，概率空间） |
-| M5 | `ebe/assurer/counterfactual.py` | 方案反事实（11⁴ 网格 + 局部细化）；环境反事实与风险余量 |
-| M6 | `ebe/assurer/artifact.py` | 保障制品 JSON + 文字说明 + 决策；消融变体 C−CF、C+R、τ 敏感性；理由一致性检查 |
+| M4 | `ebe/assurer/explain.py` | 精确的干预式 SHAP（枚举 2⁹ 个联盟，概率空间）；调整的逐参数归因（baseline Shapley） |
+| M5 | `ebe/assurer/counterfactual.py` | 方案反事实的三种规则（toward_safe / nearest / efficient，11⁴ 网格）；环境反事实与风险余量 |
+| — | `ebe/assurer/framework.py` | 框架第 1、2、4 步：调整后果、质量属性与效率代理、约束检查、运行约束、副作用核对 |
+| M6 | `ebe/assurer/artifact.py` | 五步流程、保障制品 JSON + 文字说明 + 决策；离线变体；理由一致性检查 |
 | M7 | `ebe/planner/prompts.py`、`ebe/planner/llm_client.py`、`ebe/planner/check.py` | 提示词与 JSON schema；OpenAI 兼容客户端（结构化输出、重试、缓存）；连通性检查；`MockLLM` 用于无 GPU 联调 |
 | M8 | `ebe/baselines/selfcheck.py` | 变体 B：同一 LLM 自检，最多修改 2 轮，仍不通过则回退 |
 | M9 | `ebe/runner.py` | 分阶段运行器（可断点续跑，每个阶段可单独重跑） |
-| M10 | `ebe/analysis/` | 指标、配对检验（McNemar、Wilcoxon、聚类 bootstrap、Â12、Holm）、图；试验判断规则与论文示例挑选 |
+| M10 | `ebe/analysis/` | 指标、配对检验（McNemar、Wilcoxon、聚类 bootstrap、Â12、Holm）、图；试验判断规则与论文示例挑选；`consequences.py`：用解析 oracle 检验 Assurer 和 LLM 所说的后果方向 |
 
-**独立性（教授意见第 2 点）在代码里的保证**：`Assurer.assess(of, cf_plan)` 只接收数值，没有任何接收理由或 claims 的参数（单元测试会检查）。LLM 的理由只在决策之后由 `rationale_check` 与模型对照，用于报告。
+**独立性（教授意见第 2 点）在代码里的保证**：`Assurer.assess(of, cf_plan, cf_current=...)` 只接收数值，没有任何接收理由或 claims 的参数（单元测试会检查）。LLM 的理由和所说的影响只在决策之后由 `rationale_check` / `side_effect_check` 与模型对照，用于报告。
 **措辞（第 1 点）**：制品的文字说明一律是 "expected to … / confidence, not a guarantee"。
 
 ## 2. Step 0 结论（2026-11-27，已完成；结果只在本地 `results/step0/`，`results/` 不入库）
@@ -45,6 +58,12 @@ LLM Planner（Qwen3.5-9B，vLLM，RTX 4090）提出自适应方案；独立的 A
   - **C-RM0.1**：修复目标要求 p ≥ τ + 0.1。
   - **C-ENS**：修复点必须在 GBM、HGB、RF 三个模型下都达标。
 - 主 C 用哪一种，由真实 LLM 的试验结果决定。
+
+### 试验（2026-12-01）后的设计调整（2026-12-02）
+- 试验中最近点修复（nearest）同样不稳：可行情境修复后 SR 只有 0.38，而安全模式 S 是 0.67。
+- 用模拟器重新标注训练数据后，模型校准明显改善（Brier 0.093 → 0.065，原标签把 R3 高估到 0.49，实际 0.34），区分能力小幅提高（AUROC +0.02–0.03）；额外补充安全区附近的样本没有帮助。
+- 因此主实验（`configs/main.yaml`）改为：`train_labels: simulator`、`repair_rule: toward_safe`，nearest 和 efficient 作为离线变体 C-NEAR、C-EFF。
+- 用新的 Assurer 重新评估试验中的同一批 LLM 方案（不调用 LLM）：`configs/pilot_fw.yaml`，见 3.4。
 
 ## 3. 在 4090 服务器上运行（命令行；代码和结果经 GitHub 中转）
 
@@ -110,6 +129,11 @@ bash scripts/push_results.sh pilot            # 等 run_status 显示 not runnin
 - **输出**：日志在 `results/logs/`，结果在 `results/pilot/`，最后会打印判断规则的结论（`ebe.analysis.pilot`）。
 - **在服务器上直接看结果**：`less results/pilot/analysis/summary.md`。
 - **中途停止**：`kill -- -$(cat results/pilot.pid)`。重跑时已完成的部分会自动跳过（LLM 调用和仿真都有缓存）。
+- **用新的 Assurer 重新评估试验的方案**（不需要 GPU，约 15 分钟，主要是重新标注 5000 行）：
+  ```bash
+  bash scripts/run_bg.sh configs/pilot_fw.yaml --reuse-from pilot --stages models,assure,decisions,oracle,merge,analyze
+  bash scripts/push_results.sh pilot_fw
+  ```
 - **按方案第 4.3 节调整**：
   - A 在可行情境上成功率 > 85%：把抽样偏向更难的情境。
   - 可行情境太少：增大 `pool_size`。
@@ -136,6 +160,7 @@ bash scripts/run.sh configs/main.yaml --stages assure,decisions,oracle,merge,ana
 ### 3.6 预计耗时（16 核 + 4090）
 | 阶段 | 试验 | 正式 |
 |---|---|---|
+| 训练数据重新标注（仿真，只做一次，有缓存） | 5000 次，约 7 分钟 | 同左（已缓存则 0） |
 | 可行性筛选（仿真） | 200×6 次，约 3 分钟 | 600×6 次，约 8 分钟 |
 | Planner + 自检（LLM，并发 16） | 约 100 + 200 次调用，约 5 分钟 | 约 500 + 1000 次调用，约 20–40 分钟 |
 | Assurer（CPU，含各离线变体） | 100 个方案，约 2 分钟 | 500 个方案，约 10 分钟 |
@@ -143,7 +168,7 @@ bash scripts/run.sh configs/main.yaml --stages assure,decisions,oracle,merge,ana
 
 ## 4. 不用 GPU 的联调（Mac 上）
 ```bash
-.venv/bin/python -m pytest -q tests                              # 12 个单元测试
+.venv/bin/python -m pytest -q tests                              # 19 个单元测试
 .venv/bin/python -m ebe.runner --config configs/smoke.yaml       # mock LLM，全流程约 1 分钟，数字无意义
 .venv/bin/python -m ebe.runner --config configs/prepilot_mock.yaml   # mock 方案 + 真实设置，约 8 分钟
 ```
@@ -151,12 +176,14 @@ bash scripts/run.sh configs/main.yaml --stages assure,decisions,oracle,merge,ana
 ## 5. 输出文件（`results/<run_id>/`）
 - `config.yaml`：本次运行的完整配置。
 - `models.pkl`、`models_report.json`：Assurer 的需求模型及测试指标。
+- `labels_simulator.csv`、`labels_report.json`（`train_labels: simulator` 时）：重新标注的标签，以及与原标签的一致率。
 - `situations.jsonl`、`feasibility_pool.jsonl`：情境，以及可行性筛选（安全模式的仿真成功率）。
 - `plans.jsonl`、`selfcheck.jsonl`：LLM 方案、变体 B 的自检和修改记录。
-- `artifacts.jsonl`：每个方案的保障制品，以及 C、C−CF、C+R、τ 敏感性各变体的决策。
+- `artifacts.jsonl`：每个方案的保障制品（五步：consequences、attribution、constraints_plan、alternatives、decision/selected），副作用核对，以及各变体的决策。
 - `decisions.jsonl`：每个（方案，变体）实际执行的配置。
 - `results_long.csv`：每个（方案，变体）的仿真结果（SR、各需求满足率、QD、决策）。
-- `plans_wide.csv`：每个方案一行，含 A 的仿真结果、Assurer 预测、风险余量、B/C 决策、耗时，用于 RQ2/RQ3。
+- `plans_wide.csv`：每个方案一行，含 A 的仿真结果、Assurer 预测、风险余量、B/C 决策、副作用计数、各备选是否找到、耗时，用于 RQ2/RQ3。
+- `consequences_long.csv`：每个（方案，被改动的参数，需求）一行：Assurer 的贡献、LLM 的说法、解析 oracle 给出的真实贡献。
 - `analysis/`：`summary.md`、各表 CSV、`figures/`、`example_cases.json`。
 
 两个缓存在所有运行之间共享：`results/oracle_cache.jsonl`（仿真）和 `results/llm_cache.jsonl`（LLM）。重跑时不会重复付出成本。
@@ -167,10 +194,11 @@ bash scripts/run.sh configs/main.yaml --stages assure,decisions,oracle,merge,ana
 - **变体**：
   - A：LLM-only
   - B：同一 LLM 自检 + 最多 2 轮修改，仍不通过则回退
-  - C：LLM + Assurer（τ=0.8，修复到最近的达标点，否则回退）
+  - C：LLM + Assurer（τ=0.8；不通过时执行主规则 toward_safe 的备选，找不到则回退）
+  - C-NEAR / C-EFF：同样的决策，但备选分别用 nearest / efficient 规则
   - C−CF：去掉修复
-  - C-RM0.1：修复目标要求 p ≥ τ + 0.1
-  - C-ENS：修复点必须在三个模型下都达标
+  - C-RM0.1：修复目标要求 p ≥ τ + 0.1（主规则）
+  - C-ENS：修复点必须在三个模型下都达标（主规则）
   - C+R0.05 / C+R0.1：决策时额外要求风险余量
   - C@τ0.7 / C@τ0.9：τ 敏感性
   - S：总是执行安全模式
@@ -184,7 +212,8 @@ bash scripts/run.sh configs/main.yaml --stages assure,decisions,oracle,merge,ana
   - QD：到理想点 [100,0,0,0] 的归一化距离。
   - 回退率 / 修复率、不安全执行率。
   - 检出率 / 误报率（以 A 方案的仿真失败为正例）。
-  - 修复成功率、校准（Brier、ECE、可靠性图）、风险余量分档的失败率、理由一致性。
+  - 修复成功率（按规则）、校准（Brier、ECE、可靠性图）、风险余量分档的失败率、理由一致性。
+  - 后果的正确性：Assurer 和 LLM 所说的"某参数改动让某需求变好/变差"，与解析 oracle 的真实贡献比较（方向正确率、不良后果的精确率和召回率）；LLM 是否提到了 Assurer 找出的不良后果。
   - 开销：Assurer 各步骤的 ms，LLM 的秒数。
 
 ## 7. 注意事项

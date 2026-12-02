@@ -12,7 +12,8 @@ import pandas as pd  # noqa: E402
 
 from ebe.config import RID_ORDER  # noqa: E402
 
-PALETTE = {"A": "#7f7f7f", "B": "#d62728", "C": "#1f77b4", "C-CF": "#9ecae1", "S": "#2ca02c", "N": "#bcbd22"}
+PALETTE = {"A": "#7f7f7f", "B": "#d62728", "C": "#1f77b4", "C-CF": "#9ecae1", "C-NEAR": "#6baed6",
+           "C-EFF": "#08519c", "C-TS": "#3182bd", "S": "#2ca02c", "N": "#bcbd22"}
 
 
 def _save(fig, out: Path, name: str):

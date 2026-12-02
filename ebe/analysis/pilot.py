@@ -83,6 +83,9 @@ def example_cases(run_dir, n: int = 5) -> list[dict]:
         out.append({"situation": sits[k[0]], "llm_plan": plans[k]["plan"], "B_decision": r.get("B_decision"),
                     "A_sr": r.A_sr, "C_sr": r.C_sr, "artifact_statement": art["statement"],
                     "expected_satisfaction": art["expected_satisfaction"],
+                    "consequences": art.get("consequences"),
+                    "side_effect_check": art.get("side_effect_check"),
+                    "alternatives": art.get("alternatives"), "selected": art.get("selected"),
                     "executed_cf": art["executed_cf"], "attribution": art["attribution"],
                     "risk": art.get("risk_counterfactual_executed"),
                     "rationale_check": art.get("rationale_check")})

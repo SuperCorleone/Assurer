@@ -3,7 +3,14 @@
 run_id: main
 situations: {n: 100, pool_size: 600, feasible_fraction: 0.7, seed: 11}
 oracle: {thresholds: v1, check: hdi, reps: 5, feasibility_reps: 6}
-assurer: {tau: 0.8, fallback: [5.0, 100.0, 100.0, 100.0], rho: [0.05, 0.10], tau_sensitivity: [0.7, 0.8, 0.9]}
+assurer:
+  tau: 0.8
+  fallback: [5.0, 100.0, 100.0, 100.0]
+  train_labels: simulator          # labels re-simulated with the evaluation's simulator (~7 min, cached)
+  repair_rule: toward_safe         # framework step 3: alternative executed by REPAIR (variant C)
+  rule_variants: [nearest, efficient]   # offline variants C-NEAR, C-EFF on the same plans
+  rho: [0.05, 0.10]
+  tau_sensitivity: [0.7, 0.8, 0.9]
 llm:
   backend: openai
   base_url: http://127.0.0.1:8000/v1

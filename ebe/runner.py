@@ -4,22 +4,29 @@
     python -m ebe.runner --config configs/pilot.yaml --stages plan   # one stage
     python -m ebe.runner --config configs/smoke.yaml --llm mock      # wiring test without GPU
 
+    python -m ebe.runner --config configs/pilot.yaml --run-id pilot_fw --reuse-from pilot \
+        --stages models,assure,decisions,oracle,merge,analyze      # re-assess the same LLM plans
+
 Stages (outputs in <results_dir>/<run_id>/):
   models      M3: requirement models (+ test metrics)        models.pkl, models_report.json
+              (assurer.train_labels=simulator: labels re-simulated first, labels_simulator.csv)
   situations  M1: candidate pool, simulator feasibility, pick situations.jsonl, feasibility_pool.jsonl
   plan        M7: k LLM plans per situation (cached)          plans.jsonl
   selfcheck   M8: variant B (same-LLM check + revisions)      selfcheck.jsonl
   assure      M4-M6: artifacts + decisions of C variants      artifacts.jsonl
   decisions   executed configuration per (plan, variant)      decisions.jsonl
   oracle      M2a: simulate every unique executed config      <results_dir>/oracle_cache.jsonl
-  merge       wide tables                                     results_long.csv, plans_wide.csv
+  merge       wide tables                                     results_long.csv, plans_wide.csv,
+              consequences_long.csv (Assurer / LLM / true effect of every changed parameter)
   analyze     M10: metrics, tests, figures                    analysis/
 """
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
+import warnings
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -29,7 +36,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from ebe.config import CF, CF_KEYS, FEATURES, OF, RIDS, load_config, run_dir
+from ebe.config import CF, CF_KEYS, FEATURES, OF, REQ_COLS, RIDS, load_config, run_dir
 from ebe.data import (candidate_situations, load_dataset, quality_distance, split,
                       stratified_pick)
 from ebe.utils import append_jsonl, read_jsonl, stable_int, write_jsonl
@@ -118,9 +125,54 @@ class Run:
     def data(self):
         if self._data is None:
             df = load_dataset(self.cfg["dataset"])
+            if self.cfg["assurer"].get("train_labels", "dataset") == "simulator":
+                df = self.relabel(df)
             tr, te = split(df, **self.cfg["split"])
             self._data = (df, tr, te)
         return self._data
+
+    def relabel(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Replace the requirement labels of every dataset row by the verdicts of the simulator used
+        for the evaluation (same thresholds and check, separate seeds). Cached in the oracle cache."""
+        from ebe.oracle.mdp_oracle import evaluate, success_table
+        a, o = self.cfg["assurer"], self.cfg["oracle"]
+        R = int(a.get("label_reps", 1))
+        X = df[FEATURES].values.tolist()
+        log(f"labels: re-simulating {len(X)} dataset rows x {R} rep(s) with the simulator ...")
+        recs = evaluate(X, reps=R, workers=o["workers"], cache_path=self.oracle_cache,
+                        n_steps=o["n_steps"], base_seed=int(a.get("label_base_seed", 2027)))
+        S = success_table(X, recs, R, o["thresholds"], o["check"])          # (N, R, 4)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            frac = np.nanmean(S, axis=1)
+        ok = np.isfinite(frac).all(1)
+        new = df.copy()
+        new.loc[ok, REQ_COLS] = (frac[ok] >= 0.5).astype(int)
+        agree = (new[REQ_COLS].to_numpy() == df[REQ_COLS].to_numpy()).mean(0)
+        rep = {"rows": len(df), "relabelled": int(ok.sum()), "label_reps": R,
+               "label_base_seed": int(a.get("label_base_seed", 2027)),
+               "agreement_with_dataset": dict(zip(RIDS, np.round(agree, 4).tolist())),
+               "positive_rate_dataset": dict(zip(RIDS, df[REQ_COLS].mean().round(4).tolist())),
+               "positive_rate_simulator": dict(zip(RIDS, new[REQ_COLS].mean().round(4).tolist()))}
+        (self.dir / "labels_report.json").write_text(json.dumps(rep, indent=1))
+        out = new[REQ_COLS].copy()
+        out.insert(0, "row", df.index)
+        out.to_csv(self.dir / "labels_simulator.csv", index=False)
+        log(f"labels: agreement with dataset labels {rep['agreement_with_dataset']}; "
+            f"positive rate {rep['positive_rate_dataset']} -> {rep['positive_rate_simulator']}")
+        return new
+
+    def reuse_from(self, src_run_id: str) -> None:
+        """Copy situations / plans / self-check of another run so that a new Assurer configuration
+        is assessed on exactly the same LLM plans (no LLM calls)."""
+        src = Path(self.cfg["results_dir"]) / src_run_id
+        if not (src / "plans.jsonl").exists():
+            raise SystemExit(f"--reuse-from: {_rel(src)} has no plans.jsonl")
+        for n in ("situations", "feasibility_pool", "plans", "selfcheck"):
+            f = src / f"{n}.jsonl"
+            if f.exists() and not self.p[n].exists():
+                shutil.copy(f, self.p[n])
+                log(f"reuse: {n}.jsonl <- {_rel(f)}")
 
     def models(self):
         if self._models is None:
@@ -163,7 +215,12 @@ class Run:
             self._assurer = Assurer(self.models(), bg, self.fallback_cf(), a["tau"], a["top_k"],
                                     a["grid_step"], a["refine_step"], a["risk_step"],
                                     repair_margin=a.get("repair_margin", 0.0),
-                                    robust_repair=a.get("robust_repair", False))
+                                    robust_repair=a.get("robust_repair", False),
+                                    repair_rule=a.get("repair_rule", "toward_safe"),
+                                    rule_variants=a.get("rule_variants") or [],
+                                    segment_step=a.get("segment_step", 0.05),
+                                    effect_eps=a.get("effect_eps", 0.02),
+                                    operational=a.get("operational_constraints") or [])
             if a.get("ensemble_variant"):
                 self._assurer.set_ensemble(self.ensemble(), a["grid_step"])
         return self._assurer
@@ -299,6 +356,7 @@ class Run:
         self._parallel(plans, one, self.p["selfcheck"], "selfcheck")
 
     def stage_assure(self):
+        from ebe.assurer.framework import side_effect_check
         sits = {s["situation_id"]: s for s in read_jsonl(self.p["situations"])}
         done = {(r["situation_id"], r["sample_id"]) for r in read_jsonl(self.p["artifacts"])}
         plans = [p for p in self._ok_plans() if (p["situation_id"], p["sample_id"]) not in done]
@@ -308,9 +366,12 @@ class Run:
         t0 = time.time()
         for i, p in enumerate(plans, 1):
             s = sits[p["situation_id"]]
-            art = A.assess(s["of"], p["cf_plan"])                       # numbers only
-            art["rationale_check"] = A.rationale_check(s["of"], s["cf_current"], p["cf_plan"],
-                                                       p["plan"].get("expected_effects", []))
+            art = A.assess(s["of"], p["cf_plan"], cf_current=s["cf_current"])     # numbers only
+            claims = p["plan"].get("expected_effects", [])
+            # reporting only: the planner's claims vs the Assurer's view of the same adaptation
+            art["rationale_check"] = A.rationale_check(s["of"], s["cf_current"], p["cf_plan"], claims,
+                                                       art.get("consequences"))
+            art["side_effect_check"] = side_effect_check(art.get("consequences"), claims)
             variants = A.decide_variants(s["of"], p["cf_plan"], art, a["rho"], a["tau_sensitivity"],
                                          a.get("repair_margins", []))
             append_jsonl(self.p["artifacts"], {"situation_id": p["situation_id"], "sample_id": p["sample_id"],
@@ -396,8 +457,22 @@ class Run:
                           if b["history"] else None})
             if key in ar:
                 art, var = ar[key]["artifact"], ar[key]["variants"]
-                rc = [c for c in art.get("rationale_check", []) if c.get("valid")]
+                rc = [c for c in art.get("rationale_check", []) if c.get("valid") and c.get("checkable", True)]
+                rc_req = [c for c in rc if (c.get("attribute") or c["claim"].get("requirement")) in RIDS]
                 rk_p = art.get("risk_counterfactual_plan") or {}
+                cons = art.get("consequences") or {}
+                se = art.get("side_effect_check") or {}
+                alts = art.get("alternatives") or {}
+                r.update({"C_selected": art.get("selected"),
+                          **{f"dp_{rid}": v for rid, v in (cons.get("delta_p") or {}).items()},
+                          "n_claims_req": len(rc_req), "n_claims_req_consistent": sum(c["consistent"] for c in rc_req),
+                          "n_undesirable": se.get("n_undesirable"),
+                          "n_undesirable_acknowledged": se.get("n_acknowledged"),
+                          "n_undesirable_req": se.get("n_undesirable_requirements"),
+                          "n_unacknowledged_req": se.get("n_unacknowledged_requirements"),
+                          **{f"alt_{k}_found": v.get("found") for k, v in alts.items()},
+                          **{f"alt_{k}_qd": (v.get("quality") or {}).get("quality distance")
+                             for k, v in alts.items()}})
                 r.update({"C_decision": art["decision"], "min_p": art["min_p"],
                           **{f"p_{rid}": art["expected_satisfaction"][rid]["p"] for rid in RIDS},
                           "risk_margin_plan": rk_p.get("margin"),
@@ -412,6 +487,13 @@ class Run:
         W = pd.DataFrame(rows)
         W.to_csv(self.dir / "plans_wide.csv", index=False)
         log(f"merge: results_long.csv ({len(L)} rows), plans_wide.csv ({len(W)} rows)")
+        try:                                   # ground truth of the predicted consequences (analytic oracle)
+            from ebe.analysis.consequences import consequence_table
+            CT = consequence_table(plans, sits, ar, self.cfg["oracle"]["thresholds"])
+            CT.to_csv(self.dir / "consequences_long.csv", index=False)
+            log(f"merge: consequences_long.csv ({len(CT)} rows)")
+        except ImportError as e:               # simulator package missing: skip, analysis tolerates it
+            log(f"merge: consequences_long.csv skipped ({e})")
 
     def stage_analyze(self):
         from ebe.analysis.report import analyze_run
@@ -425,6 +507,8 @@ def main(argv=None):
     ap.add_argument("--llm", default=None, help="override llm.backend (openai|mock)")
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--force-situations", action="store_true")
+    ap.add_argument("--reuse-from", default=None, metavar="RUN_ID",
+                    help="copy situations/plans/selfcheck of RUN_ID (same results_dir) and re-assess them")
     a = ap.parse_args(argv)
     over = {}
     if a.llm:
@@ -434,6 +518,8 @@ def main(argv=None):
     cfg = load_config(a.config, **over)
     run = Run(cfg)
     run.acquire_lock()
+    if a.reuse_from:
+        run.reuse_from(a.reuse_from)
     stages = STAGES if a.stages == "all" else [s.strip() for s in a.stages.split(",")]
     log(f"run {cfg['run_id']} -> {_rel(run.dir)}; stages: {stages}")
     for st in stages:

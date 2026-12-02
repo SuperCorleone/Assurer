@@ -11,3 +11,6 @@ __pycache__/
 # Experiment outputs are never picked up by `git add -A`.
 # scripts/push_results.sh force-adds only the small files of one run (no models, no caches).
 results/
+
+# local session logs (never pushed)
+CC-Session-Logs/

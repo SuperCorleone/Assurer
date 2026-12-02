@@ -103,6 +103,12 @@ RID_ORDER = sorted(RIDS)                                 # R1..R4 for display
 COL2RID = {r["col"]: r["rid"] for r in REQUIREMENTS}
 RID2IDX = {r["rid"]: i for i, r in enumerate(REQUIREMENTS)}
 
+# Quality attributes the planner may make claims about and the Assurer reports on: R1-R4
+# (predicted by the requirement models) + two documented efficiency proxies computed from the
+# configuration (no energy/time measurements exist in the benchmark), see assurer/framework.py.
+EFFICIENCY_ATTRIBUTES = ["mission speed", "energy use"]
+QUALITY_ATTRIBUTES = RID_ORDER + EFFICIENCY_ATTRIBUTES
+
 # ---------------------------------------------------------------- defaults
 DEFAULTS: dict[str, Any] = {
     "run_id": "dev",
@@ -132,6 +138,21 @@ DEFAULTS: dict[str, Any] = {
     },
     "assurer": {
         "tau": 0.8,
+        # training labels of the requirement models: "dataset" (dataset5000 labels as in prior
+        # work) or "simulator" (every row re-simulated with the oracle's simulator, thresholds and
+        # check; label = satisfied in >= half of label_reps runs; separate seeds from evaluation)
+        "train_labels": "dataset",
+        "label_reps": 1,
+        "label_base_seed": 2027,
+        # framework step 3: rule of the alternative executed by REPAIR (variant C), and the other
+        # rules evaluated offline as variants (toward_safe -> C-TS, nearest -> C-NEAR, efficient -> C-EFF)
+        "repair_rule": "toward_safe",
+        "rule_variants": ["nearest", "efficient"],
+        "segment_step": 0.05,              # toward_safe: alpha step on the line plan -> safe mode
+        "effect_eps": 0.02,                # |contribution| below this = "no effect" (probability units)
+        # framework step 4: optional operational bounds, e.g.
+        # [{name: low battery, when: {power: [0, 30]}, bounds: {illuminance: [0, 60]}}]
+        "operational_constraints": [],
         "candidates": ["gbm", "hgb", "rf"],
         "monotone_cf": False,              # monotonic constraints on CF effects (domain knowledge)
         "repair_margin": 0.0,              # REPAIR targets p >= tau + repair_margin

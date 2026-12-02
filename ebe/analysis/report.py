@@ -17,10 +17,11 @@ from ebe.analysis.stats import (cluster_bootstrap_ci, holm, paired_mcnemar, pair
 from ebe.config import RID_ORDER
 
 FAIL_SR = 0.5
-MAIN_VARIANTS = ["A", "B", "C", "C-CF", "C-RM0.1", "C-ENS", "C+R0.05", "C+R0.1", "C@tau0.7", "C@tau0.9",
-                 "S", "N"]
+MAIN_VARIANTS = ["A", "B", "C", "C-TS", "C-NEAR", "C-EFF", "C-CF", "C-RM0.1", "C-ENS", "C+R0.05", "C+R0.1",
+                 "C@tau0.7", "C@tau0.9", "S", "N"]
+RULE_VARIANTS = ["C", "C-TS", "C-NEAR", "C-EFF"]     # C = the configured repair rule
 RELIABLE_SR = 0.75   # stratum "reliable": the safe mode succeeds in >= 75% of the feasibility runs
-COMPARISONS = [("C", "A"), ("C", "B"), ("B", "A"), ("C", "C-CF"), ("C", "S")]
+COMPARISONS = [("C", "A"), ("C", "B"), ("B", "A"), ("C", "C-CF"), ("C", "S"), ("C", "C-NEAR"), ("C", "C-EFF")]
 
 
 def _strata(df):
@@ -37,7 +38,8 @@ def main_table(L: pd.DataFrame, W: pd.DataFrame) -> pd.DataFrame:
     a_fail = W.set_index(["situation_id", "sample_id"])["A_sr"] < FAIL_SR
     rows = []
     for st, d in _strata(L):
-        for v in [x for x in MAIN_VARIANTS if x in set(d.variant)]:
+        present = set(d.variant)
+        for v in [x for x in MAIN_VARIANTS if x in present] + sorted(present - set(MAIN_VARIANTS)):
             x = d[d.variant == v].copy()
             if x.empty:
                 continue
@@ -94,18 +96,55 @@ def gate_table(W: pd.DataFrame) -> pd.DataFrame:
 
 
 def repair_table(L: pd.DataFrame, W: pd.DataFrame) -> pd.DataFrame:
+    """Step 3/5: outcome of the executed alternative, per repair rule (variants C, C-NEAR, C-EFF, ...)."""
     rows = []
-    C = L[L.variant == "C"].set_index(["situation_id", "sample_id"])
-    for st, d in _strata(W):
-        r = d[d.C_decision == "REPAIR"] if "C_decision" in d else d.iloc[0:0]
-        if r.empty:
-            rows.append({"stratum": st, "n_repairs": 0})
+    for v in RULE_VARIANTS:
+        col = f"dec_{v}"
+        if col not in W or v not in set(L.variant):
             continue
-        idx = list(zip(r.situation_id, r.sample_id))
-        sr_rep = C.reindex(idx)["sr"].to_numpy()
-        rows.append({"stratum": st, "n_repairs": len(r), "sr_after_repair": np.nanmean(sr_rep),
-                     "success_after_repair": np.nanmean(sr_rep >= FAIL_SR),
-                     "sr_of_original_plans": r.A_sr.mean(), "mean_l1_change": r.repair_l1.mean()})
+        Lv = L[L.variant == v].set_index(["situation_id", "sample_id"])
+        for st, d in _strata(W):
+            r = d[d[col] == "REPAIR"]
+            base = {"variant": v, "stratum": st, "n_plans": len(d), "repair_share": len(r) / max(len(d), 1),
+                    "fallback_share": float((d[col] == "FALLBACK").mean()) if len(d) else np.nan}
+            if r.empty:
+                rows.append({**base, "n_repairs": 0})
+                continue
+            x = Lv.reindex(list(zip(r.situation_id, r.sample_id)))
+            rows.append({**base, "n_repairs": len(r), "sr_after_repair": np.nanmean(x["sr"]),
+                         "success_after_repair": np.nanmean(x["sr"] >= FAIL_SR),
+                         "sr_of_original_plans": r.A_sr.mean(), "qd_after_repair": np.nanmean(x["qd"])})
+    return pd.DataFrame(rows)
+
+
+def alternatives_table(W: pd.DataFrame) -> pd.DataFrame:
+    """Step 3: how often each rule finds an alternative expected to meet tau, and its mission quality."""
+    rows = []
+    rules = sorted({c[4:-6] for c in W.columns if c.startswith("alt_") and c.endswith("_found")})
+    for st, d in _strata(W):
+        for rule in rules:
+            f = d[f"alt_{rule}_found"].astype("boolean")
+            rows.append({"stratum": st, "rule": rule, "n": int(f.notna().sum()),
+                         "found_share": float(f.mean()) if f.notna().any() else np.nan,
+                         "qd_of_found": float(d.loc[f.fillna(False).astype(bool), f"alt_{rule}_qd"].mean())})
+    return pd.DataFrame(rows)
+
+
+def side_effect_table(W: pd.DataFrame) -> pd.DataFrame:
+    """Step 2: undesirable consequences on R1-R4 found by the Assurer, and whether the LLM mentioned them."""
+    if "n_undesirable_req" not in W:
+        return pd.DataFrame()
+    rows = []
+    for st, d in _strata(W.dropna(subset=["n_undesirable_req", "A_sr"])):
+        if d.empty:
+            continue
+        has_un = d.n_unacknowledged_req > 0
+        rows.append({"stratum": st, "plans": len(d),
+                     "plans_with_undesirable_consequence": float((d.n_undesirable_req > 0).mean()),
+                     "undesirable_consequences": int(d.n_undesirable_req.sum()),
+                     "acknowledged_by_llm": 1 - d.n_unacknowledged_req.sum() / max(d.n_undesirable_req.sum(), 1),
+                     "failure_rate_with_unacknowledged": float((d[has_un].A_sr < FAIL_SR).mean()) if has_un.any() else np.nan,
+                     "failure_rate_without": float((d[~has_un].A_sr < FAIL_SR).mean()) if (~has_un).any() else np.nan})
     return pd.DataFrame(rows)
 
 
@@ -148,6 +187,7 @@ def rationale_table(W: pd.DataFrame) -> pd.DataFrame:
     if "n_claims" not in W:
         return pd.DataFrame()
     d = W.dropna(subset=["A_sr"]).copy()
+    d = d.fillna({"n_claims": 0, "n_claims_consistent": 0, "n_claims_change_mismatch": 0})
     d["any_inconsistent"] = d.n_claims_consistent < d.n_claims
     out = [{"group": "all claims", "n_claims": int(d.n_claims.sum()),
             "consistent_share": d.n_claims_consistent.sum() / max(d.n_claims.sum(), 1),
@@ -161,8 +201,10 @@ def rationale_table(W: pd.DataFrame) -> pd.DataFrame:
 def overhead_table(W: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for col, label, scale in [("t_total_ms", "Assurer total (ms)", 1), ("t_predict_ms", "  predict (ms)", 1),
+                              ("t_consequences_ms", "  consequences, steps 1+2 (ms)", 1),
                               ("t_shap_ms", "  SHAP (ms)", 1), ("t_risk_cf_plan_ms", "  risk CF (ms)", 1),
                               ("t_plan_cf_ms", "  plan CF / repair (ms)", 1),
+                              ("t_alternatives_ms", "  all alternatives, step 3 (ms)", 1),
                               ("planner_latency_s", "Planner LLM call (s)", 1),
                               ("B_llm_latency_s", "B extra LLM time (s)", 1), ("B_llm_calls", "B extra LLM calls", 1)]:
         if col in W and W[col].notna().any():
@@ -218,8 +260,13 @@ def analyze_run(run_dir, cfg: dict) -> dict:
     L = pd.read_csv(run_dir / "results_long.csv")
     W = pd.read_csv(run_dir / "plans_wide.csv")
     tau = cfg["assurer"]["tau"]
+    from ebe.analysis.consequences import consequence_summary
+    ct_path = run_dir / "consequences_long.csv"
+    CT = pd.read_csv(ct_path) if ct_path.exists() else None
     tables = {
         "main": main_table(L, W), "gate": gate_table(W), "repair": repair_table(L, W),
+        "alternatives": alternatives_table(W), "consequences": consequence_summary(CT),
+        "side_effects": side_effect_table(W),
         "calibration": calibration_table(W), "risk_margin": risk_table(W, tau),
         "rationale": rationale_table(W), "overhead": overhead_table(W), "tests": tests_table(L),
     }
@@ -235,7 +282,11 @@ def analyze_run(run_dir, cfg: dict) -> dict:
           f"{cfg['oracle']['thresholds']}/{cfg['oracle']['check']}, {cfg['oracle']['reps']} reps; "
           f"a plan fails if its simulated success rate < {FAIL_SR}.", ""]
     titles = {"main": "RQ1: outcomes per variant", "gate": "RQ2: does the check stop failing plans?",
-              "repair": "RQ2: counterfactual repair", "calibration": "RQ2: calibration (Assurer p vs simulation)",
+              "repair": "RQ2 / steps 3+5: executed alternative per repair rule",
+              "alternatives": "Step 3: alternatives found per rule (model-predicted)",
+              "consequences": "RQ2 / steps 1+2: stated consequences vs truth (analytic oracle)",
+              "side_effects": "Step 2: undesirable consequences and whether the LLM mentioned them",
+              "calibration": "RQ2: calibration (Assurer p vs simulation)",
               "risk_margin": "RQ2: risk margin of accepted plans", "rationale": "RQ2: LLM rationale vs models",
               "overhead": "RQ3: overhead", "tests": "Paired tests (Holm-corrected)"}
     for k, title in titles.items():

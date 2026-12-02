@@ -44,8 +44,12 @@ def validate_plan(d: dict) -> dict:
             out["clamped"].append(k)
         out[k] = float(min(max(v, 0.0), 100.0))
     for e in d.get("expected_effects") or []:
-        if isinstance(e, dict) and {"feature", "change", "requirement", "effect"} <= set(e):
-            out["expected_effects"].append({k: e[k] for k in ("feature", "change", "requirement", "effect")})
+        if not isinstance(e, dict):
+            continue
+        att = e.get("attribute", e.get("requirement"))     # "requirement": schema of the pilot run
+        if att is not None and {"feature", "change", "effect"} <= set(e):
+            out["expected_effects"].append({"feature": e["feature"], "change": e["change"],
+                                            "attribute": att, "effect": e["effect"]})
     return out
 
 
@@ -169,9 +173,11 @@ class MockLLM:
             parsed = {"rationale": "Mock rationale: slow down and improve perception in this environment.",
                       **{k: round(float(v)) for k, v in vals.items()},
                       "expected_effects": [{"feature": "cruise_speed", "change": "decrease",
-                                            "requirement": "R2", "effect": "improve"},
+                                            "attribute": "R2", "effect": "improve"},
                                            {"feature": "image_resolution", "change": "increase",
-                                            "requirement": "R1", "effect": "improve"}]}
+                                            "attribute": "R1", "effect": "improve"},
+                                           {"feature": "cruise_speed", "change": "decrease",
+                                            "attribute": "mission speed", "effect": "worsen"}]}
         else:
             ok = rng.random() < 0.6
             parsed = {"critique": "Mock critique: reduce cruise speed." if not ok else "Looks fine.",
